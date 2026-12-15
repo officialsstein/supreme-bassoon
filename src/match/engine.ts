@@ -14,7 +14,7 @@ import { aimOffset, entryAngle, makeProbability, type ShotEnv } from './shots';
 import { Pulse } from './pulse';
 import {
   type Act, type BallState, type DribbleMove, type MatchConfig, type MatchEvent, type MP, type Pending,
-  type Phase, type Scheme, type ShotInfo, type TeamSetup, type UserInput, noInput,
+  type Phase, type PlayKind, type Scheme, type ShotInfo, type TeamSetup, type UserInput, noInput,
 } from './types';
 
 /** Runtime state of one team. */
@@ -27,6 +27,12 @@ export interface TeamRT {
   thinkT: number; subQueue: [MP, MP][];
   run: number; // unanswered points
   pnr: { handler: MP; screener: MP; t: number } | null;
+  /** The off-ball set play in progress: the screener plants, then the cutter comes off him. */
+  play: { kind: PlayKind; screener: MP; cutter: MP; side: 1 | -1; phase: 'set' | 'cut'; t: number } | null;
+  /** Front the post instead of playing behind. */
+  frontPost: boolean;
+  /** Box-and-one: the opponent chased man-to-man. */
+  chase: MP | null;
   transition: number; // seconds left of transition push
   lastScoreAt: number;
   coachT: number;
@@ -35,6 +41,17 @@ export interface TeamRT {
 
 /** A play-by-play line. */
 export interface PbpLine { period: number; clock: number; team: 0 | 1 | -1; text: string; score: [number, number] }
+
+/**
+ * A coach's base defense from his zone tendency: man, a match-up zone in the band `matchup`
+ * (inclusive low, exclusive high), a 2-3 above it, a 1-3-1 for the zone-heaviest coaches.
+ */
+export function initialScheme(zoneRate: number, matchup: number[]): Scheme {
+  if (zoneRate > 80) return 'zone131';
+  if (zoneRate > matchup[1]) return 'zone23';
+  if (zoneRate >= matchup[0]) return 'matchup';
+  return 'man';
+}
 
 const DEG = Math.PI / 180;
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
@@ -99,9 +116,10 @@ export class Match {
     const mk = (i: 0 | 1, s: TeamSetup): TeamRT => ({
       idx: i, setup: s, players: [], onc: [], fouls: 0,
       timeouts: this.rules.timeouts.full + this.rules.timeouts.thirty,
-      scheme: s.school.coach.zone_rate > 62 ? (s.school.coach.zone_rate > 80 ? 'zone131' : 'zone23') : 'man',
+      scheme: initialScheme(s.school.coach.zone_rate, this.k.defense.matchup_zone_rate),
       press: s.school.coach.pressure > 70, tempo: s.school.coach.pace, ctrl: null, thinkT: 0, subQueue: [], run: 0,
       pnr: null, transition: 0, lastScoreAt: 0, coachT: 0, calledPlay: null,
+      play: null, frontPost: s.school.coach.pressure >= this.k.defense.front_pressure, chase: null,
     });
     this.teams = [mk(0, cfg.home), mk(1, cfg.away)];
     for (const t of this.teams) {

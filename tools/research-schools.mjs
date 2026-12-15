@@ -81,9 +81,15 @@ const IHSA_PIN = {
   'morgan-park': 'Chicago (Morgan Park)', curie: 'Chicago (Curie)', 'lane-tech': 'Chicago (Lane)', westinghouse: 'Chicago (Westinghouse College Prep)',
   'mount-carmel': 'Chicago (Mt. Carmel)', marist: 'Chicago (Marist)', quincy: 'Quincy (Sr.)', 'champaign-central': 'Champaign (Central)',
   'yorkville-christian': 'Yorkville (Y. Christian)', kankakee: 'Kankakee (Sr.)', alton: 'Alton (Sr.)', clark: 'Chicago (Clark)',
+  farragut: 'Chicago (Farragut)', king: 'Chicago (King)', jones: 'Chicago (Jones)', 'north-lawndale': 'Chicago (North Lawndale Charter)',
+  clemente: 'Chicago (Clemente)', brooks: 'Chicago (Brooks)', corliss: 'Chicago (Corliss)',
 };
 /** MaxPreps team pages pinned the same way. */
-const MP_PIN = { 'st-ignatius': 'https://www.maxpreps.com/il/chicago/saint-ignatius-college-prep-wolfpack/basketball/' };
+const MP_PIN = {
+  'st-ignatius': 'https://www.maxpreps.com/il/chicago/saint-ignatius-college-prep-wolfpack/basketball/',
+  jones: 'https://www.maxpreps.com/il/chicago/jones-eagles/basketball/', brooks: 'https://www.maxpreps.com/il/chicago/brooks-eagles/basketball/',
+  'north-lawndale': 'https://www.maxpreps.com/il/chicago/north-lawndale-phoenix/basketball/',
+};
 
 /** Best IHSA "City (School)" key for a seed school. */
 function ihsaKey(s, keys) {

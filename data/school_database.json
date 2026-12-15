@@ -35960,6 +35960,4566 @@
     "capacity_verified": false
    },
    "rivals": []
+  },
+  {
+   "id": "farragut",
+   "name": "Farragut",
+   "mascot": "Admirals",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public Red West",
+   "classification": "2A",
+   "colors": {
+    "primary": "#034CB2",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 71,
+    "roster": 73,
+    "offense": 74,
+    "defense": 72,
+    "coaching": 73,
+    "development": 75,
+    "tradition": 57,
+    "history": 51,
+    "facilities": 72,
+    "weight_room": 77,
+    "training": 78,
+    "academic_support": 64,
+    "academic_environment": 64,
+    "community": 73,
+    "student_section": 72,
+    "home_court": 75,
+    "boosters": 75,
+    "stability": 75,
+    "media": 80,
+    "recruiting_exposure": 76,
+    "youth": 74,
+    "schedule_difficulty": 69,
+    "culture": 74,
+    "rivalry_intensity": 75
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "11-13-0",
+     "state_rank": 346,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "13-16-0",
+     "state_rank": 220,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "8-1-0",
+     "state_rank": 123,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Farragut)",
+    "state_titles": [],
+    "state_trophies": 1,
+    "sectionals": 3,
+    "super_sectionals": 2,
+    "regionals": 8,
+    "all_time": "244-121",
+    "seasons": 19,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2015-16",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2016-17",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2017-18",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2018-19",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2025-26",
+      "cls": "2A",
+      "titles": "RSUQ",
+      "place": 4,
+      "w": 13,
+      "l": 16
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/farragut-admirals/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/2assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 49,
+    "three_point_rate": 68,
+    "pressure": 26,
+    "zone_rate": 38,
+    "patience": 43
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "gradient-hem",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#034CB2",
+     "number": "#034CB2",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#034CB2",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#034CB2",
+     "number": "#034CB2",
+     "accent": "#034CB2"
+    }
+   },
+   "venue": {
+    "name": "Farragut Gymnasium",
+    "archetype": "city",
+    "capacity": 1200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "king",
+   "name": "King",
+   "mascot": "Jaguars",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public Red Central",
+   "classification": "3A",
+   "colors": {
+    "primary": "#222222",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 81,
+    "roster": 81,
+    "offense": 80,
+    "defense": 83,
+    "coaching": 82,
+    "development": 83,
+    "tradition": 79,
+    "history": 75,
+    "facilities": 75,
+    "weight_room": 82,
+    "training": 83,
+    "academic_support": 69,
+    "academic_environment": 72,
+    "community": 75,
+    "student_section": 71,
+    "home_court": 72,
+    "boosters": 76,
+    "stability": 74,
+    "media": 82,
+    "recruiting_exposure": 78,
+    "youth": 77,
+    "schedule_difficulty": 66,
+    "culture": 82,
+    "rivalry_intensity": 82
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "14-9-0",
+     "state_rank": 239,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "16-10-0",
+     "state_rank": 119,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "9-1-0",
+     "state_rank": 11,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (King)",
+    "state_titles": [
+     "1985-86 AA",
+     "1989-90 AA",
+     "1992-93 AA"
+    ],
+    "state_trophies": 6,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 6,
+    "all_time": "690-209",
+    "seasons": 33,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 18,
+      "l": 8
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 13
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 12
+     },
+     {
+      "season": "2013-14",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2014-15",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 16
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 9
+     },
+     {
+      "season": "2019-20",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2025-26",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/king-jaguars/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/3assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 28,
+    "three_point_rate": 39,
+    "pressure": 74,
+    "zone_rate": 42,
+    "patience": 73
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "gradient-hem",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#222222",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#222222"
+    }
+   },
+   "venue": {
+    "name": "King Gymnasium",
+    "archetype": "city",
+    "capacity": 1200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "lindblom",
+   "name": "Lindblom",
+   "mascot": "Eagles",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public Red South",
+   "classification": "4A",
+   "colors": {
+    "primary": "#8F0018",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 70,
+    "roster": 76,
+    "offense": 71,
+    "defense": 76,
+    "coaching": 72,
+    "development": 73,
+    "tradition": 48,
+    "history": 44,
+    "facilities": 76,
+    "weight_room": 78,
+    "training": 71,
+    "academic_support": 64,
+    "academic_environment": 65,
+    "community": 77,
+    "student_section": 72,
+    "home_court": 76,
+    "boosters": 76,
+    "stability": 78,
+    "media": 82,
+    "recruiting_exposure": 72,
+    "youth": 74,
+    "schedule_difficulty": 79,
+    "culture": 73,
+    "rivalry_intensity": 76
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "12-18-0",
+     "state_rank": 158,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "12-15-0",
+     "state_rank": 209,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "0-8-0",
+     "state_rank": 592,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Lindblom)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "regionals": 3,
+    "all_time": "219-229",
+    "seasons": 19,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "3A",
+      "titles": "RS",
+      "place": null,
+      "w": 22,
+      "l": 9
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 20
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 20
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 15
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 13
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 10
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 16
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 15
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 25,
+      "l": 6
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 18
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 5
+     },
+     {
+      "season": "2023-24",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/lindblom-eagles/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 41,
+    "three_point_rate": 39,
+    "pressure": 47,
+    "zone_rate": 25,
+    "patience": 66
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#8F0018",
+     "number": "#8F0018",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#8F0018",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#8F0018",
+     "number": "#8F0018",
+     "accent": "#8F0018"
+    }
+   },
+   "venue": {
+    "name": "Lindblom Gymnasium",
+    "archetype": "historic",
+    "capacity": 1100,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "jones",
+   "name": "Jones College Prep",
+   "mascot": "Eagles",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public White North",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 67,
+    "roster": 74,
+    "offense": 75,
+    "defense": 75,
+    "coaching": 70,
+    "development": 69,
+    "tradition": 47,
+    "history": 44,
+    "facilities": 75,
+    "weight_room": 82,
+    "training": 76,
+    "academic_support": 64,
+    "academic_environment": 79,
+    "community": 74,
+    "student_section": 72,
+    "home_court": 73,
+    "boosters": 68,
+    "stability": 83,
+    "media": 79,
+    "recruiting_exposure": 70,
+    "youth": 73,
+    "schedule_difficulty": 60,
+    "culture": 68,
+    "rivalry_intensity": 70
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "15-13-0",
+     "state_rank": 308,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "16-13-0",
+     "state_rank": 329,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "4-3-0",
+     "state_rank": 163,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Jones)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 1,
+    "all_time": "0-0",
+    "seasons": 1,
+    "recent": [
+     {
+      "season": "2011-12",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/jones-eagles/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 79,
+    "three_point_rate": 43,
+    "pressure": 29,
+    "zone_rate": 68,
+    "patience": 59
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Jones College Prep Gymnasium",
+    "archetype": "modern",
+    "capacity": 1000,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "von-steuben",
+   "name": "Von Steuben",
+   "mascot": "Panthers",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public White North",
+   "classification": "4A",
+   "colors": {
+    "primary": "#737272",
+    "secondary": "#CC0022"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 2,
+   "ratings": {
+    "overall": 62,
+    "roster": 63,
+    "offense": 64,
+    "defense": 61,
+    "coaching": 62,
+    "development": 63,
+    "tradition": 58,
+    "history": 49,
+    "facilities": 61,
+    "weight_room": 58,
+    "training": 65,
+    "academic_support": 83,
+    "academic_environment": 70,
+    "community": 60,
+    "student_section": 58,
+    "home_court": 57,
+    "boosters": 63,
+    "stability": 66,
+    "media": 68,
+    "recruiting_exposure": 60,
+    "youth": 60,
+    "schedule_difficulty": 54,
+    "culture": 62,
+    "rivalry_intensity": 64
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "15-11-0",
+     "state_rank": 400,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "7-16-0",
+     "state_rank": 590,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "5-5-0",
+     "state_rank": 399,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Von Steuben)",
+    "state_titles": [],
+    "state_trophies": 1,
+    "sectionals": 2,
+    "super_sectionals": 1,
+    "regionals": 5,
+    "all_time": "323-138",
+    "seasons": 17,
+    "recent": []
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/von-steuben-panthers/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 66,
+    "three_point_rate": 65,
+    "pressure": 25,
+    "zone_rate": 70,
+    "patience": 72
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#737272",
+     "number": "#737272",
+     "accent": "#CC0022"
+    },
+    "away": {
+     "body": "#737272",
+     "trim": "#CC0022",
+     "number": "#FFFFFF",
+     "accent": "#CC0022"
+    },
+    "alternate": {
+     "body": "#CC0022",
+     "trim": "#737272",
+     "number": "#737272",
+     "accent": "#737272"
+    }
+   },
+   "venue": {
+    "name": "Von Steuben Gymnasium",
+    "archetype": "city",
+    "capacity": 1000,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "north-lawndale",
+   "name": "North Lawndale College Prep",
+   "mascot": "Phoenix",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public Red West",
+   "classification": "2A",
+   "colors": {
+    "primary": "#CC0022",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 74,
+    "roster": 77,
+    "offense": 75,
+    "defense": 73,
+    "coaching": 73,
+    "development": 75,
+    "tradition": 68,
+    "history": 63,
+    "facilities": 76,
+    "weight_room": 70,
+    "training": 75,
+    "academic_support": 61,
+    "academic_environment": 62,
+    "community": 77,
+    "student_section": 73,
+    "home_court": 77,
+    "boosters": 73,
+    "stability": 82,
+    "media": 82,
+    "recruiting_exposure": 75,
+    "youth": 76,
+    "schedule_difficulty": 68,
+    "culture": 73,
+    "rivalry_intensity": 72
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "15-12-0",
+     "state_rank": 235,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "12-12-0",
+     "state_rank": 217,
+     "of": 767
+    },
+    "2026-27": null
+   },
+   "ihsa": {
+    "name": "Chicago (North Lawndale Charter)",
+    "state_titles": [
+     "2007-08 2A"
+    ],
+    "state_trophies": 3,
+    "sectionals": 5,
+    "super_sectionals": 4,
+    "regionals": 12,
+    "all_time": "330-126",
+    "seasons": 21,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 12
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 15
+     },
+     {
+      "season": "2014-15",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 18,
+      "l": 10
+     },
+     {
+      "season": "2015-16",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 8
+     },
+     {
+      "season": "2016-17",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 19,
+      "l": 9
+     },
+     {
+      "season": "2017-18",
+      "cls": "3A",
+      "titles": "RS",
+      "place": null,
+      "w": 18,
+      "l": 11
+     },
+     {
+      "season": "2018-19",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2022-23",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2024-25",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/north-lawndale-phoenix/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/2assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 36,
+    "three_point_rate": 29,
+    "pressure": 39,
+    "zone_rate": 43,
+    "patience": 51
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#CC0022",
+     "number": "#CC0022",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#CC0022",
+     "trim": "#C8880A",
+     "number": "#C8880A",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#CC0022",
+     "number": "#CC0022",
+     "accent": "#CC0022"
+    }
+   },
+   "venue": {
+    "name": "North Lawndale College Prep Gymnasium",
+    "archetype": "city",
+    "capacity": 900,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "clemente",
+   "name": "Clemente",
+   "mascot": "Wildcats",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public White West",
+   "classification": "2A",
+   "colors": {
+    "primary": "#034CB2",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 1,
+   "ratings": {
+    "overall": 56,
+    "roster": 60,
+    "offense": 60,
+    "defense": 58,
+    "coaching": 58,
+    "development": 56,
+    "tradition": 45,
+    "history": 45,
+    "facilities": 52,
+    "weight_room": 55,
+    "training": 60,
+    "academic_support": 68,
+    "academic_environment": 65,
+    "community": 57,
+    "student_section": 53,
+    "home_court": 54,
+    "boosters": 58,
+    "stability": 83,
+    "media": 63,
+    "recruiting_exposure": 56,
+    "youth": 60,
+    "schedule_difficulty": 46,
+    "culture": 55,
+    "rivalry_intensity": 55
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "8-17-0",
+     "state_rank": 593,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "10-13-0",
+     "state_rank": 589,
+     "of": 767
+    },
+    "2026-27": null
+   },
+   "ihsa": {
+    "name": "Chicago (Clemente)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 0,
+    "all_time": "20-9",
+    "seasons": 1,
+    "recent": []
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/clemente-wildcats/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/2assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 37,
+    "three_point_rate": 48,
+    "pressure": 61,
+    "zone_rate": 25,
+    "patience": 78
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#034CB2",
+     "number": "#034CB2",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#034CB2",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#034CB2",
+     "number": "#034CB2",
+     "accent": "#034CB2"
+    }
+   },
+   "venue": {
+    "name": "Clemente Gymnasium",
+    "archetype": "city",
+    "capacity": 1200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "brooks",
+   "name": "Brooks College Prep",
+   "mascot": "Eagles",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public Red South",
+   "classification": "3A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 72,
+    "roster": 75,
+    "offense": 78,
+    "defense": 74,
+    "coaching": 75,
+    "development": 75,
+    "tradition": 59,
+    "history": 49,
+    "facilities": 83,
+    "weight_room": 86,
+    "training": 79,
+    "academic_support": 80,
+    "academic_environment": 74,
+    "community": 73,
+    "student_section": 67,
+    "home_court": 73,
+    "boosters": 73,
+    "stability": 79,
+    "media": 83,
+    "recruiting_exposure": 74,
+    "youth": 77,
+    "schedule_difficulty": 64,
+    "culture": 74,
+    "rivalry_intensity": 72
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "21-10-0",
+     "state_rank": 238,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "14-16-0",
+     "state_rank": 264,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "6-4-0",
+     "state_rank": 101,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Brooks)",
+    "state_titles": [],
+    "state_trophies": 1,
+    "sectionals": 2,
+    "super_sectionals": 1,
+    "regionals": 3,
+    "all_time": "108-41",
+    "seasons": 6,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "3A",
+      "titles": "RSUQ",
+      "place": 3,
+      "w": 29,
+      "l": 4
+     },
+     {
+      "season": "2016-17",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/brooks-eagles/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/3assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 41,
+    "three_point_rate": 62,
+    "pressure": 58,
+    "zone_rate": 53,
+    "patience": 49
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "classic",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Brooks College Prep Gymnasium",
+    "archetype": "modern",
+    "capacity": 900,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "corliss",
+   "name": "Corliss",
+   "mascot": "Trojans",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public Red South",
+   "classification": "2A",
+   "colors": {
+    "primary": "#222222",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 2,
+   "ratings": {
+    "overall": 71,
+    "roster": 73,
+    "offense": 68,
+    "defense": 69,
+    "coaching": 73,
+    "development": 76,
+    "tradition": 58,
+    "history": 50,
+    "facilities": 61,
+    "weight_room": 67,
+    "training": 67,
+    "academic_support": 70,
+    "academic_environment": 77,
+    "community": 70,
+    "student_section": 69,
+    "home_court": 71,
+    "boosters": 71,
+    "stability": 58,
+    "media": 75,
+    "recruiting_exposure": 71,
+    "youth": 68,
+    "schedule_difficulty": 55,
+    "culture": 70,
+    "rivalry_intensity": 68
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "6-20-0",
+     "state_rank": 605,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "23-9-0",
+     "state_rank": 262,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "5-2-0",
+     "state_rank": 205,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Corliss)",
+    "state_titles": [],
+    "state_trophies": 1,
+    "sectionals": 3,
+    "super_sectionals": 1,
+    "regionals": 4,
+    "all_time": "34-18",
+    "seasons": 5,
+    "recent": [
+     {
+      "season": "2017-18",
+      "cls": "2A",
+      "titles": "RS",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2018-19",
+      "cls": "2A",
+      "titles": "RSUQ",
+      "place": 4,
+      "w": 20,
+      "l": 10
+     },
+     {
+      "season": "2019-20",
+      "cls": "2A",
+      "titles": "RS",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2025-26",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/corliss-trojans/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/2assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 75,
+    "three_point_rate": 43,
+    "pressure": 67,
+    "zone_rate": 66,
+    "patience": 31
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "classic",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#222222",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#222222"
+    }
+   },
+   "venue": {
+    "name": "Corliss Gymnasium",
+    "archetype": "city",
+    "capacity": 900,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "mather",
+   "name": "Mather",
+   "mascot": "Rangers",
+   "city": "Chicago",
+   "region": "Chicago Public League",
+   "conference": "Chicago Public White North",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 2,
+   "ratings": {
+    "overall": 62,
+    "roster": 66,
+    "offense": 60,
+    "defense": 66,
+    "coaching": 66,
+    "development": 67,
+    "tradition": 44,
+    "history": 42,
+    "facilities": 63,
+    "weight_room": 56,
+    "training": 67,
+    "academic_support": 63,
+    "academic_environment": 83,
+    "community": 61,
+    "student_section": 64,
+    "home_court": 63,
+    "boosters": 65,
+    "stability": 73,
+    "media": 66,
+    "recruiting_exposure": 66,
+    "youth": 65,
+    "schedule_difficulty": 46,
+    "culture": 64,
+    "rivalry_intensity": 62
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "12-18-0",
+     "state_rank": 562,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "16-15-0",
+     "state_rank": 447,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "3-2-0",
+     "state_rank": 368,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Chicago (Mather)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 0,
+    "all_time": "211-269",
+    "seasons": 20,
+    "recent": [
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 11
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 9
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 6
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 8
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 15
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 21
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 16
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 5
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 23
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 18
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 20
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 17
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/chicago/mather-rangers/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-c.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 78,
+    "three_point_rate": 43,
+    "pressure": 44,
+    "zone_rate": 42,
+    "patience": 43
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Mather Gymnasium",
+    "archetype": "city",
+    "capacity": 1100,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "sandburg",
+   "name": "Sandburg",
+   "mascot": "Eagles",
+   "city": "Orland Park",
+   "region": "South Suburbs",
+   "conference": "SouthWest Suburban",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 71,
+    "roster": 77,
+    "offense": 79,
+    "defense": 77,
+    "coaching": 74,
+    "development": 74,
+    "tradition": 47,
+    "history": 46,
+    "facilities": 86,
+    "weight_room": 81,
+    "training": 79,
+    "academic_support": 63,
+    "academic_environment": 67,
+    "community": 78,
+    "student_section": 83,
+    "home_court": 82,
+    "boosters": 76,
+    "stability": 76,
+    "media": 79,
+    "recruiting_exposure": 75,
+    "youth": 76,
+    "schedule_difficulty": 70,
+    "culture": 80,
+    "rivalry_intensity": 76
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "16-17-0",
+     "state_rank": 259,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "20-12-0",
+     "state_rank": 167,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "4-2-0",
+     "state_rank": 165,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Orland Park (Sandburg)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 12,
+    "all_time": "91-97",
+    "seasons": 22,
+    "recent": [
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 23
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 22
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 16
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 17
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 11
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/orland-park/sandburg-eagles/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-o.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 54,
+    "three_point_rate": 60,
+    "pressure": 57,
+    "zone_rate": 57,
+    "patience": 80
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "gradient-hem",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Sandburg Gymnasium",
+    "archetype": "fieldhouse",
+    "capacity": 2600,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "andrew",
+   "name": "Andrew",
+   "mascot": "Thunderbolts",
+   "city": "Tinley Park",
+   "region": "South Suburbs",
+   "conference": "SouthWest Suburban",
+   "classification": "4A",
+   "colors": {
+    "primary": "#222222",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 68,
+    "roster": 73,
+    "offense": 74,
+    "defense": 72,
+    "coaching": 73,
+    "development": 71,
+    "tradition": 43,
+    "history": 43,
+    "facilities": 85,
+    "weight_room": 78,
+    "training": 72,
+    "academic_support": 74,
+    "academic_environment": 79,
+    "community": 77,
+    "student_section": 78,
+    "home_court": 77,
+    "boosters": 76,
+    "stability": 80,
+    "media": 81,
+    "recruiting_exposure": 74,
+    "youth": 72,
+    "schedule_difficulty": 73,
+    "culture": 72,
+    "rivalry_intensity": 75
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "13-19-0",
+     "state_rank": 283,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "14-19-0",
+     "state_rank": 249,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "5-3-0",
+     "state_rank": 182,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Tinley Park (Andrew)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 3,
+    "all_time": "482-587",
+    "seasons": 40,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 24
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 18
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 9
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 2,
+      "l": 28
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 12
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 5
+     },
+     {
+      "season": "2021-22",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 13
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 13
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 19
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 20
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/tinley-park/andrew-thunderbolts/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-t.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 38,
+    "three_point_rate": 26,
+    "pressure": 56,
+    "zone_rate": 53,
+    "patience": 80
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "classic",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#222222",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#222222"
+    }
+   },
+   "venue": {
+    "name": "Andrew Gymnasium",
+    "archetype": "modern",
+    "capacity": 2000,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "richards",
+   "name": "Richards",
+   "mascot": "Bulldogs",
+   "city": "Oak Lawn",
+   "region": "South Suburbs",
+   "conference": "South Suburban",
+   "classification": "4A",
+   "colors": {
+    "primary": "#C8880A",
+    "secondary": "#222222"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 2,
+   "ratings": {
+    "overall": 70,
+    "roster": 73,
+    "offense": 67,
+    "defense": 68,
+    "coaching": 75,
+    "development": 71,
+    "tradition": 54,
+    "history": 57,
+    "facilities": 72,
+    "weight_room": 72,
+    "training": 70,
+    "academic_support": 74,
+    "academic_environment": 62,
+    "community": 68,
+    "student_section": 65,
+    "home_court": 64,
+    "boosters": 70,
+    "stability": 58,
+    "media": 76,
+    "recruiting_exposure": 68,
+    "youth": 71,
+    "schedule_difficulty": 65,
+    "culture": 74,
+    "rivalry_intensity": 71
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "4-27-0",
+     "state_rank": 539,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "17-14-0",
+     "state_rank": 243,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "3-4-0",
+     "state_rank": 387,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Oak Lawn (Richards)",
+    "state_titles": [
+     "2007-08 4A"
+    ],
+    "state_trophies": 1,
+    "sectionals": 2,
+    "super_sectionals": 1,
+    "regionals": 13,
+    "all_time": "754-698",
+    "seasons": 56,
+    "recent": [
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 12
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 15
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 7
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 9
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 3
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 13
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 20
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 19
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 26
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/oak-lawn/richards-bulldogs/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-o.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 69,
+    "three_point_rate": 57,
+    "pressure": 25,
+    "zone_rate": 61,
+    "patience": 69
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#C8880A",
+     "number": "#C8880A",
+     "accent": "#222222"
+    },
+    "away": {
+     "body": "#C8880A",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#222222"
+    },
+    "alternate": {
+     "body": "#222222",
+     "trim": "#C8880A",
+     "number": "#C8880A",
+     "accent": "#C8880A"
+    }
+   },
+   "venue": {
+    "name": "Richards Gymnasium",
+    "archetype": "modern",
+    "capacity": 1800,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "riverside-brookfield",
+   "name": "Riverside-Brookfield",
+   "mascot": "Bulldogs",
+   "city": "Riverside",
+   "region": "West Suburbs",
+   "conference": "Upstate Eight East",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 74,
+    "roster": 81,
+    "offense": 79,
+    "defense": 83,
+    "coaching": 77,
+    "development": 79,
+    "tradition": 48,
+    "history": 44,
+    "facilities": 78,
+    "weight_room": 86,
+    "training": 82,
+    "academic_support": 75,
+    "academic_environment": 74,
+    "community": 76,
+    "student_section": 82,
+    "home_court": 80,
+    "boosters": 79,
+    "stability": 82,
+    "media": 86,
+    "recruiting_exposure": 80,
+    "youth": 83,
+    "schedule_difficulty": 67,
+    "culture": 81,
+    "rivalry_intensity": 76
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "21-10-0",
+     "state_rank": 148,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "23-8-0",
+     "state_rank": 142,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "6-2-0",
+     "state_rank": 126,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Riverside (R.-Brookfield)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "regionals": 10,
+    "all_time": "1274-1161",
+    "seasons": 108,
+    "recent": [
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 23,
+      "l": 5
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 7
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 7
+     },
+     {
+      "season": "2014-15",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 28,
+      "l": 4
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 22,
+      "l": 6
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 16
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2018-19",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 28,
+      "l": 5
+     },
+     {
+      "season": "2019-20",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 11
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 2
+     },
+     {
+      "season": "2021-22",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 23,
+      "l": 6
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 26,
+      "l": 6
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/riverside/riverside-brookfield-bulldogs/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-r.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 44,
+    "three_point_rate": 67,
+    "pressure": 40,
+    "zone_rate": 68,
+    "patience": 72
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Riverside-Brookfield Gymnasium",
+    "archetype": "historic",
+    "capacity": 1600,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "nazareth",
+   "name": "Nazareth Academy",
+   "mascot": "Roadrunners",
+   "city": "La Grange Park",
+   "region": "West Suburbs",
+   "conference": "Chicago Catholic- Red",
+   "classification": "3A",
+   "colors": {
+    "primary": "#046DFF",
+    "secondary": "#022C66"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 70,
+    "roster": 74,
+    "offense": 71,
+    "defense": 75,
+    "coaching": 73,
+    "development": 76,
+    "tradition": 45,
+    "history": 42,
+    "facilities": 71,
+    "weight_room": 78,
+    "training": 72,
+    "academic_support": 83,
+    "academic_environment": 84,
+    "community": 77,
+    "student_section": 69,
+    "home_court": 73,
+    "boosters": 75,
+    "stability": 81,
+    "media": 80,
+    "recruiting_exposure": 71,
+    "youth": 71,
+    "schedule_difficulty": 72,
+    "culture": 77,
+    "rivalry_intensity": 77
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "11-18-0",
+     "state_rank": 261,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "15-18-0",
+     "state_rank": 247,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "5-3-0",
+     "state_rank": 260,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "LaGrange Park (Nazareth Academy)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 3,
+    "all_time": "449-439",
+    "seasons": 34,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 8
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 17
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 14
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 13
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 5,
+      "l": 22
+     },
+     {
+      "season": "2021-22",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/lagrange-park/nazareth-academy-roadrunners/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-l.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/3assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 25,
+    "three_point_rate": 56,
+    "pressure": 50,
+    "zone_rate": 33,
+    "patience": 53
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#046DFF",
+     "number": "#046DFF",
+     "accent": "#022C66"
+    },
+    "away": {
+     "body": "#046DFF",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    },
+    "alternate": {
+     "body": "#022C66",
+     "trim": "#046DFF",
+     "number": "#046DFF",
+     "accent": "#046DFF"
+    }
+   },
+   "venue": {
+    "name": "Nazareth Academy Gymnasium",
+    "archetype": "catholic",
+    "capacity": 1200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "conant",
+   "name": "Conant",
+   "mascot": "Cougars",
+   "city": "Hoffman Estates",
+   "region": "North Shore",
+   "conference": "Mid-Suburban League East",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#CC0022"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 67,
+    "roster": 71,
+    "offense": 73,
+    "defense": 73,
+    "coaching": 69,
+    "development": 70,
+    "tradition": 55,
+    "history": 49,
+    "facilities": 82,
+    "weight_room": 76,
+    "training": 76,
+    "academic_support": 83,
+    "academic_environment": 62,
+    "community": 76,
+    "student_section": 80,
+    "home_court": 80,
+    "boosters": 75,
+    "stability": 63,
+    "media": 73,
+    "recruiting_exposure": 72,
+    "youth": 71,
+    "schedule_difficulty": 75,
+    "culture": 68,
+    "rivalry_intensity": 73
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "14-15-0",
+     "state_rank": 138,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "9-21-0",
+     "state_rank": 365,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "4-5-0",
+     "state_rank": 299,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Hoffman Estates (Conant)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 7,
+    "super_sectionals": 1,
+    "regionals": 17,
+    "all_time": "712-594",
+    "seasons": 50,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 10
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 14
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 22,
+      "l": 6
+     },
+     {
+      "season": "2014-15",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2015-16",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 23,
+      "l": 7
+     },
+     {
+      "season": "2016-17",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 25,
+      "l": 5
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/hoffman-estates/conant-cougars/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-h.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 77,
+    "three_point_rate": 25,
+    "pressure": 38,
+    "zone_rate": 66,
+    "patience": 32
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#CC0022"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#CC0022",
+     "number": "#FFFFFF",
+     "accent": "#CC0022"
+    },
+    "alternate": {
+     "body": "#CC0022",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Conant Gymnasium",
+    "archetype": "modern",
+    "capacity": 2200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "schaumburg",
+   "name": "Schaumburg",
+   "mascot": "Saxons",
+   "city": "Schaumburg",
+   "region": "North Shore",
+   "conference": "Mid-Suburban League West",
+   "classification": "4A",
+   "colors": {
+    "primary": "#CC0022",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 74,
+    "roster": 76,
+    "offense": 74,
+    "defense": 80,
+    "coaching": 78,
+    "development": 78,
+    "tradition": 58,
+    "history": 59,
+    "facilities": 89,
+    "weight_room": 80,
+    "training": 74,
+    "academic_support": 81,
+    "academic_environment": 74,
+    "community": 80,
+    "student_section": 84,
+    "home_court": 81,
+    "boosters": 74,
+    "stability": 73,
+    "media": 77,
+    "recruiting_exposure": 77,
+    "youth": 77,
+    "schedule_difficulty": 68,
+    "culture": 76,
+    "rivalry_intensity": 81
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "22-11-0",
+     "state_rank": 96,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "18-12-0",
+     "state_rank": 199,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "4-4-0",
+     "state_rank": 316,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Schaumburg (H.S.)",
+    "state_titles": [
+     "2000-01 AA"
+    ],
+    "state_trophies": 2,
+    "sectionals": 3,
+    "super_sectionals": 3,
+    "regionals": 16,
+    "all_time": "807-651",
+    "seasons": 55,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 22
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 17
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 18
+     },
+     {
+      "season": "2018-19",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 23,
+      "l": 7
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 25,
+      "l": 7
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 5,
+      "l": 8
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 13
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 20
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 15
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 22,
+      "l": 11
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 12
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/schaumburg/schaumburg-saxons/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-s.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 47,
+    "three_point_rate": 62,
+    "pressure": 25,
+    "zone_rate": 25,
+    "patience": 71
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#CC0022",
+     "number": "#CC0022",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#CC0022",
+     "trim": "#C8880A",
+     "number": "#C8880A",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#CC0022",
+     "number": "#CC0022",
+     "accent": "#CC0022"
+    }
+   },
+   "venue": {
+    "name": "Schaumburg Gymnasium",
+    "archetype": "modern",
+    "capacity": 2200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "huntley",
+   "name": "Huntley",
+   "mascot": "Red Raiders",
+   "city": "Huntley",
+   "region": "Northern Illinois",
+   "conference": "Fox Valley",
+   "classification": "4A",
+   "colors": {
+    "primary": "#CC0022",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 67,
+    "roster": 73,
+    "offense": 73,
+    "defense": 71,
+    "coaching": 67,
+    "development": 70,
+    "tradition": 48,
+    "history": 43,
+    "facilities": 75,
+    "weight_room": 80,
+    "training": 73,
+    "academic_support": 81,
+    "academic_environment": 68,
+    "community": 73,
+    "student_section": 75,
+    "home_court": 75,
+    "boosters": 72,
+    "stability": 75,
+    "media": 72,
+    "recruiting_exposure": 72,
+    "youth": 70,
+    "schedule_difficulty": 70,
+    "culture": 68,
+    "rivalry_intensity": 69
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "12-19-0",
+     "state_rank": 277,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "8-23-0",
+     "state_rank": 368,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "6-3-0",
+     "state_rank": 155,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Huntley",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "regionals": 9,
+    "all_time": "620-624",
+    "seasons": 48,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 18
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 22
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 22
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 23
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 15
+     },
+     {
+      "season": "2019-20",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 27,
+      "l": 7
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 4
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 27,
+      "l": 6
+     },
+     {
+      "season": "2022-23",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 11
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 11
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 19
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 23
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/huntley/huntley-red-raiders/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-h.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 61,
+    "three_point_rate": 66,
+    "pressure": 54,
+    "zone_rate": 34,
+    "patience": 47
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "double-stripe",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#CC0022",
+     "number": "#CC0022",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#CC0022",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#CC0022",
+     "number": "#FFFFFF",
+     "accent": "#CC0022"
+    }
+   },
+   "venue": {
+    "name": "Huntley Gymnasium",
+    "archetype": "modern",
+    "capacity": 2400,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "lake-zurich",
+   "name": "Lake Zurich",
+   "mascot": "Bears",
+   "city": "Lake Zurich",
+   "region": "North Shore",
+   "conference": "North Suburban",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 73,
+    "roster": 78,
+    "offense": 78,
+    "defense": 80,
+    "coaching": 80,
+    "development": 75,
+    "tradition": 49,
+    "history": 43,
+    "facilities": 90,
+    "weight_room": 86,
+    "training": 79,
+    "academic_support": 76,
+    "academic_environment": 69,
+    "community": 82,
+    "student_section": 83,
+    "home_court": 85,
+    "boosters": 79,
+    "stability": 83,
+    "media": 79,
+    "recruiting_exposure": 75,
+    "youth": 78,
+    "schedule_difficulty": 81,
+    "culture": 79,
+    "rivalry_intensity": 82
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "13-18-0",
+     "state_rank": 154,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "14-16-0",
+     "state_rank": 132,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "4-3-0",
+     "state_rank": 218,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Lake Zurich",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "regionals": 10,
+    "all_time": "733-699",
+    "seasons": 62,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 23,
+      "l": 9
+     },
+     {
+      "season": "2015-16",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 24,
+      "l": 10
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2017-18",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 26,
+      "l": 8
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 22
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 9,
+      "l": 21
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 2,
+      "l": 10
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 14
+     },
+     {
+      "season": "2023-24",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 9
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 18
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 16
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/lake-zurich/lake-zurich-bears/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-l.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 65,
+    "three_point_rate": 35,
+    "pressure": 69,
+    "zone_rate": 34,
+    "patience": 61
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "gradient-hem",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Lake Zurich Gymnasium",
+    "archetype": "modern",
+    "capacity": 2000,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "zion-benton",
+   "name": "Zion-Benton",
+   "mascot": "Zee-Bees",
+   "city": "Zion",
+   "region": "North Shore",
+   "conference": "North Suburban",
+   "classification": "4A",
+   "colors": {
+    "primary": "#8F0018",
+    "secondary": "#FFFFFF"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 2,
+   "ratings": {
+    "overall": 69,
+    "roster": 70,
+    "offense": 65,
+    "defense": 69,
+    "coaching": 72,
+    "development": 72,
+    "tradition": 60,
+    "history": 49,
+    "facilities": 78,
+    "weight_room": 70,
+    "training": 71,
+    "academic_support": 72,
+    "academic_environment": 84,
+    "community": 66,
+    "student_section": 72,
+    "home_court": 68,
+    "boosters": 70,
+    "stability": 78,
+    "media": 71,
+    "recruiting_exposure": 70,
+    "youth": 69,
+    "schedule_difficulty": 79,
+    "culture": 67,
+    "rivalry_intensity": 72
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "8-22-0",
+     "state_rank": 336,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "7-25-0",
+     "state_rank": 352,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "3-5-0",
+     "state_rank": 425,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Zion (Z.-Benton)",
+    "state_titles": [],
+    "state_trophies": 1,
+    "sectionals": 4,
+    "super_sectionals": 1,
+    "regionals": 19,
+    "all_time": "811-402",
+    "seasons": 44,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 10
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 15
+     },
+     {
+      "season": "2012-13",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 25,
+      "l": 6
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 26,
+      "l": 4
+     },
+     {
+      "season": "2019-20",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/zion/zion-benton-zee-bees/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-w.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 35,
+    "three_point_rate": 48,
+    "pressure": 25,
+    "zone_rate": 65,
+    "patience": 48
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "classic",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#8F0018",
+     "number": "#8F0018",
+     "accent": "#FFFFFF"
+    },
+    "away": {
+     "body": "#8F0018",
+     "trim": "#FFFFFF",
+     "number": "#FFFFFF",
+     "accent": "#FFFFFF"
+    },
+    "alternate": {
+     "body": "#111111",
+     "trim": "#8F0018",
+     "number": "#FFFFFF",
+     "accent": "#8F0018"
+    }
+   },
+   "venue": {
+    "name": "Zion-Benton Gymnasium",
+    "archetype": "fieldhouse",
+    "capacity": 2600,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "oswego-east",
+   "name": "Oswego East",
+   "mascot": "Wolves",
+   "city": "Oswego",
+   "region": "West Suburbs",
+   "conference": "SouthWest Prairie",
+   "classification": "4A",
+   "colors": {
+    "primary": "#022C66",
+    "secondary": "#454444"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 4,
+   "ratings": {
+    "overall": 75,
+    "roster": 79,
+    "offense": 77,
+    "defense": 79,
+    "coaching": 82,
+    "development": 77,
+    "tradition": 54,
+    "history": 45,
+    "facilities": 93,
+    "weight_room": 85,
+    "training": 76,
+    "academic_support": 60,
+    "academic_environment": 62,
+    "community": 81,
+    "student_section": 77,
+    "home_court": 77,
+    "boosters": 78,
+    "stability": 80,
+    "media": 83,
+    "recruiting_exposure": 80,
+    "youth": 84,
+    "schedule_difficulty": 80,
+    "culture": 81,
+    "rivalry_intensity": 83
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "21-10-0",
+     "state_rank": 67,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "19-11-0",
+     "state_rank": 80,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "1-8-0",
+     "state_rank": 402,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Oswego (East)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "regionals": 4,
+    "all_time": "379-222",
+    "seasons": 21,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 22
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 15
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 12
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2018-19",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 24,
+      "l": 8
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 11
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 3
+     },
+     {
+      "season": "2021-22",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 33,
+      "l": 2
+     },
+     {
+      "season": "2022-23",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 29,
+      "l": 6
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 11
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 10
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 12
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/oswego/oswego-east-wolves/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-o.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 68,
+    "three_point_rate": 61,
+    "pressure": 25,
+    "zone_rate": 25,
+    "patience": 48
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#454444"
+    },
+    "away": {
+     "body": "#022C66",
+     "trim": "#454444",
+     "number": "#FFFFFF",
+     "accent": "#454444"
+    },
+    "alternate": {
+     "body": "#454444",
+     "trim": "#022C66",
+     "number": "#022C66",
+     "accent": "#022C66"
+    }
+   },
+   "venue": {
+    "name": "Oswego East Gymnasium",
+    "archetype": "modern",
+    "capacity": 2000,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "minooka",
+   "name": "Minooka",
+   "mascot": "Indians",
+   "city": "Minooka",
+   "region": "South Suburbs",
+   "conference": "SouthWest Prairie",
+   "classification": "4A",
+   "colors": {
+    "primary": "#CC4E10",
+    "secondary": "#222222"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 68,
+    "roster": 72,
+    "offense": 70,
+    "defense": 73,
+    "coaching": 75,
+    "development": 74,
+    "tradition": 47,
+    "history": 42,
+    "facilities": 82,
+    "weight_room": 76,
+    "training": 75,
+    "academic_support": 61,
+    "academic_environment": 79,
+    "community": 73,
+    "student_section": 79,
+    "home_court": 79,
+    "boosters": 70,
+    "stability": 74,
+    "media": 79,
+    "recruiting_exposure": 71,
+    "youth": 76,
+    "schedule_difficulty": 73,
+    "culture": 71,
+    "rivalry_intensity": 75
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "18-14-0",
+     "state_rank": 152,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "14-17-0",
+     "state_rank": 265,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "1-6-0",
+     "state_rank": 518,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Minooka",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 2,
+    "all_time": "1070-1129",
+    "seasons": 84,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 16
+     },
+     {
+      "season": "2015-16",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 23,
+      "l": 9
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 9
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 15
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 22
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 3,
+      "l": 28
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 5
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 11
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 25
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 20
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 14
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 17
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/minooka/minooka-indians/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-m.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 58,
+    "three_point_rate": 28,
+    "pressure": 34,
+    "zone_rate": 25,
+    "patience": 49
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "side-panel",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#CC4E10",
+     "number": "#CC4E10",
+     "accent": "#222222"
+    },
+    "away": {
+     "body": "#CC4E10",
+     "trim": "#222222",
+     "number": "#222222",
+     "accent": "#222222"
+    },
+    "alternate": {
+     "body": "#222222",
+     "trim": "#CC4E10",
+     "number": "#CC4E10",
+     "accent": "#CC4E10"
+    }
+   },
+   "venue": {
+    "name": "Minooka Gymnasium",
+    "archetype": "modern",
+    "capacity": 2200,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "plainfield-east",
+   "name": "Plainfield East",
+   "mascot": "Bengals",
+   "city": "Plainfield",
+   "region": "South Suburbs",
+   "conference": "SouthWest Prairie",
+   "classification": "4A",
+   "colors": {
+    "primary": "#CC4E10",
+    "secondary": "#00824B"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 3,
+   "ratings": {
+    "overall": 73,
+    "roster": 80,
+    "offense": 77,
+    "defense": 79,
+    "coaching": 79,
+    "development": 80,
+    "tradition": 44,
+    "history": 45,
+    "facilities": 84,
+    "weight_room": 84,
+    "training": 78,
+    "academic_support": 76,
+    "academic_environment": 70,
+    "community": 77,
+    "student_section": 83,
+    "home_court": 79,
+    "boosters": 74,
+    "stability": 74,
+    "media": 84,
+    "recruiting_exposure": 78,
+    "youth": 77,
+    "schedule_difficulty": 73,
+    "culture": 76,
+    "rivalry_intensity": 78
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "12-20-0",
+     "state_rank": 258,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "20-13-0",
+     "state_rank": 144,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "4-5-0",
+     "state_rank": 204,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Plainfield (East)",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "regionals": 2,
+    "all_time": "230-244",
+    "seasons": 17,
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 18,
+      "l": 12
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 11
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 21
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 12
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 11
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 9,
+      "l": 22
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 5,
+      "l": 6
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 18
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 20
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 20
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 13
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/plainfield/plainfield-east-bengals/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-p.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 29,
+    "three_point_rate": 40,
+    "pressure": 62,
+    "zone_rate": 56,
+    "patience": 38
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#CC4E10",
+     "number": "#CC4E10",
+     "accent": "#00824B"
+    },
+    "away": {
+     "body": "#CC4E10",
+     "trim": "#00824B",
+     "number": "#00824B",
+     "accent": "#00824B"
+    },
+    "alternate": {
+     "body": "#00824B",
+     "trim": "#CC4E10",
+     "number": "#CC4E10",
+     "accent": "#CC4E10"
+    }
+   },
+   "venue": {
+    "name": "Plainfield East Gymnasium",
+    "archetype": "modern",
+    "capacity": 2000,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "elgin",
+   "name": "Elgin",
+   "mascot": "Maroons",
+   "city": "Elgin",
+   "region": "Northern Illinois",
+   "conference": "Upstate Eight West",
+   "classification": "4A",
+   "colors": {
+    "primary": "#8F0018",
+    "secondary": "#C8880A"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 1,
+   "ratings": {
+    "overall": 62,
+    "roster": 57,
+    "offense": 55,
+    "defense": 59,
+    "coaching": 54,
+    "development": 57,
+    "tradition": 93,
+    "history": 90,
+    "facilities": 59,
+    "weight_room": 62,
+    "training": 57,
+    "academic_support": 75,
+    "academic_environment": 70,
+    "community": 58,
+    "student_section": 52,
+    "home_court": 52,
+    "boosters": 52,
+    "stability": 80,
+    "media": 49,
+    "recruiting_exposure": 53,
+    "youth": 59,
+    "schedule_difficulty": 58,
+    "culture": 55,
+    "rivalry_intensity": 53
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "2-29-0",
+     "state_rank": 655,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "5-27-0",
+     "state_rank": 620,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "0-7-0",
+     "state_rank": 687,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Elgin (H.S.)",
+    "state_titles": [
+     "1923-24",
+     "1924-25"
+    ],
+    "state_trophies": 6,
+    "sectionals": 21,
+    "super_sectionals": 6,
+    "regionals": 42,
+    "all_time": "1516-816",
+    "seasons": 120,
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2011-12",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/elgin/elgin-maroons/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-e.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 69,
+    "three_point_rate": 55,
+    "pressure": 40,
+    "zone_rate": 32,
+    "patience": 70
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "throwback-block",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#8F0018",
+     "number": "#8F0018",
+     "accent": "#C8880A"
+    },
+    "away": {
+     "body": "#8F0018",
+     "trim": "#C8880A",
+     "number": "#FFFFFF",
+     "accent": "#C8880A"
+    },
+    "alternate": {
+     "body": "#C8880A",
+     "trim": "#8F0018",
+     "number": "#8F0018",
+     "accent": "#8F0018"
+    }
+   },
+   "venue": {
+    "name": "Elgin Gymnasium",
+    "archetype": "historic",
+    "capacity": 2500,
+    "capacity_verified": false
+   },
+   "rivals": []
+  },
+  {
+   "id": "bartlett",
+   "name": "Bartlett",
+   "mascot": "Hawks",
+   "city": "Bartlett",
+   "region": "Northern Illinois",
+   "conference": "Upstate Eight West",
+   "classification": "4A",
+   "colors": {
+    "primary": "#005B34",
+    "secondary": "#022C66"
+   },
+   "verified": {
+    "colors": true,
+    "conference": true,
+    "classification": true,
+    "venue": false
+   },
+   "tier": 2,
+   "ratings": {
+    "overall": 65,
+    "roster": 69,
+    "offense": 64,
+    "defense": 68,
+    "coaching": 70,
+    "development": 69,
+    "tradition": 43,
+    "history": 43,
+    "facilities": 77,
+    "weight_room": 74,
+    "training": 67,
+    "academic_support": 71,
+    "academic_environment": 67,
+    "community": 67,
+    "student_section": 62,
+    "home_court": 65,
+    "boosters": 69,
+    "stability": 76,
+    "media": 60,
+    "recruiting_exposure": 71,
+    "youth": 68,
+    "schedule_difficulty": 66,
+    "culture": 70,
+    "rivalry_intensity": 71
+   },
+   "ratings_source": "game-balance estimate built from documented results (MaxPreps IL ratings 2024-25..2026-27, IHSA state-series history) by tools/build-schools.mjs; not an official rating",
+   "record": {
+    "2024-25": {
+     "overall": "12-18-0",
+     "state_rank": 358,
+     "of": 763
+    },
+    "2025-26": {
+     "overall": "9-24-0",
+     "state_rank": 445,
+     "of": 767
+    },
+    "2026-27": {
+     "overall": "6-2-0",
+     "state_rank": 277,
+     "of": 698,
+     "in_progress": true
+    }
+   },
+   "ihsa": {
+    "name": "Bartlett",
+    "state_titles": [],
+    "state_trophies": 0,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "regionals": 4,
+    "all_time": "119-160",
+    "seasons": 11,
+    "recent": [
+     {
+      "season": "2017-18",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ]
+   },
+   "sources": {
+    "maxpreps": "https://www.maxpreps.com/il/bartlett/bartlett-hawks/basketball/",
+    "ihsa_history": "https://www.ihsa.org/data/bkb/records/sum-b.htm",
+    "ihsa_class": "https://www.ihsa.org/archive/bkb/2025-26/4assign.htm",
+    "colors": "MaxPreps school listing (MaxPreps palette colours)"
+   },
+   "coach": {
+    "pace": 74,
+    "three_point_rate": 49,
+    "pressure": 52,
+    "zone_rate": 25,
+    "patience": 49
+   },
+   "uniforms": {
+    "manufacturer": "unverified",
+    "template": "double-stripe",
+    "home": {
+     "body": "#FFFFFF",
+     "trim": "#005B34",
+     "number": "#005B34",
+     "accent": "#022C66"
+    },
+    "away": {
+     "body": "#005B34",
+     "trim": "#022C66",
+     "number": "#FFFFFF",
+     "accent": "#022C66"
+    },
+    "alternate": {
+     "body": "#022C66",
+     "trim": "#005B34",
+     "number": "#005B34",
+     "accent": "#005B34"
+    }
+   },
+   "venue": {
+    "name": "Bartlett Gymnasium",
+    "archetype": "modern",
+    "capacity": 2000,
+    "capacity_verified": false
+   },
+   "rivals": []
   }
  ]
 }

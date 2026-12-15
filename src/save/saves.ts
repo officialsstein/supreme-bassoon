@@ -103,7 +103,22 @@ const baseSettings = (): Settings => ({
 /** Loads settings, filling in new defaults. */
 export function loadSettings(): Settings {
   const d = defaultSettings();
-  try { const raw = localStorage.getItem('ih27.settings'); if (!raw) return d; const s = JSON.parse(raw) as Partial<Settings>; return { ...d, ...s, audio: { ...d.audio, ...(s.audio ?? {}) }, touch: { ...d.touch, ...(s.touch ?? {}) } }; } catch { return d; }
+  try { const raw = localStorage.getItem('ih27.settings'); if (!raw) return d; return migrateSettings(d, JSON.parse(raw) as Partial<Settings>); } catch { return d; }
 }
 /** Saves settings. */
 export function saveSettings(s: Settings): void { try { localStorage.setItem('ih27.settings', JSON.stringify(s)); } catch { /* ignore */ } }
+
+/**
+ * Merges saved settings over the defaults. Saves still on the old announcer defaults (PA 0.8,
+ * commentary 0.7, duck 0.55, which left the voices hard to hear) move to the new ones; a level
+ * the player changed by hand is kept.
+ */
+export function migrateSettings(d: Settings, s: Partial<Settings>): Settings {
+  const audio = { ...d.audio, ...(s.audio ?? {}) };
+  if (s.audio && s.audio.duck === 0.55) {
+    audio.duck = d.audio.duck;
+    if (s.audio.pa === 0.8) audio.pa = d.audio.pa;
+    if (s.audio.commentary === 0.7) audio.commentary = d.audio.commentary;
+  }
+  return { ...d, ...s, audio, touch: { ...d.touch, ...(s.touch ?? {}) } };
+}

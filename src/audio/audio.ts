@@ -1,8 +1,35 @@
-// Procedural audio: every sound is synthesised with WebAudio (no downloaded samples), routed
+// Game audio: mostly synthesised with WebAudio, plus three recorded crowd reactions (round 5:
+// assets/audio/, licensed CC-BY 4.0 and CC0, see assets/provenance.yaml), routed
 // through buses (master > sfx / crowd / band / pa / commentary) with a gym reverb sized from
 // the venue. The PA announcer and the commentator use the browser's speech synthesis when it
 // is available and enabled; their lines are original, generic text (no real broadcasters).
 import type { MatchEvent } from '../match/types';
+
+/** Recorded crowd reactions, layered over the synthesised cheer. */
+const REACTION_URLS = {
+  dunk: new URL('../../assets/audio/cheer_dunk.mp3', import.meta.url).href,
+  three: new URL('../../assets/audio/cheer_three.mp3', import.meta.url).href,
+  applause: new URL('../../assets/audio/applause.mp3', import.meta.url).href,
+};
+/** A recorded crowd reaction. */
+export type Reaction = keyof typeof REACTION_URLS;
+
+/**
+ * Which recorded reaction (and how loud, 0..1) a match event gets: the big roar for a dunk, a
+ * rising cheer for a three, applause for an and-one or a block. The home crowd is most of the gym,
+ * so road plays get a smaller reaction. Null for everything else.
+ */
+export function reactionFor(e: MatchEvent): { clip: Reaction; gain: number } | null {
+  const road = (t: 0 | 1): number => (t === 0 ? 1 : 0.45);
+  if (e.t === 'score') {
+    if (e.dunk) return { clip: 'dunk', gain: road(e.team) * (e.clutch ? 1 : 0.9) };
+    if (e.three) return { clip: 'three', gain: road(e.team) * (e.clutch ? 1 : 0.85) };
+    if (e.and1) return { clip: 'applause', gain: road(e.team) * 0.8 };
+    return null;
+  }
+  if (e.t === 'block') return { clip: 'applause', gain: road(e.team) * 0.6 };
+  return null;
+}
 
 /** Volume settings 0..1 per bus. */
 export interface AudioSettings {
@@ -14,7 +41,7 @@ export interface AudioSettings {
   /** How far the crowd bed drops while the announcer talks, 0..1. */
   duck: number;
 }
-export const defaultAudio = (): AudioSettings => ({ master: 0.8, sfx: 0.9, crowd: 0.7, band: 0.5, pa: 0.8, commentary: 0.7, speech: true, pregame: true, paVoice: '', commentaryVoice: '', analystVoice: '', duck: 0.55 });
+export const defaultAudio = (): AudioSettings => ({ master: 0.8, sfx: 0.9, crowd: 0.7, band: 0.5, pa: 1, commentary: 1, speech: true, pregame: true, paVoice: '', commentaryVoice: '', analystVoice: '', duck: 0.8 });
 
 /** Synthesised game audio. */
 export class GameAudio {
@@ -24,6 +51,7 @@ export class GameAudio {
   private crowdGain: GainNode | null = null; private crowdFilter: BiquadFilterNode | null = null;
   private noise: AudioBuffer | null = null;
   private excite = 0.2;
+  private clips = new Map<Reaction, AudioBuffer>();
   settings: AudioSettings = defaultAudio();
 
   /** Lazily creates the context (browsers require a user gesture). */
@@ -51,6 +79,20 @@ export class GameAudio {
     src.connect(this.crowdFilter); this.crowdFilter.connect(this.crowdGain); this.crowdGain.connect(this.buses.crowd); this.crowdGain.connect(this.reverb);
     src.start();
     this.apply();
+    // Recorded reactions load in the background; until they arrive only the synthesised cheer plays.
+    for (const [k, url] of Object.entries(REACTION_URLS) as [Reaction, string][]) {
+      void fetch(url).then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b)).then((buf) => { this.clips.set(k, buf); }).catch(() => { /* optional */ });
+    }
+  }
+
+  /** Plays a recorded crowd reaction through the crowd bus (and the gym reverb). */
+  private react(clip: Reaction, gain: number): void {
+    const buf = this.clips.get(clip), c = this.ctx;
+    if (!buf || !c || !this.buses || !this.reverb) return;
+    const s = c.createBufferSource(); s.buffer = buf; s.playbackRate.value = 0.95 + Math.random() * 0.1;
+    const g = c.createGain(); g.gain.value = gain * 0.9;
+    s.connect(g); g.connect(this.buses.crowd); g.connect(this.reverb);
+    s.start();
   }
 
   /** Re-applies bus volumes from settings. */
@@ -67,6 +109,8 @@ export class GameAudio {
     const k = on ? 1 - this.settings.duck : 1;
     this.buses.crowd.gain.setTargetAtTime(this.settings.crowd * k, this.ctx.currentTime, on ? 0.08 : 0.5);
     this.buses.band.gain.setTargetAtTime(this.settings.band * k, this.ctx.currentTime, on ? 0.08 : 0.5);
+    // Effects dip a little too, so a voice is never buried under squeaks and the ball.
+    this.buses.sfx.gain.setTargetAtTime(this.settings.sfx * (on ? 1 - this.settings.duck * 0.45 : 1), this.ctx.currentTime, on ? 0.08 : 0.5);
   }
 
   /** Suspends/resumes (pause menu). */
@@ -93,6 +137,7 @@ export class GameAudio {
   /** Plays the sound for one match event. */
   event(e: MatchEvent): void {
     if (!this.ctx || !this.buses) return;
+    const r = reactionFor(e); if (r) this.react(r.clip, r.gain);
     switch (e.t) {
       case 'bounce': { const o = this.osc('sine', 95, 0.18); o.frequency.exponentialRampToValueAtTime(55, this.ctx.currentTime + 0.12); this.env(o, 'sfx', 0.5, 0.002, 0.14); this.env(this.noiseSrc(0.05, 1400, 1), 'sfx', 0.15, 0.001, 0.04); break; }
       case 'squeak': { if (Math.random() < 0.6) { const o = this.osc('sawtooth', 2100 + Math.random() * 900, 0.09); o.frequency.linearRampToValueAtTime(2600 + Math.random() * 800, this.ctx.currentTime + 0.08); const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2800; f.Q.value = 6; o.connect(f); this.env(f, 'sfx', 0.05, 0.005, 0.07); } break; }

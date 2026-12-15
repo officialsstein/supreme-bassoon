@@ -10,34 +10,69 @@
 #   date: 2026-01-31
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
-- path: assets/models/human_male.glb
+- path: assets/models/mh_male_lean.glb
   origin: cc0
-  tool: "tools/build-humans.mjs (gltf-transform: texture shrink, meshopt)"
+  tool: "tools/humans/build-mh.mjs (lean male body: macro targets, rigged to the game skeleton, generated grey skin texture, three face morph targets; meshopt)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_male_athletic.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (athletic male body: macro targets, rigged to the game skeleton, generated grey skin texture, three face morph targets; meshopt)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_male_average.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (average adult male body: macro targets, rigged to the game skeleton, generated grey skin texture, three face morph targets; meshopt)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_male_heavy.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (heavy adult male body: macro targets, rigged to the game skeleton, generated grey skin texture, three face morph targets; meshopt)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_female_lean.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (lean female body: macro targets, rigged to the game skeleton, generated grey skin texture, three face morph targets; meshopt)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_female_average.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (average adult female body: macro targets, rigged to the game skeleton, generated grey skin texture, three face morph targets; meshopt)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_hair.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (six hair and beard shells cut from each body's scalp/jaw, one scene per style and body)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/mh_crowd.glb
+  origin: cc0
+  tool: "tools/humans/build-mh.mjs (one male and one female body simplified with meshoptimizer for the instanced crowd)"
+  source: {vendor: "MakeHuman Community", product: "MakeHuman 1.x assets: base mesh, macro targets, eyes, default rig and weights", url: "https://github.com/makehumancommunity/makehuman (makehuman/data, commit a8bc2d54)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: tools/humans/reference_rig.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs (formerly assets/models/human_male.glb); read by build-mh.mjs for bone names, hierarchy and rest orientations"
   source: {vendor: "Quaternius", product: "Universal Base Characters [Standard] - Superhero_Male_FullBody", url: "https://quaternius.com (fetched from the public mirror github.com/tomoponz/novel-game-prototype, assets/models/Universal Base Characters[Standard])"}
   licence: {id: CC0-1.0}
   date: 2026-12-15
-  ships: true
-- path: assets/models/human_female.glb
-  origin: cc0
-  tool: "tools/build-humans.mjs"
-  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard] - Superhero_Female_FullBody", url: "https://quaternius.com (same mirror)"}
-  licence: {id: CC0-1.0}
-  date: 2026-12-15
-  ships: true
-- path: assets/models/human_hair.glb
-  origin: cc0
-  tool: "tools/build-humans.mjs (six hairstyles rigged to the head bone, merged)"
-  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard] - Hairstyles", url: "https://quaternius.com (same mirror)"}
-  licence: {id: CC0-1.0}
-  date: 2026-12-15
-  ships: true
-- path: assets/models/human_crowd.glb
-  origin: cc0
-  tool: "tools/build-humans.mjs (bodies and four hairstyles simplified to ~12% with meshoptimizer)"
-  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard]", url: "https://quaternius.com (same mirror)"}
-  licence: {id: CC0-1.0}
-  date: 2026-12-15
-  ships: true
+  ships: false
 - path: assets/models/anims_a.glb
   origin: cc0
   tool: "tools/build-humans.mjs (60 of 120 clips kept, scale tracks and non-pelvis translation dropped, resampled)"
@@ -66,3 +101,31 @@
   licence: {id: none, note: "School trademarks. Not committed (gitignored) and not in the release build (LOGO_PACK=off). Personal builds only."}
   date: 2026-12-15
   ships: false
+- path: assets/env/school_hall_256.hdr
+  origin: cc0
+  tool: "tools/shrink-hdr.mjs (1k HDRI box-downsampled to 256x128, flat RGBE)"
+  source: {vendor: "Poly Haven (Dimitrios Savva, Jarod Guest)", product: "School Hall HDRI", url: "https://polyhaven.com/a/school_hall (file: dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/school_hall_1k.hdr)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/audio/cheer_dunk.mp3
+  origin: licensed
+  tool: "ffmpeg (cut from 5.6 s, 7 s long, fades, mono, loudnorm, 64 kbps MP3); credits in assets/audio/CREDITS.md and the About screen"
+  source: {vendor: "Gregor Quendel (via OpenGameArt.org)", product: "Free Crowd Cheering Sounds - 04 Strong cheering II (Short)", url: "https://opengameart.org/content/free-crowd-cheering-sounds"}
+  licence: {id: CC-BY-4.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/audio/cheer_three.mp3
+  origin: licensed
+  tool: "ffmpeg (cut from 5.8 s, 7.5 s long, fades, mono, loudnorm, 64 kbps MP3); credits in assets/audio/CREDITS.md and the About screen"
+  source: {vendor: "Gregor Quendel (via OpenGameArt.org)", product: "Free Crowd Cheering Sounds - 03 Strong cheering I", url: "https://opengameart.org/content/free-crowd-cheering-sounds"}
+  licence: {id: CC-BY-4.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/audio/applause.mp3
+  origin: cc0
+  tool: "ffmpeg (cut from 2 s, 5 s long, fades, mono, loudnorm, 64 kbps MP3); credits in assets/audio/CREDITS.md and the About screen"
+  source: {vendor: "eXpl0it3r (via OpenGameArt.org)", product: "Applause in a large hall or church", url: "https://opengameart.org/content/applause-in-a-large-hall-or-church"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true

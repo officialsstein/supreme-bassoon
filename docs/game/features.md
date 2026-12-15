@@ -73,10 +73,23 @@ with the reason, or it is absent.
 | Broadcast booth: play-by-play caller plus a separate colour analyst, paced and context-aware; PA that sells home buckets, calls the bonus and signs off | Built | `tests/unit/audio/booth.test.ts` |
 | School logos on the court and the scorebug | Built (personal build only) | Needs the local logo pack; the public release is built with `LOGO_PACK=off` and shows original text marks |
 
+## Round 5 additions
+| Feature | Status | Notes |
+|---|---|---|
+| Louder, clearer PA and commentary: speech plays at the full role volume (no longer master x role), unlocked on the first tap (iOS), crowd and effects duck harder under a voice, and more play-by-play is spoken instead of caption-only. Older saved settings are migrated | Built | `tests/unit/audio/announcer_volume.test.ts`. Not heard on real devices here: headless tests cannot play speech |
+| New human models for players, coaches, officials and spectators: six MakeHuman bodies (lean, athletic, average, heavy men; lean and average women), realistic proportions, faces with three blended face-shape morphs per person, eyes, generated skin texture, hair and beard shells fitted to each body, baggy basketball shorts | Built | Built by `tools/humans/build-mh.mjs` from MakeHuman CC0 data on the existing CC0 animation rig. `tests/unit/render/humans_bodies.test.ts` |
+| Rendering upgrade (still three.js): image-based lighting from a CC0 Poly Haven school-hall HDRI (Medium and High), sharper floor and 16x anisotropic textures, and on High an MSAA post chain with ground-truth ambient occlusion and tone mapping | Built | `src/render/post.ts`. Settings → Graphics → Quality. Performance on real GPUs not measured |
+| Offense: off-ball set plays (pin-down, flare screen, back screen) with a screener who plants in a screen stance and a cutter who comes off his shoulder; the passer looks for the cutter; callable from Pause → Strategy | Built | `offense.plays` in `match_tuning.json`; `tests/unit/match/plays_and_fronts.test.ts` |
+| Defense: match-up zone and box-and-one (on the top scorer) added to man, 2-3, 3-2, 1-3-1 and the presses; fronting the post; CPU coaches pick them from their tendencies and the game (a post who scores gets fronted, a hot scorer gets a box-and-one) | Built | `defense` in `match_tuning.json`; Pause → Strategy for your team |
+| 25 more teams: 10 Chicago Public League (Farragut, King, Lindblom, Jones, Von Steuben, North Lawndale, Clemente, Brooks, Corliss, Mather) and 15 Chicagoland (Sandburg, Andrew, Richards, Riverside-Brookfield, Nazareth, Conant, Schaumburg, Huntley, Lake Zurich, Zion-Benton, Oswego East, Minooka, Plainfield East, Elgin, Bartlett) | Built | Class, conference, colours, records and rankings from IHSA and MaxPreps via `tools/research-schools.mjs`; ratings are game-balance estimates |
+| Denser arenas: fans packed about 18 inches apart and fuller Medium-quality crowds | Built | |
+| Recorded crowd reactions for dunks, threes, and-ones and blocks, layered over the synthesised crowd | Built | Gregor Quendel (CC-BY 4.0) and eXpl0it3r (CC0) via OpenGameArt; credits in `assets/audio/CREDITS.md`. `tests/unit/audio/reactions.test.ts` |
+| Bench side: folding chairs (home chairs in the school colour), towels, floor mats, water cooler and bottle carrier, ball racks, scorer's table laptops, possession arrow and bonus lights | Built | |
+
 ## Modes
 | Mode | Status | Notes |
 |---|---|---|
-| Play Now | Built | Any two of 174 schools; control home, away or neither; rules, difficulty, quarter length, attendance, theme, uniforms, sliders, seed |
+| Play Now | Built | Any two of 199 schools; control home, away or neither; rules, difficulty, quarter length, attendance, theme, uniforms, sliders, seed |
 | Spectator | Built | CPU vs CPU with every camera |
 | Dynasty | Built | Schedule (conference round robin, holiday tournaments, non-conference), statewide sim, Elo rankings, standings, news and social feed, state series, offseason (graduation, progression, freshmen, coaching carousel, college interest, program ratings drifting with results), history |
 | Road to State | Built | Class bracket of every school in the class; auto or manual seeding; regional semifinal through the state final, plus a third-place game |

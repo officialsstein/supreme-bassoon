@@ -55,7 +55,7 @@ export class Crowd {
   constructor(seatsIn: Seat[], home: School, away: School, theme: CrowdTheme, fill: number, density: number, seed: number, lib: HumanLib | null = null) {
     const rng: Rng = makeRng(seed);
     const keepStudents = Math.min(1, fill + 0.25);
-    const thin = density === 0 ? 0.45 : density === 1 ? 0.8 : 1;
+    const thin = density === 0 ? 0.45 : density === 1 ? 0.93 : 1;
     this.seats = seatsIn.filter(s => rng() < (s.section === 'student' || s.section === 'awayStudent' ? keepStudents : s.section === 'away' ? fill * 0.75 : fill) * thin);
     const n = this.count = this.seats.length;
     this.phase = new Float32Array(n); this.standBias = new Float32Array(n); this.kind = new Uint8Array(n);

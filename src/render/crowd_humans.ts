@@ -1,4 +1,4 @@
-// Human crowd: the simplified CC0 bodies (human_crowd.glb) are posed with library clips plus arm
+// Human crowd: the simplified CC0 MakeHuman bodies (mh_crowd.glb) are posed with library clips plus arm
 // IK, then baked into static meshes, one per pose and body type. Each pose is an InstancedMesh;
 // every frame each fan is drawn with the pose that fits what they are doing (sitting, nodding,
 // standing, clapping in two beats, arms up, jumping, leaning on the rail). Clothing and skin are
@@ -74,7 +74,7 @@ function bake(L: HumanLib, type: CrowdType, pose: PoseDef): THREE.BufferGeometry
   let h = 0;
   for (let i = 0; i < rest.length / 3; i++) { body.getVertexPosition(i, v).applyMatrix4(body.matrixWorld); rest.set([v.x, v.y, v.z], i * 3); h = Math.max(h, v.y); }
   const hairScene = L.crowd.scenes.find((s) => s.name === type.hair);
-  let hair: THREE.SkinnedMesh | null = null;
+  let hair: THREE.SkinnedMesh | null = L.hair.get(type.hair) ?? null;
   hairScene?.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) hair = o as THREE.SkinnedMesh; });
   let hairMesh: THREE.SkinnedMesh | null = null;
   if (hair) {

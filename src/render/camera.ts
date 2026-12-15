@@ -82,7 +82,8 @@ export class CameraRig {
       case 'free': {
         const f = this.free;
         this.tPos.set(f.x, f.y, f.z);
-        this.tLook.set(f.x + Math.cos(f.yaw) * Math.cos(f.pitch), f.y + Math.sin(f.pitch), f.z + Math.sin(f.yaw) * Math.cos(f.pitch));
+        // Aim 30 ft out, so easing between two looks turns the view instead of swinging it.
+        this.tLook.set(f.x + Math.cos(f.yaw) * Math.cos(f.pitch) * 30, f.y + Math.sin(f.pitch) * 30, f.z + Math.sin(f.yaw) * Math.cos(f.pitch) * 30);
         fov = 55; break;
       }
     }

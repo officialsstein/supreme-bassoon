@@ -254,7 +254,8 @@ export function buildGym(home: School, quality: number, extraBanners: string[][]
       if (axis === 'z') { bench.translate((from + to) / 2, y + 1.4, side * (off + depth * 0.35)); riser.translate((from + to) / 2, (y + 0.6) / 2, side * (off + depth * 0.5)); }
       else { bench.translate(side * (off + depth * 0.35), y + 1.4, (from + to) / 2); riser.translate(side * (off + depth * 0.5), (y + 0.6) / 2, (from + to) / 2); }
       benchGeos.push(bench); riserGeos.push(riser);
-      for (let t = from + 0.9; t < to - 0.6; t += 1.75) {
+      // About 18 inches a fan, as bleachers are sold and packed for a big game.
+      for (let t = from + 0.8; t < to - 0.5; t += 1.5) {
         const tn = (t - from) / len;
         const p = axis === 'z' ? { x: t, z: side * (off + depth * 0.4) } : { x: side * (off + depth * 0.4), z: t };
         seats.push({ x: p.x, y: y + 1.5, z: p.z, face: axis === 'z' ? (side > 0 ? Math.PI : 0) : (side > 0 ? -Math.PI / 2 : Math.PI / 2), section: section(tn, r), row: r });
@@ -362,19 +363,7 @@ export function buildGym(home: School, quality: number, extraBanners: string[][]
   const front = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 2), new THREE.MeshBasicMaterial({ map: signTexture(s.name, P, onColor(P, S2)) }));
   front.position.set(0, 1.3, 1.22); table.add(front);
   table.position.set(0, 0, -COURT.halfWid - 4.2); g.add(table);
-  const chairMat = new THREE.MeshStandardMaterial({ color: '#2a2d33', roughness: 0.6 });
-  const chairGeos: THREE.BufferGeometry[] = [];
-  for (const sx of [-1, 1]) for (let i = 0; i < 12; i++) {
-    const x = sx * (7 + i * 1.7);
-    const seat = new THREE.BoxGeometry(1.4, 0.2, 1.4); seat.translate(x, 1.5, -COURT.halfWid - 2.9); chairGeos.push(seat);
-    const back = new THREE.BoxGeometry(1.4, 1.5, 0.2); back.translate(x, 2.3, -COURT.halfWid - 3.6); chairGeos.push(back);
-  }
-  g.add(new THREE.Mesh(mergeGeometries(chairGeos), chairMat));
-  // Water cooler and towels: the managers' station at each bench end.
-  for (const sx of [-1, 1]) {
-    const cooler = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.8, 16), new THREE.MeshStandardMaterial({ color: sx < 0 ? P : '#e05a1c' }));
-    cooler.position.set(sx * 28, 0.9, -COURT.halfWid - 3.2); g.add(cooler);
-  }
+  sideline(g, P, s.colors.secondary);
 
   dressGym(g, spec, s, { roomHalfL, roomHalfW, H, topY: rows * rise, back: halfW + 1.5 + bleachDepth, finals });
 
@@ -393,6 +382,65 @@ interface RoomDims { roomHalfL: number; roomHalfW: number; H: number; topY: numb
  * Set dressing shared by every gym, switched by {@link GymExtras}: a suspended running track,
  * rafter pennants, a US flag, exit signs, a two-tone stripe round the walls and corner doors.
  */
+/**
+ * The bench side of the floor: a rubber mat and a row of folding chairs per team (home chairs in the
+ * school colour), towels over every other chair back, a water-bottle carrier and a ball rack at each
+ * bench end, and the scorer's table furniture (laptops, possession arrow, bonus lights).
+ * Benches sit where the engine seats the players (x = +-(7 + 1.7 i), z = -halfWid - 2.6).
+ */
+function sideline(g: THREE.Group, P: string, S2: string): void {
+  const z0 = -COURT.halfWid - 2.9;
+  const geos = { frame: [] as THREE.BufferGeometry[], home: [] as THREE.BufferGeometry[], away: [] as THREE.BufferGeometry[], towel: [] as THREE.BufferGeometry[], mat: [] as THREE.BufferGeometry[] };
+  const box = (arr: THREE.BufferGeometry[], w: number, h: number, d: number, x: number, y: number, z: number, rx = 0): void => {
+    const b = new THREE.BoxGeometry(w, h, d); if (rx) b.rotateX(rx); b.translate(x, y, z); arr.push(b);
+  };
+  for (const sx of [-1, 1]) {
+    // Rubber floor mat under the bench.
+    box(geos.mat, 12 * 1.7 + 2, 0.06, 3.6, sx * (7 + 5.5 * 1.7), 0.03, z0 - 0.3);
+    for (let i = 0; i < 12; i++) {
+      const x = sx * (7 + i * 1.7), col = sx < 0 ? geos.home : geos.away;
+      // Folding chair: four legs, padded seat and back in the team colour.
+      for (const [lx, lz] of [[-0.55, 0.5], [0.55, 0.5], [-0.55, -0.55], [0.55, -0.55]]) box(geos.frame, 0.08, 1.45, 0.08, x + lx, 0.72, z0 + lz);
+      box(col, 1.35, 0.22, 1.3, x, 1.5, z0);
+      box(col, 1.35, 1.05, 0.16, x, 2.45, z0 - 0.62, -0.08);
+      box(geos.frame, 0.06, 1.2, 0.06, x - 0.6, 2.2, z0 - 0.6); box(geos.frame, 0.06, 1.2, 0.06, x + 0.6, 2.2, z0 - 0.6);
+      // A towel over every other chair back.
+      if (i % 2 === 0) { box(geos.towel, 0.9, 0.06, 0.55, x, 3.0, z0 - 0.62); box(geos.towel, 0.9, 0.9, 0.05, x, 2.55, z0 - 0.38); }
+    }
+  }
+  const std = (c: string, r = 0.7): THREE.MeshStandardMaterial => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  g.add(new THREE.Mesh(mergeGeometries(geos.frame), new THREE.MeshStandardMaterial({ color: '#9aa0a8', roughness: 0.35, metalness: 0.8 })));
+  g.add(new THREE.Mesh(mergeGeometries(geos.home), std(P, 0.55)));
+  g.add(new THREE.Mesh(mergeGeometries(geos.away), std('#3a3e46', 0.55)));
+  g.add(new THREE.Mesh(mergeGeometries(geos.towel), std('#f1f1ee', 0.95)));
+  g.add(new THREE.Mesh(mergeGeometries(geos.mat), std('#1d1f23', 0.95)));
+  // Bench ends: water cooler, bottle carrier (six bottles), ball rack with balls.
+  const ballMat = std('#c8641f', 0.6), bottleMat = new THREE.MeshStandardMaterial({ color: '#e8eef2', roughness: 0.25, transparent: true, opacity: 0.85 });
+  for (const sx of [-1, 1]) {
+    const ex = sx * (7 + 12 * 1.7 + 1.2);
+    const cooler = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.8, 16), std(sx < 0 ? P : '#e05a1c', 0.5)); cooler.position.set(ex + sx * 1.6, 0.9, z0); g.add(cooler);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.18, 16), std('#f4f4f4', 0.4)); lid.position.set(ex + sx * 1.6, 1.86, z0); g.add(lid);
+    const carrier = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.7, 1.0), std(sx < 0 ? S2 : '#2a2d33', 0.6)); carrier.position.set(ex, 0.35, z0 + 0.4); g.add(carrier);
+    for (let k = 0; k < 6; k++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.75, 10), bottleMat); b.position.set(ex - 0.5 + (k % 3) * 0.5, 1.05, z0 + 0.15 + Math.floor(k / 3) * 0.5); g.add(b); }
+    const rack = new THREE.Group();
+    for (const [w, h, d, y] of [[3.2, 0.08, 1.2, 1.2], [3.2, 0.08, 1.2, 2.3]] as const) { const shelf = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), std('#8f969e', 0.4)); shelf.position.y = y; rack.add(shelf); }
+    for (const lx of [-1.55, 1.55]) for (const lz of [-0.55, 0.55]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 6), std('#8f969e', 0.4)); leg.position.set(lx, 1.2, lz); rack.add(leg); }
+    for (let k = 0; k < 6; k++) { const ball = new THREE.Mesh(new THREE.SphereGeometry(0.39, 16, 12), ballMat); ball.position.set(-1.05 + (k % 3) * 1.05, k < 3 ? 1.62 : 2.72, 0); rack.add(ball); }
+    rack.position.set(ex + sx * 4.2, 0, z0 - 0.6); g.add(rack);
+  }
+  // Scorer's table top: two laptops, the possession arrow and the bonus lights.
+  const tz = -COURT.halfWid - 4.2;
+  for (const lx of [-3, 3]) {
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.06, 0.85), std('#26282c', 0.4)); base.position.set(lx, 2.64, tz); g.add(base);
+    const screen = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.8, 0.05), new THREE.MeshStandardMaterial({ color: '#0d1b2a', emissive: '#3a6ea5', emissiveIntensity: 0.6, roughness: 0.3 }));
+    screen.position.set(lx, 3.0, tz - 0.42); screen.rotation.x = -0.25; g.add(screen);
+  }
+  const arrowBox = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 0.5), std('#15171a', 0.5)); arrowBox.position.set(0, 2.95, tz); g.add(arrowBox);
+  const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.6, 3), new THREE.MeshStandardMaterial({ color: '#ff3b2f', emissive: '#ff3b2f', emissiveIntensity: 1.2 }));
+  arrow.rotation.z = -Math.PI / 2; arrow.position.set(0, 2.95, tz + 0.26); g.add(arrow);
+  for (const lx of [-6, 6]) { const bonus = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.3), new THREE.MeshStandardMaterial({ color: '#ffd23f', emissive: '#ffb000', emissiveIntensity: 0.8 })); bonus.position.set(lx, 2.75, tz + 1.1); g.add(bonus); }
+}
+
 function dressGym(g: THREE.Group, spec: GymSpec, s: School, d: RoomDims): void {
   const P = s.colors.primary, S2 = s.colors.secondary;
   const { roomHalfL: L, roomHalfW: W, H } = d;

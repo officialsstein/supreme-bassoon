@@ -14,6 +14,7 @@ import { abbrev, shade } from './textures';
 import { Human, type HumanSpec, clothMaterial, humans } from './humans';
 import { designFor, fabricNormal, hash, jerseyWrap, refWrap, shortsWrap, teeWrap } from './uniforms';
 import { mobileDevice } from '../save/saves';
+import { PostChain, envIntensity, loadEnvironment } from './post';
 
 /** Graphics settings the view honours. */
 export interface GfxSettings { quality: 0 | 1 | 2; shadows: boolean; crowdDensity: 0 | 1 | 2; pixelRatio: number; showNames: boolean }
@@ -47,17 +48,27 @@ export class MatchView {
   replay: { i: number; speed: number; active: boolean } = { i: 0, speed: 0.5, active: false };
   private home: School; private away: School;
   private labelSprites: THREE.Sprite[] = [];
+  private post: PostChain | null = null;
+  private disposed = false;
 
   constructor(private renderer: THREE.WebGLRenderer, private m: Match, private gfx: GfxSettings, theme: CrowdTheme) {
     this.home = m.cfg.home.school; this.away = m.cfg.away.school;
     this.scene.background = new THREE.Color('#0d0f12');
     this.gym = buildGym(this.home, gfx.quality, [], m.cfg.neutral ? 'state-finals' : 'home');
     this.scene.add(this.gym.group);
+    // Round 5: image-based lighting (Medium/High) and AO post chain (High).
+    if (gfx.quality > 0) {
+      void loadEnvironment(renderer).then((t) => {
+        if (!t || this.disposed) return;
+        this.scene.environment = t; this.scene.environmentIntensity = envIntensity(!!this.gym.spec.dark);
+      });
+    }
     renderer.shadowMap.enabled = gfx.shadows;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     this.crowd = new Crowd(this.gym.seats, this.home, this.away, theme, m.cfg.crowd, gfx.crowdDensity, m.cfg.seed ^ 77, gfx.quality > 0 ? humans() : null);
     this.scene.add(this.crowd.group);
     this.cam = new CameraRig(renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight));
+    if (gfx.quality >= 2) this.post = new PostChain(renderer, this.scene, this.cam.cam);
     const bd = this.gym.bounds;
     this.cam.room = { halfL: bd.maxX, halfW: bd.maxZ, H: bd.maxY + 2, standTop: this.gym.stands.top, standBack: this.gym.stands.back };
     // Players.
@@ -131,7 +142,10 @@ export class MatchView {
   }
 
   /** Window resize. */
-  resize(w: number, h: number): void { this.cam.cam.aspect = w / Math.max(1, h); this.cam.cam.updateProjectionMatrix(); }
+  resize(w: number, h: number): void { this.cam.cam.aspect = w / Math.max(1, h); this.cam.cam.updateProjectionMatrix(); this.post?.resize(this.renderer); }
+
+  /** Draws the scene through the post chain when there is one (High quality). */
+  render(): void { if (this.post) this.post.render(); else this.renderer.render(this.scene, this.cam.cam); }
 
   /** Consumes this frame's match events for visual reactions. */
   onEvents(evs: MatchEvent[]): void {
@@ -189,7 +203,7 @@ export class MatchView {
     for (const p of m.players) if (p.onCourt) { fx += p.x; fz += p.z; n++; }
     const tgt: CamTarget = { ballX: b.x, ballY: b.y, ballZ: b.z, focusX: n ? fx / n : 0, focusZ: n ? fz / n : 0, attackDir: attack, px: pt?.x ?? b.x, pz: pt?.z ?? b.z, pface: pt?.face ?? 0 };
     this.cam.update(tgt, dt);
-    this.renderer.render(this.scene, this.cam.cam);
+    this.render();
   }
 
   private poseFromMatch(dt: number, ctrlPid: string | null): void {
@@ -300,6 +314,7 @@ export class MatchView {
 
   /** Frees GPU resources. */
   dispose(): void {
+    this.disposed = true; this.post?.dispose();
     for (const h of this.hums) h?.dispose();
     for (const e of this.extras) e.hum?.dispose();
     this.scene.traverse(o => {

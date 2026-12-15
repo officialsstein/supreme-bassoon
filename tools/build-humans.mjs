@@ -1,4 +1,6 @@
-// Builds the game's human models and animation clips from Quaternius' CC0 kits.
+// Builds the game's animation clips (and, before round 5, its human models) from Quaternius' CC0 kits.
+// The bodies, hair and crowd now come from tools/humans/build-mh.mjs (MakeHuman, CC0); this script
+// is still how anims_a.glb and anims_b.glb are made, and it made tools/humans/reference_rig.glb.
 //
 //   node tools/build-humans.mjs --ubc "<Universal Base Characters[Standard] folder>" \
 //        --ual1 <UAL1.glb> --ual2 <UAL2.glb> [--out assets/models]

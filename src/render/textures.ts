@@ -2,6 +2,7 @@
 // marks (no real school logos are used; see docs/data-verification.md), jerseys, banners,
 // scoreboard faces. All drawn at load, so the game needs no external image assets.
 import * as THREE from 'three';
+import { mobileDevice } from '../save/saves';
 import type { School } from '../data/db';
 import { COURT } from '../match/court';
 import { logoImage } from './logos';
@@ -28,7 +29,7 @@ function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContex
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   return [c, c.getContext('2d')!];
 }
-function tex(c: HTMLCanvasElement, aniso = 8): THREE.CanvasTexture {
+function tex(c: HTMLCanvasElement, aniso = 16): THREE.CanvasTexture {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
   return t;
@@ -43,7 +44,8 @@ export interface FloorStyle { wood: string; grain: number; lanePaint: boolean; b
  * Court + 6 ft apron on each side is mapped onto one texture.
  */
 export function floorTexture(s: School, st: FloorStyle, quality: number): THREE.CanvasTexture {
-  const ppf = quality >= 2 ? 40 : quality === 1 ? 28 : 18; // pixels per foot
+  // Pixels per foot. 38 keeps the 106 ft floor under a 4096 px texture (the common GPU limit).
+  const ppf = quality >= 2 ? 38 : quality === 1 ? (mobileDevice() ? 28 : 34) : 18;
   const L = (COURT.halfLen * 2 + 12), W = (COURT.halfWid * 2 + 12);
   const [c, g] = canvas(Math.round(L * ppf), Math.round(W * ppf));
   const X = (x: number): number => (x + L / 2) * ppf, Z = (z: number): number => (z + W / 2) * ppf;

@@ -1,6 +1,7 @@
-// Skinned human characters from CC0 assets (Quaternius Universal Base Characters and Universal
-// Animation Library; see assets/provenance.yaml). Players, officials, coaches and managers all use
-// these. On top of the library's clips (locomotion in eight directions, defensive crouch slides,
+// Skinned human characters. Bodies are built from MakeHuman's CC0 base mesh, body-shape targets
+// and skin weights by tools/humans/build.mjs, rigged to the skeleton of the CC0 Quaternius
+// Universal Animation Library so its clips drive them (see assets/provenance.yaml). Players,
+// officials, coaches, managers and the crowd all use these. On top of the library's clips (locomotion in eight directions, defensive crouch slides,
 // jumps, contact, sitting, celebrations) an arm IK layer reaches for the real ball, rim and pass
 // target every frame, so dribbles, shots, blocks, steals and passes follow the simulation instead
 // of a canned animation.
@@ -17,11 +18,20 @@ import type { MP } from '../match/types';
 export const M2FT = 3.28084;
 export type Gender = 'male' | 'female';
 
+/** Body files, one per gender and body type (tools/humans/build-mh.mjs). */
+export const BODY_FILES = ['male_lean', 'male_athletic', 'male_average', 'male_heavy', 'female_lean', 'female_average'] as const;
+export type BodyFile = typeof BODY_FILES[number];
+const BODY_URLS: Record<BodyFile, string> = {
+  male_lean: new URL('../../assets/models/mh_male_lean.glb', import.meta.url).href,
+  male_athletic: new URL('../../assets/models/mh_male_athletic.glb', import.meta.url).href,
+  male_average: new URL('../../assets/models/mh_male_average.glb', import.meta.url).href,
+  male_heavy: new URL('../../assets/models/mh_male_heavy.glb', import.meta.url).href,
+  female_lean: new URL('../../assets/models/mh_female_lean.glb', import.meta.url).href,
+  female_average: new URL('../../assets/models/mh_female_average.glb', import.meta.url).href,
+};
 const URLS = {
-  male: new URL('../../assets/models/human_male.glb', import.meta.url).href,
-  female: new URL('../../assets/models/human_female.glb', import.meta.url).href,
-  hair: new URL('../../assets/models/human_hair.glb', import.meta.url).href,
-  crowd: new URL('../../assets/models/human_crowd.glb', import.meta.url).href,
+  hair: new URL('../../assets/models/mh_hair.glb', import.meta.url).href,
+  crowd: new URL('../../assets/models/mh_crowd.glb', import.meta.url).href,
   animsA: new URL('../../assets/models/anims_a.glb', import.meta.url).href,
   animsB: new URL('../../assets/models/anims_b.glb', import.meta.url).href,
 };
@@ -30,25 +40,23 @@ const URLS = {
 interface BodyRest { mesh: THREE.SkinnedMesh; geo: THREE.BufferGeometry; pos: Float32Array; ratio: number; height: number }
 
 /**
- * Body types baked from the base mesh. The source character is a comic-book superhero; real
- * high-school players are long and lean, so each type pulls every vertex toward its bone's axis
- * (limbs) or the body's centre line (torso) by these factors, blended by the skin weights.
- * 1 = unchanged. Hands, feet and heads are never changed.
+ * Body types, each its own MakeHuman build (macro settings in tools/humans/build-mh.mjs):
+ * lean (guards and wings: long, narrow), athletic (forwards and centres), average (adult
+ * officials, coaches, staff) and heavy (some adults). Women use lean or average.
  */
-export const BODY_TYPES = {
-  /** Guards and wings: long, narrow, little upper-body bulk. */
-  lean: { shoulder: 0.82, upperarm: 0.7, lowerarm: 0.78, clavicle: 0.82, thigh: 0.8, calf: 0.84, neck: 0.8, torsoX: 0.82, torsoZ: 0.8, pelvis: 0.88 },
-  /** Forwards and centres: still a teenager's frame, a little more filled out. */
-  athletic: { shoulder: 0.88, upperarm: 0.8, lowerarm: 0.85, clavicle: 0.88, thigh: 0.86, calf: 0.9, neck: 0.86, torsoX: 0.88, torsoZ: 0.9, pelvis: 0.92 },
-  /** Adults in street clothes: officials, coaches, staff. */
-  average: { shoulder: 0.94, upperarm: 0.82, lowerarm: 0.88, clavicle: 0.9, thigh: 0.92, calf: 0.94, neck: 0.88, torsoX: 0.93, torsoZ: 1.0, pelvis: 0.98 },
-} as const;
-export type BodyType = keyof typeof BODY_TYPES;
+export const BODY_TYPES = ['lean', 'athletic', 'average', 'heavy'] as const;
+export type BodyType = typeof BODY_TYPES[number];
+/** The body file for a gender and type. */
+export function bodyFile(gender: Gender, type: BodyType): BodyFile {
+  if (gender === 'female') return type === 'lean' || type === 'athletic' ? 'female_lean' : 'female_average';
+  return `male_${type}`;
+}
+
 
 /** Everything loaded once and shared by every character. */
 export interface HumanLib {
-  body: Record<Gender, GLTF>;
-  rest: Record<Gender, BodyRest>;
+  body: Record<BodyFile, GLTF>;
+  rest: Record<BodyFile, BodyRest>;
   hair: Map<string, THREE.SkinnedMesh>;
   crowd: GLTF;
   clips: Map<string, THREE.AnimationClip>;
@@ -67,13 +75,15 @@ export function loadHumans(): Promise<HumanLib | null> {
   if (loading) return loading;
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
   const get = (u: string): Promise<GLTF> => loader.loadAsync(u);
-  loading = Promise.all([get(URLS.male), get(URLS.female), get(URLS.hair), get(URLS.crowd), get(URLS.animsA), get(URLS.animsB)])
-    .then(([male, female, hair, crowd, a, b]) => {
+  loading = Promise.all([Promise.all(BODY_FILES.map((f) => get(BODY_URLS[f]))), get(URLS.hair), get(URLS.crowd), get(URLS.animsA), get(URLS.animsB)])
+    .then(([bodies, hair, crowd, a, b]) => {
       const clips = new Map<string, THREE.AnimationClip>();
       for (const c of [...a.animations, ...b.animations]) clips.set(c.name, c);
       const hairs = new Map<string, THREE.SkinnedMesh>();
       hair.scenes.forEach((sc) => sc.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) hairs.set(sc.name, o as THREE.SkinnedMesh); }));
-      lib = { body: { male, female }, rest: { male: restOf(male), female: restOf(female) }, hair: hairs, crowd, clips, garments: new Map(), variants: new Map() };
+      const body = Object.fromEntries(BODY_FILES.map((f, i) => [f, bodies[i]])) as Record<BodyFile, GLTF>;
+      const rest = Object.fromEntries(BODY_FILES.map((f) => [f, restOf(body[f])])) as Record<BodyFile, BodyRest>;
+      lib = { body, rest, hair: hairs, crowd, clips, garments: new Map(), variants: new Map() };
       return lib;
     })
     .catch((e: unknown) => { console.warn('human models unavailable, using primitive figures', e); return null; });
@@ -109,79 +119,9 @@ function restOf(g: GLTF): BodyRest {
   return { mesh, geo: mesh.geometry, pos, ratio, height: top - bot };
 }
 
-const LIMB_CHILD: Record<string, string> = {
-  thigh_l: 'calf_l', calf_l: 'foot_l', thigh_r: 'calf_r', calf_r: 'foot_r',
-  upperarm_l: 'lowerarm_l', lowerarm_l: 'hand_l', upperarm_r: 'lowerarm_r', lowerarm_r: 'hand_r',
-  clavicle_l: 'upperarm_l', clavicle_r: 'upperarm_r', neck_01: 'Head',
-};
-
-/**
- * One body type's geometry and rest positions (cached on the library). Returns the original body
- * unchanged if the mesh's raw-to-world mapping cannot be recovered exactly.
- */
+/** One body type's geometry and rest positions (each type is its own model file). */
 export function bodyVariant(L: HumanLib, gender: Gender, type: BodyType): BodyRest {
-  const key = gender + ':' + type;
-  const hit = L.variants.get(key); if (hit) return hit;
-  const R = L.rest[gender], mesh = R.mesh, src = mesh.geometry, P = R.pos;
-  const raw = src.attributes.position as THREE.BufferAttribute, n = raw.count;
-  // Raw (quantised) -> world is one affine map in the rest pose: recover it from four spread vertices.
-  const pick = [0, 0, 0, 0];
-  for (let i = 0; i < n; i++) {
-    if (P[i * 3 + 1] > P[pick[0] * 3 + 1]) pick[0] = i;
-    if (P[i * 3 + 1] < P[pick[1] * 3 + 1]) pick[1] = i;
-    if (P[i * 3] > P[pick[2] * 3]) pick[2] = i;
-    if (P[i * 3 + 2] > P[pick[3] * 3 + 2]) pick[3] = i;
-  }
-  const mr = new THREE.Matrix4(), mw = new THREE.Matrix4(), v = new THREE.Vector3();
-  const cr: number[] = [], cw: number[] = [];
-  for (const i of pick) { v.fromBufferAttribute(raw, i); cr.push(v.x, v.y, v.z, 1); cw.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], 1); }
-  mr.fromArray(cr); mw.fromArray(cw);
-  if (Math.abs(mr.determinant()) < 1e-12) { L.variants.set(key, R); return R; }
-  const A = mw.clone().multiply(mr.clone().invert()), Ainv = A.clone().invert();
-  let err = 0;
-  for (let i = 0; i < n; i += 37) { v.fromBufferAttribute(raw, i).applyMatrix4(A); err = Math.max(err, Math.abs(v.x - P[i * 3]) + Math.abs(v.y - P[i * 3 + 1]) + Math.abs(v.z - P[i * 3 + 2])); }
-  if (err > 0.004) { console.warn('body variant: rest mapping not affine, keeping base body', err); L.variants.set(key, R); return R; }
-  // Bone axes in the rest pose (world metres).
-  const bones = mesh.skeleton.bones, F = BODY_TYPES[type] as Record<string, number>;
-  const bpos = bones.map((b) => b.getWorldPosition(new THREE.Vector3()));
-  const byName = new Map(bones.map((b, i) => [b.name, i]));
-  const factor = (name: string): number => {
-    const base = name.replace(/_[lr]$/, '').replace(/_\d+$/, '');
-    if (base === 'neck') return F.neck;
-    return F[base] ?? 1;
-  };
-  const si = src.attributes.skinIndex as THREE.BufferAttribute, sw = src.attributes.skinWeight as THREE.BufferAttribute;
-  const out = new Float32Array(n * 3), wpos = new Float32Array(n * 3);
-  const a = new THREE.Vector3(), d = new THREE.Vector3(), q = new THREE.Vector3(), disp = new THREE.Vector3();
-  for (let i = 0; i < n; i++) {
-    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
-    disp.set(0, 0, 0);
-    for (let c = 0; c < 4; c++) {
-      const w = sw.getComponent(i, c); if (w <= 0) continue;
-      const bi = si.getComponent(i, c), name = bones[bi]?.name ?? '';
-      if (/^(pelvis|spine_0\d)$/.test(name)) {
-        const fx = name === 'pelvis' ? F.pelvis : F.torsoX, fz = name === 'pelvis' ? F.pelvis : F.torsoZ;
-        disp.x += w * x * (fx - 1); disp.z += w * (z - bpos[bi].z) * (fz - 1);
-        continue;
-      }
-      const ch = LIMB_CHILD[name]; if (!ch) continue;
-      const f = factor(name); if (f === 1) continue;
-      const ci = byName.get(ch); if (ci === undefined) continue;
-      a.copy(bpos[bi]); d.subVectors(bpos[ci], a); const len2 = d.lengthSq(); if (len2 < 1e-8) continue;
-      const t = THREE.MathUtils.clamp(((x - a.x) * d.x + (y - a.y) * d.y + (z - a.z) * d.z) / len2, -0.25, 1.25);
-      q.copy(a).addScaledVector(d, t);
-      disp.x += w * (x - q.x) * (f - 1); disp.y += w * (y - q.y) * (f - 1); disp.z += w * (z - q.z) * (f - 1);
-    }
-    const X = x + disp.x, Y = y + disp.y, Z = z + disp.z;
-    wpos[i * 3] = X; wpos[i * 3 + 1] = Y; wpos[i * 3 + 2] = Z;
-    v.set(X, Y, Z).applyMatrix4(Ainv); out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = v.z;
-  }
-  const geo = src.clone();
-  geo.setAttribute('position', new THREE.BufferAttribute(out, 3));
-  geo.computeBoundingSphere();
-  const res: BodyRest = { mesh, geo, pos: wpos, ratio: R.ratio, height: R.height };
-  L.variants.set(key, res);
-  return res;
+  return L.rest[bodyFile(gender, type)];
 }
 
 // ---------------------------------------------------------------------------------------- garments
@@ -206,6 +146,15 @@ const band = (y: number, lo: number, hi: number): number => mn(y - lo, hi - y);
 /** Elliptical hole (neck opening): positive outside it. */
 const hole = (x: number, y: number, cy: number, rx: number, ry: number): number => (Math.hypot(x / rx, (y - cy) / ry) - 1) * mn(rx, ry);
 /** The garments the game dresses people in. Heights are fractions of body height. */
+/**
+ * 1 on the inner thighs just below the crotch, fading to 0 away from the midline (rest pose, metres).
+ * Loose cloth there swells toward the midline, so shorts hang across the gap between the legs
+ * instead of wrapping each leg like tights.
+ */
+function between(x: number, y: number, h: number): number {
+  return mx(0, 1 - ax(x) / 0.11) * mn(1, mx(0, (0.49 * h - y) / (0.04 * h))) * mn(1, mx(0, (y - 0.27 * h) / (0.05 * h)));
+}
+
 export const GARMENTS = {
   tank: {
     key: 'tank',
@@ -215,8 +164,10 @@ export const GARMENTS = {
   },
   tee: { key: 'tee', field: (x, y, _z, h) => mn(band(y, 0.545 * h, 0.845 * h), mx(0.26 - ax(x), mn(0.36 - ax(x), y - 0.7 * h)), hole(x, y, 0.85 * h, 0.08, 0.03 * h)), inflate: () => 0.014, vRange: [0.545, 0.845] },
   longsleeve: { key: 'longsleeve', field: (x, y, _z, h) => mn(band(y, 0.54 * h, 0.848 * h), mx(0.26 - ax(x), mn(0.69 - ax(x), y - 0.68 * h)), hole(x, y, 0.852 * h, 0.075, 0.025 * h)), inflate: () => 0.016, vRange: [0.54, 0.848] },
-  shorts: { key: 'shorts', field: (x, y, _z, h) => mn(band(y, 0.262 * h, 0.6 * h), 0.3 - ax(x)), inflate: (_x, y, _z, h) => 0.016 + mn(0.026, mx(0, 0.5 * h - y) * 0.16), vRange: [0.262, 0.6] },
-  pants: { key: 'pants', field: (x, y, _z, h) => mn(band(y, 0.045 * h, 0.6 * h), 0.3 - ax(x)), inflate: () => 0.012, vRange: [0.045, 0.6] },
+  shorts: { key: 'shorts', field: (x, y, _z, h) => mn(band(y, 0.262 * h, 0.6 * h), 0.3 - ax(x)),
+    // Basketball shorts hang loose: the shell flares from the hips to a wide hem at the knee.
+    inflate: (x, y, _z, h) => 0.02 + 0.042 * mn(1, mx(0, (0.5 * h - y) / (0.2 * h))) + 0.05 * between(x, y, h), vRange: [0.262, 0.6] },
+  pants: { key: 'pants', field: (x, y, _z, h) => mn(band(y, 0.045 * h, 0.6 * h), 0.3 - ax(x)), inflate: (x, y, _z, h) => 0.018 + 0.016 * mn(1, mx(0, (0.3 * h - y) / (0.2 * h))) + 0.02 * between(x, y, h), vRange: [0.045, 0.6] },
   jeans: { key: 'jeans', field: (x, y, _z, h) => mn(band(y, 0.05 * h, 0.58 * h), 0.3 - ax(x)), inflate: () => 0.008, vRange: [0.05, 0.58] },
   socksLow: { key: 'socksLow', field: (_x, y, _z, h) => band(y, 0.03 * h, 0.085 * h), inflate: () => 0.006 },
   socksHigh: { key: 'socksHigh', field: (_x, y, _z, h) => band(y, 0.03 * h, 0.2 * h), inflate: () => 0.006 },
@@ -350,6 +301,17 @@ export function clothMaterial(c: string | THREE.Texture, rough = 0.85, normal?: 
   return m;
 }
 
+/**
+ * Per-person weights for the bodies' three ethnic face morphs (african, asian, caucasian), derived
+ * deterministically from the generated spec. Face shape is independent of skin tone; weights sum to 0
+ * (around the neutral average face) and stay within -0.5 .. 1.
+ */
+export function faceWeights(spec: Pick<HumanSpec, 'skin' | 'hair' | 'hairColor' | 'heightFt'>): number[] {
+  const r = (k: number): number => ((Math.sin((spec.skin * 7.1 + spec.hair * 3.7 + spec.hairColor * 1.3 + spec.heightFt) * (k + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  const w = [r(0), r(1), r(2)], sum = w[0] + w[1] + w[2] || 1;
+  return w.map((x) => (x / sum - 1 / 3) * 1.5);
+}
+
 // ---------------------------------------------------------------------------------------- characters
 
 /** How one person looks and dresses. */
@@ -451,17 +413,17 @@ export class Human {
   private look = V(); private lookW = 0;
   private spinYaw = 0;
   readonly heightFt: number;
-  private shoulder = 1;
 
   constructor(private L: HumanLib, spec: HumanSpec) {
     this.heightFt = spec.heightFt;
-    this.shoulder = BODY_TYPES[spec.body ?? 'average'].shoulder;
-    const src = L.body[spec.gender];
+    const type = spec.body ?? 'average';
+    const src = L.body[bodyFile(spec.gender, type)];
     this.model = SkeletonUtils.clone(src.scene);
     const body = mainMesh(this.model);
-    const type = spec.body ?? 'average';
     const rest = bodyVariant(L, spec.gender, type);
-    body.geometry = rest.geo;
+    // Face shape: a per-person blend of the model's ethnic face morphs (independent of skin tone).
+    // Eyes and hair carry the same targets, so they move with the face.
+    const faceW = faceWeights(spec);
     const s = (spec.heightFt / M2FT) / rest.height * M2FT;
     // Width varies a little; a big non-uniform scale shears bent limbs (bowed knees, long sideways arms).
     const w = THREE.MathUtils.clamp(spec.build, 0.88, 1.15);
@@ -473,13 +435,13 @@ export class Human {
       if (!m.isSkinnedMesh) return;
       m.frustumCulled = false; m.castShadow = true;
       const srcMat = m.material as THREE.MeshStandardMaterial;
-      if (m === body) m.material = tintedMaterial(srcMat.map, skinTone, 0.62, 0.3);
+      if (m === body) m.material = tintedMaterial(srcMat.map, skinTone, 0.55, 0.3);
       else if (/brow/i.test(m.name) || /Hair/.test(srcMat.name)) m.material = tintedMaterial(srcMat.map, hairTone, 0.9, 0.25);
     });
     // Hair, bound to this skeleton by bone name.
     const styles = HAIR_STYLES[spec.gender];
     for (const style of [styles[spec.hair % styles.length], spec.beard && spec.gender === 'male' ? 'Hair_Beard' : '']) {
-      const hairSrc = style ? L.hair.get(style) : undefined;
+      const hairSrc = style ? (L.hair.get(style + '@' + bodyFile(spec.gender, type)) ?? L.hair.get(style)) : undefined;
       if (hairSrc) this.attach(hairSrc.geometry, tintedMaterial((hairSrc.material as THREE.MeshStandardMaterial).map, hairTone, 0.9, 0.25), body, hairSrc.skeleton);
     }
     // Clothes.
@@ -487,6 +449,10 @@ export class Human {
       const g = garmentGeometry(L, spec.gender, GARMENTS[it.g], type);
       this.attach(g, it.m, body);
     }
+    this.model.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh && m.morphTargetInfluences?.length === faceW.length) m.morphTargetInfluences.splice(0, faceW.length, ...faceW);
+    });
     this.root.add(this.model);
     for (const n of BONES) { const b = this.model.getObjectByName(n) as THREE.Bone | undefined; if (b) this.bones[n] = b; }
     this.mixer = new THREE.AnimationMixer(this.model);
@@ -560,7 +526,6 @@ export class Human {
     else this.play(clip, 0.18, ts, once);
     this.resetProcedural();
     this.mixer.update(dt);
-    this.narrowShoulders();
     this.root.updateMatrixWorld(true);
     this.legIK(fx, fz, rx, rz, 1, this.stanceFor(p, c, sp, airborne), airborne ? (act === 'layup' ? 2 : act === 'dunk' ? 3 : act === 'shoot' && p.style === 'fade' ? 4 : 1) : 0, p.hand);
     this.armGoals(p, c, fx, fz, rx, rz);
@@ -742,17 +707,12 @@ export class Human {
   private armBase: THREE.Vector3[] = [];
   /**
    * Bones the clips may not key are reset to their bind pose before the mixer runs, so procedural
-   * layers never accumulate. The shoulder joints are then pulled in along the collarbone
-   * (narrower shoulders than the superhero base skeleton): `narrowShoulders` runs after the mixer.
+   * layers never accumulate.
    */
   private resetProcedural(): void {
     const B = this.bones, sp = B.spine_01;
     if (sp) { if (!this.spineBase) this.spineBase = sp.quaternion.clone(); else sp.quaternion.copy(this.spineBase); }
     [B.upperarm_l, B.upperarm_r].forEach((u, i) => { if (!u) return; if (!this.armBase[i]) this.armBase[i] = u.position.clone(); else u.position.copy(this.armBase[i]); });
-  }
-  private narrowShoulders(): void {
-    if (this.shoulder === 1) return;
-    for (const u of [this.bones.upperarm_l, this.bones.upperarm_r]) if (u) u.position.multiplyScalar(this.shoulder);
   }
   private ank = [V(), V()];
 
@@ -789,7 +749,6 @@ export class Human {
     this.play(clip, 0.25, ts);
     this.resetProcedural();
     this.mixer.update(dt);
-    this.narrowShoulders();
     this.root.updateMatrixWorld(true);
     this.legIK(Math.cos(face), Math.sin(face), -Math.sin(face), Math.cos(face), 1, 0, 0, 1);
     const [gl, gr] = this.goals; gl.target = gr.target = null;

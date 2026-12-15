@@ -1,5 +1,6 @@
 // ?scene=humans: a lineup of the skinned characters, for checking models, garments, skin and
 // hair tints and clips by eye (and for the QA screenshots). Not reachable from the menus.
+// ?close=1 frames the first three players; ?face=N (0-6) frames one person's head and shoulders.
 import * as THREE from 'three';
 import { school } from '../data/db';
 import type { MP } from '../match/types';
@@ -10,8 +11,10 @@ import { fabricNormal, jerseyWrap, refWrap, shortsWrap } from './uniforms';
 export function humanPreview(renderer: THREE.WebGLRenderer, L: HumanLib, clip: string | null): (dt: number) => void {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a2d33');
   const cam = new THREE.PerspectiveCamera(30, renderer.domElement.width / renderer.domElement.height, 0.5, 400);
-  const close = new URLSearchParams(location.search).get('close') === '1';
-  if (close) { cam.position.set(-7.4, 5.2, 14); cam.lookAt(-7.4, 4.4, 0); } else { cam.position.set(0, 7, 36); cam.lookAt(0, 3.6, 0); }
+  const qs = new URLSearchParams(location.search);
+  const close = qs.get('close') === '1', face = qs.get('face');
+  if (face !== null) { const fx = (Number(face) - 3) * 4.2; cam.fov = 14; cam.updateProjectionMatrix(); cam.position.set(fx + 0.6, 6.1, 9); cam.lookAt(fx, 5.6, 0); }
+  else if (close) { cam.position.set(-7.4, 5.2, 14); cam.lookAt(-7.4, 4.4, 0); } else { cam.position.set(0, 7, 36); cam.lookAt(0, 3.6, 0); }
   scene.add(new THREE.HemisphereLight('#ffffff', '#554433', 1.4));
   const sun = new THREE.DirectionalLight('#ffffff', 2.2); sun.position.set(6, 20, 14); sun.castShadow = true; scene.add(sun);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({ color: '#c89a5e', roughness: 0.6 }));

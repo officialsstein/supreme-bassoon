@@ -55,6 +55,22 @@ export class Announcer {
     for (const l of lines) { if (l.droppable && this.q.length >= cap) continue; this.q.push(l); }
   }
 
+  private unlocked = false;
+  /**
+   * Call from a tap or key press. iOS Safari (and some Android browsers) only let a page speak
+   * if its first utterance starts inside a user gesture; later lines from the game loop are
+   * then allowed. A silent, near-empty utterance does the unlock.
+   */
+  unlock(): void {
+    if (this.unlocked || typeof speechSynthesis === 'undefined') return;
+    try {
+      const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.rate = 2;
+      speechSynthesis.speak(u); speechSynthesis.resume?.();
+      this.unlocked = true;
+      if (!this.voices.pa) this.pickVoices();
+    } catch { /* speech not available */ }
+  }
+
   /** Lines waiting. */
   get pending(): number { return this.q.length; }
 
@@ -69,6 +85,7 @@ export class Announcer {
     if (typeof speechSynthesis === 'undefined') { this.q = []; return; }
     const v = this.vol();
     if (!v.enabled) { if (this.q.length) this.q = []; return; }
+    if (speechSynthesis.paused) try { speechSynthesis.resume(); } catch { /* optional */ }
     if (this.speaking || speechSynthesis.speaking || nowMs < this.busyUntil || !this.q.length) return;
     const l = this.q.shift()!;
     try {
@@ -78,7 +95,9 @@ export class Announcer {
       // Same voice as the caller (small systems): pitch the analyst down so the booth is two people.
       const shared = l.voice === 'analyst' && voice?.name === this.voices.commentary?.name;
       u.rate = d.rate * (l.rate ?? 1); u.pitch = d.pitch * (l.pitch ?? 1) * (shared ? 0.82 : 1);
-      u.volume = Math.min(1, v.master * (l.voice === 'pa' ? v.pa : v.commentary));
+      // Speech cannot be amplified past 1.0, so it is not scaled down by the master volume as
+      // well: the role slider alone sets it, and the rest of the mix ducks underneath.
+      u.volume = Math.min(1, Math.max(0, l.voice === 'pa' ? v.pa : v.commentary) * (v.master > 0 ? 1 : 0));
       this.speaking = true; this.duck(true);
       const done = (): void => { this.speaking = false; this.busyUntil = performance.now() + (l.gap ?? 250); if (!this.q.length) this.duck(false); };
       u.onend = done; u.onerror = done;

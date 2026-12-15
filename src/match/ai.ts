@@ -7,7 +7,7 @@ import { tuning } from '../data/db';
 import { COURT, distToHoop, fromAttack, inFrontcourt, inLane, isThree, toAttack } from './court';
 import type { Match, TeamRT } from './engine';
 import { makeProbability, type ShotEnv } from './shots';
-import type { MP, Scheme } from './types';
+import type { MP, PlayKind, Scheme } from './types';
 
 /** Per-player AI memory. */
 interface Mem { cutT: number; cutX: number; cutZ: number; lastAct: number; helpT: number }
@@ -36,14 +36,89 @@ export function teamThink(m: Match, t: TeamRT): void {
   t.onc.forEach((p, i) => { if (p.assign < 0 || p.assign > 4) p.assign = i; });
   if (m.poss === t.idx && m.live && m.ball.holder && !t.pnr && m.time - m.possStart > 3) {
     const h = m.ball.holder;
-    const wantPnr = t.calledPlay === 'pnr' || (h.p.pos === 'PG' || h.p.pos === 'SG') && m.rng() < 0.18 + (100 - t.setup.school.coach.patience) / 400;
+    const wantPnr = t.calledPlay === 'pnr' || (!t.calledPlay && !t.play && (h.p.pos === 'PG' || h.p.pos === 'SG') && m.rng() < 0.18 + (100 - t.setup.school.coach.patience) / 400);
     if (wantPnr && inFrontcourt(h.x, m.dir(t.idx))) {
       const bigs = t.onc.filter(p => p !== h && (p.p.pos === 'C' || p.p.pos === 'PF'));
       const s = bigs.sort((a, b) => m.dist(a, h) - m.dist(b, h))[0];
       if (s) { t.pnr = { handler: h, screener: s, t: 0 }; t.calledPlay = null; m.say(t.idx, `${h.name} calls for the screen`); }
     }
   }
-  void o;
+  maybeCallPlay(m, t);
+  // Box-and-one: the chased man is the opponents' leading scorer on the floor.
+  if (t.scheme === 'boxone' && (!t.chase || !t.chase.onCourt)) t.chase = topScorer(m, o);
+}
+
+/** Leading scorer on the floor for a team (ties: best overall). */
+export function topScorer(m: Match, t: TeamRT): MP | null {
+  const box = m.box.teams[t.idx].players;
+  let best: MP | null = null, bv = -1;
+  for (const q of t.onc) { const v = (box[q.p.id]?.pts ?? 0) * 10 + overall(q.p) / 10; if (v > bv) { bv = v; best = q; } }
+  return best;
+}
+
+/**
+ * Starts an off-ball set play: a screener (a big when there is one) and a cutter (a shooter),
+ * neither holding the ball. A called play (Strategy menu) starts on the next half-court trip.
+ */
+function maybeCallPlay(m: Match, t: TeamRT): void {
+  const P = tuning.offense.plays;
+  if (t.play) {
+    t.play.t += 0.4;
+    const h = m.ball.holder;
+    const over = t.play.phase === 'cut' ? t.play.t > P.cut_s : t.play.t > P.max_set_s + P.set_s;
+    if (over || !h || h.team !== t.idx || !t.play.cutter.onCourt || !t.play.screener.onCourt || h === t.play.screener) t.play = null;
+    return;
+  }
+  const h = m.ball.holder;
+  if (m.poss !== t.idx || !m.live || !h || h.team !== t.idx || t.pnr || t.transition > 0) return;
+  if (m.time - m.possStart < P.min_possession_s || !inFrontcourt(h.x, m.dir(t.idx))) return;
+  const called = t.calledPlay && t.calledPlay in P.kinds ? t.calledPlay as PlayKind : null;
+  if (!called && m.rng() > P.call_rate + (100 - t.setup.school.coach.patience) / P.patience_div) return;
+  const others = t.onc.filter(q => q !== h && !q.user);
+  if (others.length < 2) return;
+  const bigs = others.filter(q => q.p.pos === 'C' || q.p.pos === 'PF');
+  const screener = (bigs.length ? bigs : others).sort((a, b) => b.p.weightLb - a.p.weightLb)[0];
+  const cutter = others.filter(q => q !== screener).sort((a, b) => b.p.r.three + b.p.r.speed - a.p.r.three - a.p.r.speed)[0];
+  let kind: PlayKind = called ?? 'pindown';
+  if (!called) {
+    const ks = Object.entries(P.kinds) as [PlayKind, number][];
+    let r = m.rng() * ks.reduce((a, [, w]) => a + w, 0);
+    for (const [k, w] of ks) { r -= w; if (r <= 0) { kind = k; break; } }
+  }
+  const ha = toAttack(h.x, h.z, m.dir(t.idx));
+  // Pin-downs and flares run on the weak side; a back screen comes on the ball side.
+  const side: 1 | -1 = (kind === 'backscreen' ? ha.v >= 0 : ha.v < 0) ? 1 : -1;
+  t.play = { kind, screener, cutter, side, phase: 'set', t: 0 };
+  if (called) t.calledPlay = null;
+  const name: Record<PlayKind, string> = { pindown: 'a pin-down', flare: 'a flare screen', backscreen: 'a back screen' };
+  m.say(t.idx, `${screener.name} sets ${name[kind]} for ${cutter.name}`);
+}
+
+/** Moves the screener and cutter of a set play. True when it handled the player. */
+function runPlay(m: Match, p: MP): boolean {
+  const t = m.teams[p.team], pl = t.play;
+  if (!pl || (p !== pl.screener && p !== pl.cutter)) return false;
+  const P = tuning.offense.plays, sp = P.spots[pl.kind], dir = m.dir(p.team);
+  const at = (q: number[]): { x: number; z: number } => fromAttack(q[0], q[1] * pl.side, dir);
+  const scr = at(sp.screen);
+  if (p === pl.screener) {
+    // Get there, then plant in a wide, still stance (the engine makes a screener heavy to run into).
+    const d = m.dist(p, scr);
+    if (pl.phase === 'set' && d > 1.3 && pl.t < P.max_set_s) { p.tx = scr.x; p.tz = scr.z; p.want = 1.05; p.act = 'move'; return true; }
+    if (pl.phase === 'set') { pl.phase = 'cut'; pl.t = 0; }
+    if (pl.t < P.set_s) { p.tx = p.x; p.tz = p.z; p.want = 0; p.act = 'screen'; p.screenT = Math.max(p.screenT, 0.5); p.faceTarget = Math.atan2(pl.cutter.z - p.z, pl.cutter.x - p.x) + Math.PI; return true; }
+    // Screen done: the screener slips or rolls to the rim.
+    const r = fromAttack(5, 3 * pl.side, dir); p.tx = r.x; p.tz = r.z; p.want = 1.0; p.act = 'move';
+    return true;
+  }
+  // Cutter: wait at the start spot (setting up his man), then run off the screener's shoulder.
+  if (pl.phase === 'set') { const s0 = at(sp.cutter_start); p.tx = s0.x; p.tz = s0.z; p.want = 0.8; return true; }
+  const end = at(sp.cutter_end);
+  const viaScreen = m.dist(p, scr) > 2.5 && m.dist(p, end) > m.dist(scr, end);
+  const tgt = viaScreen ? { x: scr.x + (end.x - scr.x) * 0.15, z: scr.z + (end.z - scr.z) * 0.15 + 1.2 * Math.sign(end.z - scr.z || 1) } : end;
+  p.tx = tgt.x; p.tz = tgt.z; p.want = 1.3; p.act = 'move';
+  p.faceTarget = Math.atan2(m.ball.z - p.z, m.ball.x - p.x);
+  return true;
 }
 
 /** One player's decision. */
@@ -232,6 +307,8 @@ function bestPass(m: Match, from: MP, ahead: boolean): { to: MP; value: number; 
     if (ahead) value = (r.x * dir - from.x * dir) / 20 + open / 10;
     if (lane < 1.2) value -= 1.0; else if (lane < 2.5) value -= 0.35;
     value += open > 8 ? 0.06 : 0;
+    // Hit the cutter coming off a set play's screen.
+    if (!ahead && t.play?.phase === 'cut' && t.play.cutter === r && t.play.t > 0.3) value += tuning.offense.plays.cutter_pass_bonus;
     if (!best || value > best.value) best = { to: r, value, lane, dist: d };
   }
   return best;
@@ -247,6 +324,8 @@ function offBall(m: Match, p: MP): void {
     const out = fromAttack(Math.max(a0.u, 8), a0.v >= 0 ? 8.5 : -8.5, dir);
     p.tx = out.x; p.tz = out.z; p.want = 1.1; mm.cutT = 0; return;
   }
+  // Set play: screener and cutter.
+  if (runPlay(m, p)) return;
   // Pick-and-roll screener.
   if (t.pnr && t.pnr.screener === p) {
     const hdef = m.teams[m.opp(p.team)].onc.find(o => o.assign === t.onc.indexOf(h)) ?? m.nearestOpp(h).p;
@@ -333,7 +412,12 @@ function defend(m: Match, p: MP): void {
     const home = { x: hx - odir * (12 + p.role * 2.5), z: (p.role - 2) * 4 };
     if ((p.x - h.x) * odir < 0 && m.dist(p, h) > 10) { p.tx = home.x; p.tz = home.z; p.want = 1.3; return; }
   }
-  if (scheme === 'zone23' || scheme === 'zone32' || scheme === 'zone131') { zone(m, p, scheme, h, hx, odir); return; }
+  if (scheme === 'zone23' || scheme === 'zone32' || scheme === 'zone131' || scheme === 'matchup') { zone(m, p, scheme, h, hx, odir); return; }
+  if (scheme === 'boxone') {
+    // The chaser plays his man; the other four hold a box.
+    const chaser = t.onc.find(q => o.onc[q.assign] === t.chase) ?? null;
+    if (t.chase && chaser !== p) { zone(m, p, 'boxone', h, hx, odir, chaser); return; }
+  }
   let target: { x: number; z: number };
   const toHoop = (q: MP): { x: number; z: number } => { const dx = hx - q.x, dz = -q.z, d = Math.hypot(dx, dz) || 1; return { x: dx / d, z: dz / d }; };
   if (man === h) {
@@ -361,6 +445,12 @@ function defend(m: Match, p: MP): void {
     const helpSpot = { x: hx - odir * 9 + (h.x - hx) * 0.25, z: h.z * 0.35 };
     target = { x: deny.x + (helpSpot.x - deny.x) * help, z: deny.z + (helpSpot.z - deny.z) * help };
     p.want = 1.0;
+    // Fronting the post: stand between a posted-up man and the ball instead of behind him.
+    const DT = tuning.defense, ma = toAttack(man.x, man.z, odir);
+    if (t.frontPost && ma.u < DT.post_u_ft && Math.abs(ma.v) < DT.post_v_ft && ballD < 28) {
+      const bx = h.x - man.x, bz = h.z - man.z, bl = Math.hypot(bx, bz) || 1;
+      target = { x: man.x + bx / bl * DT.front_ft, z: man.z + bz / bl * DT.front_ft }; p.want = 1.1;
+    }
     // Help on a drive: the nearest helper steps into the lane.
     const hd = distToHoop(h.x, h.z, odir);
     if (hd < 14 && Math.hypot(h.vx, h.vz) > 7) {
@@ -397,26 +487,40 @@ function pressing(m: Match, t: TeamRT): boolean {
   return t.press && !inFrontcourt(h.x, odir) && m.time - m.possStart < 9;
 }
 
-function zone(m: Match, p: MP, scheme: string, h: MP, hx: number, odir: number): void {
-  const spots = ZONES[scheme];
+/**
+ * Zone defense. Each defender holds a spot that shifts with the ball; the nearest one pressures the
+ * ball and the others guard the nearest attacker in their area. A match-up zone uses the 2-3 spots
+ * but picks attackers up from farther and plays them nearly man-to-man; a box-and-one is a four-man
+ * box (`chaser` is the fifth defender, playing man elsewhere).
+ */
+function zone(m: Match, p: MP, scheme: string, h: MP, hx: number, odir: number, chaser: MP | null = null): void {
+  const DT = tuning.defense;
   const t = m.teams[p.team];
+  const team = chaser ? t.onc.filter(q => q !== chaser) : t.onc;
+  const spots = scheme === 'boxone' ? DT.box_spots as [number, number][] : ZONES[scheme === 'matchup' ? 'zone23' : scheme];
+  const slot = clamp(scheme === 'boxone' ? team.indexOf(p) : p.role, 0, spots.length - 1);
   const ha = toAttack(h.x, h.z, odir);
-  const [su, sv] = spots[clamp(p.role, 0, 4)];
+  const [su, sv] = spots[slot];
   const u = su + (ha.u - su) * 0.18, v = sv + (ha.v - sv) * 0.3;
   const home = fromAttack(clamp(u, 3, 28), v, odir);
   // Nearest defender to the ball pressures it; others guard the nearest attacker in their area.
   let ballD: MP | null = null, bd = 1e9;
-  for (const q of t.onc) { const d = m.dist(q, h); if (d < bd) { bd = d; ballD = q; } }
+  for (const q of team) { const d = m.dist(q, h); if (d < bd) { bd = d; ballD = q; } }
   if (ballD === p) {
     const dx = hx - h.x, dz = -h.z, d = Math.hypot(dx, dz) || 1;
     p.tx = h.x + dx / d * 3.2; p.tz = h.z + dz / d * 3.2; p.want = 1.1;
     return;
   }
-  let near: MP | null = null, nd = 7;
-  for (const a of m.teams[m.opp(p.team)].onc) { const d = Math.hypot(a.x - home.x, a.z - home.z); if (d < nd && a !== h) { nd = d; near = a; } }
-  if (near) { p.tx = (near.x * 0.45 + home.x * 0.55); p.tz = (near.z * 0.45 + home.z * 0.55); }
+  const matchup = scheme === 'matchup';
+  const range0 = matchup ? DT.matchup_range_ft : DT.zone_range_ft, tight = matchup ? DT.matchup_tight : DT.zone_tight;
+  let near: MP | null = null, nd = range0;
+  for (const a of m.teams[m.opp(p.team)].onc) {
+    if (a === h || (chaser && a === t.chase)) continue;
+    const d = Math.hypot(a.x - home.x, a.z - home.z); if (d < nd) { nd = d; near = a; }
+  }
+  if (near) { p.tx = near.x * tight + home.x * (1 - tight); p.tz = near.z * tight + home.z * (1 - tight); }
   else { p.tx = home.x; p.tz = home.z; }
-  p.want = 0.95;
+  p.want = matchup && near ? 1.05 : 0.95;
 }
 
 // ---------------------------------------------------------------------------- loose ball / rebounds
@@ -480,8 +584,17 @@ export function coachLive(m: Match, t: TeamRT): void {
   // Scheme: zone vs. a poor shooting team, man vs. hot shooters.
   const ot = m.box.teams[o.idx];
   let tpa = 0, tpm = 0; for (const l of Object.values(ot.players)) { tpa += l.tpa; tpm += l.tpm; }
-  if (t.scheme !== 'man' && tpa >= 8 && tpm / tpa > 0.42) { t.scheme = 'man'; m.say(t.idx, `${t.setup.school.name} switches to man-to-man`); }
+  if (t.scheme !== 'man' && t.scheme !== 'boxone' && tpa >= 8 && tpm / tpa > 0.42) { t.scheme = 'man'; m.say(t.idx, `${t.setup.school.name} switches to man-to-man`); }
   else if (t.scheme === 'man' && t.setup.school.coach.zone_rate > 45 && tpa >= 8 && tpm / tpa < 0.22 && m.rng() < 0.2) { t.scheme = 'zone23'; m.say(t.idx, `${t.setup.school.name} goes to a 2-3 zone`); }
+  // Front the post once a post player hurts us; box-and-one on a hot scorer.
+  const DT = tuning.defense, opl = m.box.teams[o.idx].players;
+  let postPts = 0; for (const q of o.onc) if (q.p.pos === 'C' || q.p.pos === 'PF') postPts = Math.max(postPts, opl[q.p.id]?.pts ?? 0);
+  if (!t.frontPost && postPts >= DT.post_pts_trigger) { t.frontPost = true; m.say(t.idx, `${t.setup.school.name} starts fronting the post`); }
+  const star = topScorer(m, o), oPts = Object.values(opl).reduce((a, l) => a + l.pts, 0);
+  const starPts = star ? opl[star.p.id]?.pts ?? 0 : 0;
+  if (t.scheme !== 'boxone' && star && starPts >= DT.boxone_min_pts && starPts >= oPts * DT.boxone_share && t.setup.school.coach.zone_rate >= DT.boxone_zone_rate) {
+    t.scheme = 'boxone'; t.chase = star; m.say(t.idx, `${t.setup.school.name} goes box-and-one on ${star.name}`);
+  }
   // Press when trailing late; back off when leading big.
   t.press = (t.setup.school.coach.pressure > 70 && Math.abs(lead) < 15) || (last && lead < -5 && m.clock < 240);
   if (lead > 18) t.press = false;

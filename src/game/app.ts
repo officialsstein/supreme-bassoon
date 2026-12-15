@@ -79,6 +79,7 @@ export class App {
 
   /** Starts WebAudio on the first gesture (browser rule). */
   startAudio(): void {
+    this.announcer.unlock();
     const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
     if (ua && !ua.hasBeenActive && !window.GAME_AUDIO) return; // browsers refuse audio before a gesture
     this.audio.start(audioContext, this.view?.gym.spec.reverb ?? 0.7);
@@ -241,7 +242,7 @@ export class App {
       for (const l of this.com.lines(evs)) {
         if (l.voice !== 'pa') this.hud.say(l.text);
         // The analyst waits a beat after the call, the way a booth trades off.
-        if (l.priority >= 2 || l.voice === 'pa') this.announcer.push([{ text: l.text, voice: l.voice, droppable: l.priority < 3, gap: l.voice === 'commentary' ? 350 : 200 }]);
+        if (l.priority >= 1 || l.voice === 'pa') this.announcer.push([{ text: l.text, voice: l.voice, droppable: l.priority < 3, gap: l.voice === 'commentary' ? 350 : 200 }], 2);
       }
       if (evs.some(e => e.t === 'timeout' || e.t === 'run')) this.audio.bandStab();
     }
@@ -281,7 +282,7 @@ export class App {
   draw(dt: number): void {
     if (this.view && this.match) {
       if (!this.paused) this.view.frame(dt, this.ctrlId());
-      else this.renderer.render(this.view.scene, this.view.cam.cam);
+      else this.view.render();
       if (this.view.replay.active === false) this.hud?.setReplay(false);
       this.hud?.update(dt, this.view.cam.cam, this.ctrlId(), innerWidth, innerHeight);
       if (!this.paused) this.audio.update(dt, Math.max(this.match.lateClose(), this.match.pulse.level));

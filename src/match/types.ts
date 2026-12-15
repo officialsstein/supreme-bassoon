@@ -68,7 +68,10 @@ export type Pending =
 export type Phase = 'pregame' | 'jumpball' | 'live' | 'dead' | 'inbound' | 'ft' | 'timeout' | 'break' | 'final';
 
 /** Defensive schemes. */
-export type Scheme = 'man' | 'zone23' | 'zone32' | 'zone131' | 'press' | 'zonepress';
+/** Defensive schemes: man, three zones, a match-up zone, box-and-one, and the two presses. */
+export type Scheme = 'man' | 'zone23' | 'zone32' | 'zone131' | 'matchup' | 'boxone' | 'press' | 'zonepress';
+/** Off-ball set plays run by the AI (and callable from the Strategy menu). */
+export type PlayKind = 'pindown' | 'flare' | 'backscreen';
 
 /** Events for renderer, audio, commentary and PA. */
 export type MatchEvent =

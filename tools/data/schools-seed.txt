@@ -197,3 +197,31 @@ newman-central-catholic|Newman Central Catholic|Comets|Sterling|Northern Illinoi
 goreville|Goreville|Blackcats|Goreville|Southern Illinois|Black Diamond West|1A|#222222|#C8880A|3|rural|1000|none
 st-viator|Saint Viator|Lions|Arlington Heights|North Shore|Chicago Catholic White|3A|#022C66|#FFFFFF|3|catholic|1200|none
 alton|Alton|Redbirds|Alton|Metro East|Southwestern|4A|#CC0022|#454444|3|fieldhouse|3000|none
+# --- Round 5 (2026-12-15): 10 more Chicago Public League and 15 more Chicagoland programs. Mascots, cities and
+# --- names are public facts; class, conference and colours are replaced by tools/research-schools.mjs
+# --- (IHSA 2025-26 assignments, MaxPreps listings) where matched; tier/venue/capacity are estimates.
+farragut|Farragut|Admirals|Chicago|Chicago Public League|Chicago Public League|3A|#003DA5|#C8102E|3|city|1200|none
+king|King|Jaguars|Chicago|Chicago Public League|Chicago Public League|3A|#4B2E83|#F2A900|3|city|1200|none
+lindblom|Lindblom|Eagles|Chicago|Chicago Public League|Chicago Public League|3A|#7A0019|#F2A900|2|historic|1100|none
+jones|Jones College Prep|Eagles|Chicago|Chicago Public League|Chicago Public League|3A|#002D72|#F2A900|2|modern|1000|none
+von-steuben|Von Steuben|Panthers|Chicago|Chicago Public League|Chicago Public League|3A|#00843D|#FFFFFF|2|city|1000|none
+north-lawndale|North Lawndale College Prep|Phoenix|Chicago|Chicago Public League|Chicago Public League|2A|#C8102E|#000000|3|city|900|none
+clemente|Clemente|Wildcats|Chicago|Chicago Public League|Chicago Public League|3A|#7A0019|#F2A900|2|city|1200|none
+brooks|Brooks College Prep|Eagles|Chicago|Chicago Public League|Chicago Public League|3A|#003DA5|#F2A900|2|modern|900|none
+corliss|Corliss|Trojans|Chicago|Chicago Public League|Chicago Public League|2A|#C8102E|#000000|2|city|900|none
+mather|Mather|Rangers|Chicago|Chicago Public League|Chicago Public League|3A|#003DA5|#FFFFFF|2|city|1100|none
+sandburg|Sandburg|Eagles|Orland Park|South Suburbs|SouthWest Suburban Blue|4A|#002D72|#F2A900|3|fieldhouse|2600|none
+andrew|Andrew|Thunderbolts|Tinley Park|South Suburbs|SouthWest Suburban Blue|4A|#002D72|#A2AAAD|2|modern|2000|none
+richards|Richards|Bulldogs|Oak Lawn|South Suburbs|South Suburban Red|4A|#C8102E|#FFFFFF|3|modern|1800|none
+riverside-brookfield|Riverside-Brookfield|Bulldogs|Riverside|West Suburbs|Metro Suburban|3A|#C8102E|#FFFFFF|2|historic|1600|none
+nazareth|Nazareth Academy|Roadrunners|La Grange Park|West Suburbs|Chicago Catholic League|3A|#002D72|#FFFFFF|3|catholic|1200|none
+conant|Conant|Cougars|Hoffman Estates|North Shore|Mid-Suburban West|4A|#00843D|#F2A900|3|modern|2200|none
+schaumburg|Schaumburg|Saxons|Schaumburg|North Shore|Mid-Suburban West|4A|#003DA5|#FFFFFF|2|modern|2200|none
+huntley|Huntley|Red Raiders|Huntley|Northern Illinois|Fox Valley|4A|#C8102E|#000000|3|modern|2400|none
+lake-zurich|Lake Zurich|Bears|Lake Zurich|North Shore|North Suburban|4A|#002D72|#F2A900|2|modern|2000|none
+zion-benton|Zion-Benton|Zee-Bees|Zion|North Shore|North Suburban|4A|#002D72|#FFFFFF|3|fieldhouse|2600|none
+oswego-east|Oswego East|Wolves|Oswego|West Suburbs|Southwest Prairie East|4A|#00573F|#A2AAAD|3|modern|2000|none
+minooka|Minooka|Indians|Minooka|South Suburbs|Southwest Prairie West|4A|#C8102E|#000000|2|modern|2200|none
+plainfield-east|Plainfield East|Bengals|Plainfield|South Suburbs|Southwest Prairie Central|4A|#F57F20|#000000|2|modern|2000|none
+elgin|Elgin|Maroons|Elgin|Northern Illinois|Upstate Eight|4A|#7A0019|#FFFFFF|2|historic|2500|none
+bartlett|Bartlett|Hawks|Bartlett|Northern Illinois|Upstate Eight|4A|#002D72|#F2A900|2|modern|2000|none

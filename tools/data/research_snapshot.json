@@ -24465,6 +24465,2935 @@
     "conference": "Southwestern",
     "team_source": "https://www.maxpreps.com/il/alton/alton-redbirds/basketball/"
    }
+  },
+  "farragut": {
+   "ihsa_name": "Chicago (Farragut)",
+   "ihsa_class_2025_26": "2A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 19,
+    "all_time_w": 244,
+    "all_time_l": 121,
+    "regionals": 8,
+    "sectionals": 3,
+    "super_sectionals": 2,
+    "state_trophies": 1,
+    "state_titles": [],
+    "last_class": "2A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2015-16",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2016-17",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2017-18",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2018-19",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2025-26",
+      "cls": "2A",
+      "titles": "RSUQ",
+      "place": 4,
+      "w": 13,
+      "l": 16
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 346,
+     "of": 763,
+     "overall": "11-13-0",
+     "rating": 2.25,
+     "strength": 5.525,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/14/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/farragut-admirals/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/3/4/f/34f926b5-f487-4e49-a9c4-4899827e5b40.gif?version=638428992600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 220,
+     "of": 767,
+     "overall": "13-16-0",
+     "rating": 9.43,
+     "strength": 12.0672,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/9/"
+    },
+    "26-27": {
+     "rank": 123,
+     "of": 698,
+     "overall": "8-1-0",
+     "rating": 10.52,
+     "strength": -3.0387,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/5/"
+    },
+    "colors": [
+     "#034CB2",
+     "#C8880A"
+    ],
+    "mascot": "Admirals",
+    "conference": "Chicago Public - Red West",
+    "team_source": "https://www.maxpreps.com/il/chicago/farragut-admirals/basketball/"
+   }
+  },
+  "king": {
+   "ihsa_name": "Chicago (King)",
+   "ihsa_class_2025_26": "3A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 33,
+    "all_time_w": 690,
+    "all_time_l": 209,
+    "regionals": 6,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 6,
+    "state_titles": [
+     "1985-86 AA",
+     "1989-90 AA",
+     "1992-93 AA"
+    ],
+    "last_class": "3A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 18,
+      "l": 8
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 13
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 12
+     },
+     {
+      "season": "2013-14",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2014-15",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 16
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 9
+     },
+     {
+      "season": "2019-20",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2025-26",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 239,
+     "of": 763,
+     "overall": "14-9-0",
+     "rating": 7.85,
+     "strength": 4.8753,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/10/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/king-jaguars/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/c/4/7/c478a343-26b3-4f05-a455-561f502fc555.gif?version=638610423121770490&width=1024&height=1024",
+    "25-26": {
+     "rank": 119,
+     "of": 767,
+     "overall": "16-10-0",
+     "rating": 15.45,
+     "strength": 11.8511,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/5/"
+    },
+    "26-27": {
+     "rank": 11,
+     "of": 698,
+     "overall": "9-1-0",
+     "rating": 21.11,
+     "strength": 10.1835,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/1/"
+    },
+    "colors": [
+     "#222222",
+     "#C8880A"
+    ],
+    "mascot": "Jaguars",
+    "conference": "Chicago Public - Red Central",
+    "team_source": "https://www.maxpreps.com/il/chicago/king-jaguars/basketball/"
+   }
+  },
+  "lindblom": {
+   "ihsa_name": "Chicago (Lindblom)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 19,
+    "all_time_w": 219,
+    "all_time_l": 229,
+    "regionals": 3,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "3A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "3A",
+      "titles": "RS",
+      "place": null,
+      "w": 22,
+      "l": 9
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 20
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 20
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 15
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 13
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 10
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 16
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 15
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 25,
+      "l": 6
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 18
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 5
+     },
+     {
+      "season": "2023-24",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 158,
+     "of": 763,
+     "overall": "12-18-0",
+     "rating": 12.85,
+     "strength": 16.439,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/7/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/lindblom-eagles/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/1/f/2/1f2eadb6-07cf-45c1-9edb-7a0e2987e284.gif?version=638174961600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 209,
+     "of": 767,
+     "overall": "12-15-0",
+     "rating": 9.89,
+     "strength": 12.1798,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/9/"
+    },
+    "26-27": {
+     "rank": 592,
+     "of": 698,
+     "overall": "0-8-0",
+     "rating": -10.56,
+     "strength": 6.6866,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/24/"
+    },
+    "colors": [
+     "#8F0018",
+     "#C8880A"
+    ],
+    "mascot": "Eagles",
+    "conference": "Chicago Public - Red South",
+    "team_source": "https://www.maxpreps.com/il/chicago/lindblom-eagles/basketball/"
+   }
+  },
+  "jones": {
+   "ihsa_name": "Chicago (Jones)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 1,
+    "all_time_w": 0,
+    "all_time_l": 0,
+    "regionals": 1,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "3A",
+    "recent": [
+     {
+      "season": "2011-12",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 308,
+     "of": 763,
+     "overall": "15-13-0",
+     "rating": 3.82,
+     "strength": 3.4566,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/13/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/jones-eagles/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/5/a/a/5aa1d077-de54-4d43-8a7d-392e9bebf026.gif?version=634031481000000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 329,
+     "of": 767,
+     "overall": "16-13-0",
+     "rating": 3.15,
+     "strength": 1.9631,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/14/"
+    },
+    "26-27": {
+     "rank": 163,
+     "of": 698,
+     "overall": "4-3-0",
+     "rating": 8.6,
+     "strength": 7.3043,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/7/"
+    },
+    "colors": [
+     "#022C66",
+     "#FFFFFF"
+    ],
+    "mascot": "Eagles",
+    "conference": "Chicago Public - White North",
+    "team_source": "https://www.maxpreps.com/il/chicago/jones-eagles/basketball/"
+   }
+  },
+  "von-steuben": {
+   "ihsa_name": "Chicago (Von Steuben)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Wilmette",
+   "history": {
+    "seasons": 17,
+    "all_time_w": 323,
+    "all_time_l": 138,
+    "regionals": 5,
+    "sectionals": 2,
+    "super_sectionals": 1,
+    "state_trophies": 1,
+    "state_titles": [],
+    "last_class": "AA",
+    "recent": [],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 400,
+     "of": 763,
+     "overall": "15-11-0",
+     "rating": -0.22,
+     "strength": -1.3019,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/17/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/von-steuben-panthers/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/2/b/d/2bd767b9-de61-4aaf-b451-ec34499c675c.gif?version=638798814691908800&width=1024&height=1024",
+    "25-26": {
+     "rank": 590,
+     "of": 767,
+     "overall": "7-16-0",
+     "rating": -11.21,
+     "strength": -2.2843,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/24/"
+    },
+    "26-27": {
+     "rank": 399,
+     "of": 698,
+     "overall": "5-5-0",
+     "rating": -1.29,
+     "strength": -1.3961,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/16/"
+    },
+    "colors": [
+     "#737272",
+     "#CC0022"
+    ],
+    "mascot": "Panthers",
+    "conference": "Chicago Public - White North",
+    "team_source": "https://www.maxpreps.com/il/chicago/von-steuben-panthers/basketball/"
+   }
+  },
+  "north-lawndale": {
+   "ihsa_name": "Chicago (North Lawndale Charter)",
+   "ihsa_class_2025_26": "2A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 21,
+    "all_time_w": 330,
+    "all_time_l": 126,
+    "regionals": 12,
+    "sectionals": 5,
+    "super_sectionals": 4,
+    "state_trophies": 3,
+    "state_titles": [
+     "2007-08 2A"
+    ],
+    "last_class": "2A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 12
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 15
+     },
+     {
+      "season": "2014-15",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 18,
+      "l": 10
+     },
+     {
+      "season": "2015-16",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 8
+     },
+     {
+      "season": "2016-17",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 19,
+      "l": 9
+     },
+     {
+      "season": "2017-18",
+      "cls": "3A",
+      "titles": "RS",
+      "place": null,
+      "w": 18,
+      "l": 11
+     },
+     {
+      "season": "2018-19",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2022-23",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2024-25",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 235,
+     "of": 763,
+     "overall": "15-12-0",
+     "rating": 8.05,
+     "strength": 6.4548,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/10/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/north-lawndale-phoenix/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/4/5/1/45102f34-d17b-4a6c-8fea-01036e93b747.gif?version=635121549600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 217,
+     "of": 767,
+     "overall": "12-12-0",
+     "rating": 9.51,
+     "strength": 9.7813,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/9/"
+    },
+    "colors": [
+     "#CC0022",
+     "#C8880A"
+    ],
+    "mascot": "Phoenix",
+    "conference": "Chicago Public - Red West",
+    "team_source": "https://www.maxpreps.com/il/chicago/north-lawndale-phoenix/basketball/"
+   }
+  },
+  "clemente": {
+   "ihsa_name": "Chicago (Clemente)",
+   "ihsa_class_2025_26": "2A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 1,
+    "all_time_w": 20,
+    "all_time_l": 9,
+    "regionals": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": null,
+    "recent": [],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 593,
+     "of": 763,
+     "overall": "8-17-0",
+     "rating": -11.24,
+     "strength": -2.9852,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/24/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/clemente-wildcats/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/c/a/4/ca420ae8-4cfb-420a-ae63-122ccf2c626f.gif?version=638174965800000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 589,
+     "of": 767,
+     "overall": "10-13-0",
+     "rating": -11.05,
+     "strength": -7.4018,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/24/"
+    },
+    "colors": [
+     "#034CB2",
+     "#C8880A"
+    ],
+    "mascot": "Wildcats",
+    "conference": "Chicago Public - White West",
+    "team_source": "https://www.maxpreps.com/il/chicago/clemente-wildcats/basketball/"
+   }
+  },
+  "brooks": {
+   "ihsa_name": "Chicago (Brooks)",
+   "ihsa_class_2025_26": "3A",
+   "sectional_2025_26": "Country Club Hills",
+   "history": {
+    "seasons": 6,
+    "all_time_w": 108,
+    "all_time_l": 41,
+    "regionals": 3,
+    "sectionals": 2,
+    "super_sectionals": 1,
+    "state_trophies": 1,
+    "state_titles": [],
+    "last_class": "3A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "3A",
+      "titles": "RSUQ",
+      "place": 3,
+      "w": 29,
+      "l": 4
+     },
+     {
+      "season": "2016-17",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 238,
+     "of": 763,
+     "overall": "21-10-0",
+     "rating": 7.85,
+     "strength": 2.2935,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/10/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/brooks-eagles/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/f/7/3/f737e3fc-86e4-42e0-a341-f37c870dc0fc.gif?version=636414010200000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 264,
+     "of": 767,
+     "overall": "14-16-0",
+     "rating": 7.06,
+     "strength": 8.2823,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/11/"
+    },
+    "26-27": {
+     "rank": 101,
+     "of": 698,
+     "overall": "6-4-0",
+     "rating": 11.65,
+     "strength": 14.155,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/5/"
+    },
+    "colors": [
+     "#022C66",
+     "#FFFFFF"
+    ],
+    "mascot": "Eagles",
+    "conference": "Chicago Public - Red South",
+    "team_source": "https://www.maxpreps.com/il/chicago/brooks-eagles/basketball/"
+   }
+  },
+  "corliss": {
+   "ihsa_name": "Chicago (Corliss)",
+   "ihsa_class_2025_26": "2A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 5,
+    "all_time_w": 34,
+    "all_time_l": 18,
+    "regionals": 4,
+    "sectionals": 3,
+    "super_sectionals": 1,
+    "state_trophies": 1,
+    "state_titles": [],
+    "last_class": "2A",
+    "recent": [
+     {
+      "season": "2017-18",
+      "cls": "2A",
+      "titles": "RS",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2018-19",
+      "cls": "2A",
+      "titles": "RSUQ",
+      "place": 4,
+      "w": 20,
+      "l": 10
+     },
+     {
+      "season": "2019-20",
+      "cls": "2A",
+      "titles": "RS",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2025-26",
+      "cls": "2A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 605,
+     "of": 763,
+     "overall": "6-20-0",
+     "rating": -12,
+     "strength": -0.9085,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/25/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/corliss-trojans/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/d/3/3/d33b9561-8101-47d8-a35f-956c6a70829f.gif?version=636558342600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 262,
+     "of": 767,
+     "overall": "23-9-0",
+     "rating": 7.42,
+     "strength": -1.2279,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/11/"
+    },
+    "26-27": {
+     "rank": 205,
+     "of": 698,
+     "overall": "5-2-0",
+     "rating": 6.5,
+     "strength": -0.0594,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/9/"
+    },
+    "colors": [
+     "#222222",
+     "#C8880A"
+    ],
+    "mascot": "Trojans",
+    "conference": "Chicago Public - Red South",
+    "team_source": "https://www.maxpreps.com/il/chicago/corliss-trojans/basketball/"
+   }
+  },
+  "mather": {
+   "ihsa_name": "Chicago (Mather)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Wilmette",
+   "history": {
+    "seasons": 20,
+    "all_time_w": 211,
+    "all_time_l": 269,
+    "regionals": 0,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": null,
+    "recent": [
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 11
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 9
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 6
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 8
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 15
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 21
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 16
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 5
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 23
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 18
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 20
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 17
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-c.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 562,
+     "of": 763,
+     "overall": "12-18-0",
+     "rating": -9.36,
+     "strength": -6.2618,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/23/"
+    },
+    "link": "https://www.maxpreps.com/il/chicago/mather-rangers/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/3/4/7/347990e8-fdb7-4ca8-a4e1-42b811bb66a3.gif?version=636744440400000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 447,
+     "of": 767,
+     "overall": "16-15-0",
+     "rating": -2.73,
+     "strength": -4.1592,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/19/"
+    },
+    "26-27": {
+     "rank": 368,
+     "of": 698,
+     "overall": "3-2-0",
+     "rating": -0.07,
+     "strength": -4.1836,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/15/"
+    },
+    "colors": [
+     "#022C66",
+     "#FFFFFF"
+    ],
+    "mascot": "Rangers",
+    "conference": "Chicago Public - White North",
+    "team_source": "https://www.maxpreps.com/il/chicago/mather-rangers/basketball/"
+   }
+  },
+  "sandburg": {
+   "ihsa_name": "Orland Park (Sandburg)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Joliet",
+   "history": {
+    "seasons": 22,
+    "all_time_w": 91,
+    "all_time_l": 97,
+    "regionals": 12,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "AA",
+    "recent": [
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 23
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 22
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 16
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 17
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 11
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-o.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 259,
+     "of": 763,
+     "overall": "16-17-0",
+     "rating": 6.52,
+     "strength": 7.551,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/11/"
+    },
+    "link": "https://www.maxpreps.com/il/orland-park/sandburg-eagles/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/3/3/9/339dc507-7687-4236-933d-646e48189d0f.gif?version=636570382800000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 167,
+     "of": 767,
+     "overall": "20-12-0",
+     "rating": 12.48,
+     "strength": 9.1288,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/7/"
+    },
+    "26-27": {
+     "rank": 165,
+     "of": 698,
+     "overall": "4-2-0",
+     "rating": 8.46,
+     "strength": 3.2678,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/7/"
+    },
+    "colors": [
+     "#022C66",
+     "#C8880A"
+    ],
+    "mascot": "Eagles",
+    "conference": "SouthWest Suburban",
+    "team_source": "https://www.maxpreps.com/il/orland-park/sandburg-eagles/basketball/"
+   }
+  },
+  "andrew": {
+   "ihsa_name": "Tinley Park (Andrew)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Joliet",
+   "history": {
+    "seasons": 40,
+    "all_time_w": 482,
+    "all_time_l": 587,
+    "regionals": 3,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 24
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 18
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 9
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 2,
+      "l": 28
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 12
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 5
+     },
+     {
+      "season": "2021-22",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 13
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 13
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 19
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 20
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-t.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 283,
+     "of": 763,
+     "overall": "13-19-0",
+     "rating": 5.12,
+     "strength": 9.9634,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/12/"
+    },
+    "link": "https://www.maxpreps.com/il/tinley-park/andrew-thunderbolts/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/3/5/c/35c2bd6b-d2a8-4954-aa9a-8f5cd28c139d.gif?version=637672846800000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 249,
+     "of": 767,
+     "overall": "14-19-0",
+     "rating": 7.81,
+     "strength": 10.8419,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/10/"
+    },
+    "26-27": {
+     "rank": 182,
+     "of": 698,
+     "overall": "5-3-0",
+     "rating": 7.76,
+     "strength": 2.9051,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/8/"
+    },
+    "colors": [
+     "#222222",
+     "#C8880A"
+    ],
+    "mascot": "Thunderbolts",
+    "conference": "SouthWest Suburban",
+    "team_source": "https://www.maxpreps.com/il/tinley-park/andrew-thunderbolts/basketball/"
+   }
+  },
+  "richards": {
+   "ihsa_name": "Oak Lawn (Richards)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Joliet",
+   "history": {
+    "seasons": 56,
+    "all_time_w": 754,
+    "all_time_l": 698,
+    "regionals": 13,
+    "sectionals": 2,
+    "super_sectionals": 1,
+    "state_trophies": 1,
+    "state_titles": [
+     "2007-08 4A"
+    ],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 12
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 15
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 7
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 9
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 3
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 13
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 20
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 19
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 26
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-o.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 539,
+     "of": 763,
+     "overall": "4-27-0",
+     "rating": -7.9,
+     "strength": 6.6065,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/22/"
+    },
+    "link": "https://www.maxpreps.com/il/oak-lawn/richards-bulldogs/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/c/7/0/c701cb2b-db0d-4a3f-9978-15204047e02a.gif?version=635313468600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 243,
+     "of": 767,
+     "overall": "17-14-0",
+     "rating": 8.17,
+     "strength": 7.4315,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/10/"
+    },
+    "26-27": {
+     "rank": 387,
+     "of": 698,
+     "overall": "3-4-0",
+     "rating": -0.92,
+     "strength": 2.4947,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/16/"
+    },
+    "colors": [
+     "#C8880A",
+     "#222222"
+    ],
+    "mascot": "Bulldogs",
+    "conference": "South Suburban",
+    "team_source": "https://www.maxpreps.com/il/oak-lawn/richards-bulldogs/basketball/"
+   }
+  },
+  "riverside-brookfield": {
+   "ihsa_name": "Riverside (R.-Brookfield)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Chicago",
+   "history": {
+    "seasons": 108,
+    "all_time_w": 1274,
+    "all_time_l": 1161,
+    "regionals": 10,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 23,
+      "l": 5
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 7
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 7
+     },
+     {
+      "season": "2014-15",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 28,
+      "l": 4
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 22,
+      "l": 6
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 16
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2018-19",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 28,
+      "l": 5
+     },
+     {
+      "season": "2019-20",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 11
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 2
+     },
+     {
+      "season": "2021-22",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 23,
+      "l": 6
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 26,
+      "l": 6
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-r.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 148,
+     "of": 763,
+     "overall": "21-10-0",
+     "rating": 13.76,
+     "strength": 8.2919,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/6/"
+    },
+    "link": "https://www.maxpreps.com/il/riverside/riverside-brookfield-bulldogs/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/d/f/8/df873a7d-0414-494e-b494-c46ec69e19e8.gif?version=637769707800000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 142,
+     "of": 767,
+     "overall": "23-8-0",
+     "rating": 13.9,
+     "strength": 6.0399,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/6/"
+    },
+    "26-27": {
+     "rank": 126,
+     "of": 698,
+     "overall": "6-2-0",
+     "rating": 10.46,
+     "strength": 2.6956,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/6/"
+    },
+    "colors": [
+     "#022C66",
+     "#FFFFFF"
+    ],
+    "mascot": "Bulldogs",
+    "conference": "Upstate Eight - East",
+    "team_source": "https://www.maxpreps.com/il/riverside/riverside-brookfield-bulldogs/basketball/"
+   }
+  },
+  "nazareth": {
+   "ihsa_name": "LaGrange Park (Nazareth Academy)",
+   "ihsa_class_2025_26": "3A",
+   "sectional_2025_26": "Darien",
+   "history": {
+    "seasons": 34,
+    "all_time_w": 449,
+    "all_time_l": 439,
+    "regionals": 3,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "3A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 8
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 17
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 14
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 13
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 5,
+      "l": 22
+     },
+     {
+      "season": "2021-22",
+      "cls": "3A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-l.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 261,
+     "of": 763,
+     "overall": "11-18-0",
+     "rating": 6.36,
+     "strength": 11.7171,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/11/"
+    },
+    "link": "https://www.maxpreps.com/il/lagrange-park/nazareth-academy-roadrunners/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/5/7/7/577deee1-d079-4936-97db-a6fb1d854913.gif?version=635760100200000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 247,
+     "of": 767,
+     "overall": "15-18-0",
+     "rating": 7.97,
+     "strength": 9.6777,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/10/"
+    },
+    "26-27": {
+     "rank": 260,
+     "of": 698,
+     "overall": "5-3-0",
+     "rating": 4.55,
+     "strength": 0.0629,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/11/"
+    },
+    "colors": [
+     "#046DFF",
+     "#022C66"
+    ],
+    "mascot": "Roadrunners",
+    "conference": "Chicago Catholic- Red",
+    "team_source": "https://www.maxpreps.com/il/lagrange-park/nazareth-academy-roadrunners/basketball/"
+   }
+  },
+  "conant": {
+   "ihsa_name": "Hoffman Estates (Conant)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Palatine",
+   "history": {
+    "seasons": 50,
+    "all_time_w": 712,
+    "all_time_l": 594,
+    "regionals": 17,
+    "sectionals": 7,
+    "super_sectionals": 1,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 10
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 14
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 14
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 22,
+      "l": 6
+     },
+     {
+      "season": "2014-15",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2015-16",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 23,
+      "l": 7
+     },
+     {
+      "season": "2016-17",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 25,
+      "l": 5
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-h.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 138,
+     "of": 763,
+     "overall": "14-15-0",
+     "rating": 14.21,
+     "strength": 14.4404,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/6/"
+    },
+    "link": "https://www.maxpreps.com/il/hoffman-estates/conant-cougars/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/8/e/3/8e3472bb-fd00-4129-9f8a-2b109076e65a.gif?version=636268878000000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 365,
+     "of": 767,
+     "overall": "9-21-0",
+     "rating": 1.38,
+     "strength": 9.3668,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/15/"
+    },
+    "26-27": {
+     "rank": 299,
+     "of": 698,
+     "overall": "4-5-0",
+     "rating": 2.89,
+     "strength": 7.1918,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/12/"
+    },
+    "colors": [
+     "#022C66",
+     "#CC0022"
+    ],
+    "mascot": "Cougars",
+    "conference": "Mid-Suburban League - East",
+    "team_source": "https://www.maxpreps.com/il/hoffman-estates/conant-cougars/basketball/"
+   }
+  },
+  "schaumburg": {
+   "ihsa_name": "Schaumburg (H.S.)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Palatine",
+   "history": {
+    "seasons": 55,
+    "all_time_w": 807,
+    "all_time_l": 651,
+    "regionals": 16,
+    "sectionals": 3,
+    "super_sectionals": 3,
+    "state_trophies": 2,
+    "state_titles": [
+     "2000-01 AA"
+    ],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 22
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 17
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 18
+     },
+     {
+      "season": "2018-19",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 23,
+      "l": 7
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 25,
+      "l": 7
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 5,
+      "l": 8
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 13
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 20
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 15
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 22,
+      "l": 11
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 12
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-s.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 96,
+     "of": 763,
+     "overall": "22-11-0",
+     "rating": 17.12,
+     "strength": 11.2254,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/4/"
+    },
+    "link": "https://www.maxpreps.com/il/schaumburg/schaumburg-saxons/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/0/1/6/016df29f-5052-43ce-849c-35a01db18ddf.gif?version=637534878600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 199,
+     "of": 767,
+     "overall": "18-12-0",
+     "rating": 10.39,
+     "strength": 6.6543,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/8/"
+    },
+    "26-27": {
+     "rank": 316,
+     "of": 698,
+     "overall": "4-4-0",
+     "rating": 2.17,
+     "strength": 2.9015,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/13/"
+    },
+    "colors": [
+     "#CC0022",
+     "#C8880A"
+    ],
+    "mascot": "Saxons",
+    "conference": "Mid-Suburban League - West",
+    "team_source": "https://www.maxpreps.com/il/schaumburg/schaumburg-saxons/basketball/"
+   }
+  },
+  "huntley": {
+   "ihsa_name": "Huntley",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Rockton",
+   "history": {
+    "seasons": 48,
+    "all_time_w": 620,
+    "all_time_l": 624,
+    "regionals": 9,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 18
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 22
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 22
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 23
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 15
+     },
+     {
+      "season": "2019-20",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 27,
+      "l": 7
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 4
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 27,
+      "l": 6
+     },
+     {
+      "season": "2022-23",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 11
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 11
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 19
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 23
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-h.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 277,
+     "of": 763,
+     "overall": "12-19-0",
+     "rating": 5.62,
+     "strength": 9.5444,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/12/"
+    },
+    "link": "https://www.maxpreps.com/il/huntley/huntley-red-raiders/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/8/1/c/81cf0ca1-c56c-44e0-a477-02e36913aaea.gif?version=637570205400000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 368,
+     "of": 767,
+     "overall": "8-23-0",
+     "rating": 1.3,
+     "strength": 10.8463,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/15/"
+    },
+    "26-27": {
+     "rank": 155,
+     "of": 698,
+     "overall": "6-3-0",
+     "rating": 9.13,
+     "strength": 4.4372,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/7/"
+    },
+    "colors": [
+     "#CC0022",
+     "#FFFFFF"
+    ],
+    "mascot": "Red Raiders",
+    "conference": "Fox Valley",
+    "team_source": "https://www.maxpreps.com/il/huntley/huntley-red-raiders/basketball/"
+   }
+  },
+  "lake-zurich": {
+   "ihsa_name": "Lake Zurich",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Palatine",
+   "history": {
+    "seasons": 62,
+    "all_time_w": 733,
+    "all_time_l": 699,
+    "regionals": 10,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 23,
+      "l": 9
+     },
+     {
+      "season": "2015-16",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 24,
+      "l": 10
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 19,
+      "l": 11
+     },
+     {
+      "season": "2017-18",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 26,
+      "l": 8
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 7,
+      "l": 22
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 9,
+      "l": 21
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 2,
+      "l": 10
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 14
+     },
+     {
+      "season": "2023-24",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 22,
+      "l": 9
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 18
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 16
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-l.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 154,
+     "of": 763,
+     "overall": "13-18-0",
+     "rating": 13.39,
+     "strength": 17.1553,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/7/"
+    },
+    "link": "https://www.maxpreps.com/il/lake-zurich/lake-zurich-bears/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/b/a/7/ba768ffa-7973-4b8e-b729-c5f8b338dc76.gif?version=637662596400000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 132,
+     "of": 767,
+     "overall": "14-16-0",
+     "rating": 14.81,
+     "strength": 15.853,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/6/"
+    },
+    "26-27": {
+     "rank": 218,
+     "of": 698,
+     "overall": "4-3-0",
+     "rating": 6.21,
+     "strength": 5.1625,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/9/"
+    },
+    "colors": [
+     "#022C66",
+     "#FFFFFF"
+    ],
+    "mascot": "Bears",
+    "conference": "North Suburban",
+    "team_source": "https://www.maxpreps.com/il/lake-zurich/lake-zurich-bears/basketball/"
+   }
+  },
+  "zion-benton": {
+   "ihsa_name": "Zion (Z.-Benton)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Rockton",
+   "history": {
+    "seasons": 44,
+    "all_time_w": 811,
+    "all_time_l": 402,
+    "regionals": 19,
+    "sectionals": 4,
+    "super_sectionals": 1,
+    "state_trophies": 1,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 10
+     },
+     {
+      "season": "2011-12",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 15
+     },
+     {
+      "season": "2012-13",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 25,
+      "l": 6
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 26,
+      "l": 4
+     },
+     {
+      "season": "2019-20",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-w.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 336,
+     "of": 763,
+     "overall": "8-22-0",
+     "rating": 2.51,
+     "strength": 13.1956,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/14/"
+    },
+    "link": "https://www.maxpreps.com/il/zion/zion-benton-zee-bees/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/c/b/6/cb6b4306-0c19-4e46-83be-2988ac41839c.gif?version=638598247009336150&width=1024&height=1024",
+    "25-26": {
+     "rank": 352,
+     "of": 767,
+     "overall": "7-25-0",
+     "rating": 2.01,
+     "strength": 15.1784,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/15/"
+    },
+    "26-27": {
+     "rank": 425,
+     "of": 698,
+     "overall": "3-5-0",
+     "rating": -2.3,
+     "strength": 1.2543,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/17/"
+    },
+    "colors": [
+     "#8F0018",
+     "#FFFFFF"
+    ],
+    "mascot": "Zee-Bees",
+    "conference": "North Suburban",
+    "team_source": "https://www.maxpreps.com/il/zion/zion-benton-zee-bees/basketball/"
+   }
+  },
+  "oswego-east": {
+   "ihsa_name": "Oswego (East)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Bolingbrook Sectional",
+   "history": {
+    "seasons": 21,
+    "all_time_w": 379,
+    "all_time_l": 222,
+    "regionals": 4,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 22
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 13,
+      "l": 15
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 12
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 8
+     },
+     {
+      "season": "2018-19",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 24,
+      "l": 8
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 11
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 3
+     },
+     {
+      "season": "2021-22",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 33,
+      "l": 2
+     },
+     {
+      "season": "2022-23",
+      "cls": "4A",
+      "titles": "RS",
+      "place": null,
+      "w": 29,
+      "l": 6
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 11
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 10
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 12
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-o.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 67,
+     "of": 763,
+     "overall": "21-10-0",
+     "rating": 20.79,
+     "strength": 14.3916,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/3/"
+    },
+    "link": "https://www.maxpreps.com/il/oswego/oswego-east-wolves/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/5/e/1/5e10cf45-f1aa-4d33-b821-4df10b076a01.gif?version=637852811400000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 80,
+     "of": 767,
+     "overall": "19-11-0",
+     "rating": 18.62,
+     "strength": 14.7568,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/4/"
+    },
+    "26-27": {
+     "rank": 402,
+     "of": 698,
+     "overall": "1-8-0",
+     "rating": -1.39,
+     "strength": 14.7695,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/17/"
+    },
+    "colors": [
+     "#022C66",
+     "#454444"
+    ],
+    "mascot": "Wolves",
+    "conference": "SouthWest Prairie",
+    "team_source": "https://www.maxpreps.com/il/oswego/oswego-east-wolves/basketball/"
+   }
+  },
+  "minooka": {
+   "ihsa_name": "Minooka",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Rock Island",
+   "history": {
+    "seasons": 84,
+    "all_time_w": 1070,
+    "all_time_l": 1129,
+    "regionals": 2,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 16
+     },
+     {
+      "season": "2015-16",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 23,
+      "l": 9
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 21,
+      "l": 9
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 15,
+      "l": 15
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 6,
+      "l": 22
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 3,
+      "l": 28
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 8,
+      "l": 5
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 11
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 25
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 20
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 18,
+      "l": 14
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 17
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-m.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 152,
+     "of": 763,
+     "overall": "18-14-0",
+     "rating": 13.5,
+     "strength": 10.448,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/7/"
+    },
+    "link": "https://www.maxpreps.com/il/minooka/minooka-indians/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/e/3/1/e31b5030-4d23-4319-8867-00c7c5cdd255.gif?version=634818621600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 265,
+     "of": 767,
+     "overall": "14-17-0",
+     "rating": 6.96,
+     "strength": 10.6397,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/11/"
+    },
+    "26-27": {
+     "rank": 518,
+     "of": 698,
+     "overall": "1-6-0",
+     "rating": -6.35,
+     "strength": 6.9249,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/21/"
+    },
+    "colors": [
+     "#CC4E10",
+     "#222222"
+    ],
+    "mascot": "Indians",
+    "conference": "SouthWest Prairie",
+    "team_source": "https://www.maxpreps.com/il/minooka/minooka-indians/basketball/"
+   }
+  },
+  "plainfield-east": {
+   "ihsa_name": "Plainfield (East)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Bolingbrook Sectional",
+   "history": {
+    "seasons": 17,
+    "all_time_w": 230,
+    "all_time_l": 244,
+    "regionals": 2,
+    "sectionals": 0,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2014-15",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": 18,
+      "l": 12
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 14,
+      "l": 11
+     },
+     {
+      "season": "2016-17",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 4,
+      "l": 21
+     },
+     {
+      "season": "2017-18",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 17,
+      "l": 12
+     },
+     {
+      "season": "2018-19",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 16,
+      "l": 11
+     },
+     {
+      "season": "2019-20",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 9,
+      "l": 22
+     },
+     {
+      "season": "2020-21",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 5,
+      "l": 6
+     },
+     {
+      "season": "2021-22",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 10,
+      "l": 18
+     },
+     {
+      "season": "2022-23",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 18
+     },
+     {
+      "season": "2023-24",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 11,
+      "l": 20
+     },
+     {
+      "season": "2024-25",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 12,
+      "l": 20
+     },
+     {
+      "season": "2025-26",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": 20,
+      "l": 13
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-p.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 258,
+     "of": 763,
+     "overall": "12-20-0",
+     "rating": 6.54,
+     "strength": 12.0672,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/11/"
+    },
+    "link": "https://www.maxpreps.com/il/plainfield/plainfield-east-bengals/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/c/4/d/c4d434ff-0d7d-418d-9aa4-d5d01b27904c.gif?version=638977556743415270&width=1024&height=1024",
+    "25-26": {
+     "rank": 144,
+     "of": 767,
+     "overall": "20-13-0",
+     "rating": 13.83,
+     "strength": 10.6636,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/6/"
+    },
+    "26-27": {
+     "rank": 204,
+     "of": 698,
+     "overall": "4-5-0",
+     "rating": 6.6,
+     "strength": 10.0303,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/9/"
+    },
+    "colors": [
+     "#CC4E10",
+     "#00824B"
+    ],
+    "mascot": "Bengals",
+    "conference": "SouthWest Prairie",
+    "team_source": "https://www.maxpreps.com/il/plainfield/plainfield-east-bengals/basketball/"
+   }
+  },
+  "elgin": {
+   "ihsa_name": "Elgin (H.S.)",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Palatine",
+   "history": {
+    "seasons": 120,
+    "all_time_w": 1516,
+    "all_time_l": 816,
+    "regionals": 42,
+    "sectionals": 21,
+    "super_sectionals": 6,
+    "state_trophies": 6,
+    "state_titles": [
+     "1923-24",
+     "1924-25"
+    ],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2010-11",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2011-12",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2012-13",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2013-14",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2014-15",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     },
+     {
+      "season": "2015-16",
+      "cls": null,
+      "titles": "",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-e.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 655,
+     "of": 763,
+     "overall": "2-29-0",
+     "rating": -15.85,
+     "strength": 0.8221,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/27/"
+    },
+    "link": "https://www.maxpreps.com/il/elgin/elgin-maroons/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/8/c/b/8cbeff8c-84d3-48ad-b5f9-7ea608b2e310.gif?version=637691160600000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 620,
+     "of": 767,
+     "overall": "5-27-0",
+     "rating": -13.41,
+     "strength": 0.744,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/26/"
+    },
+    "26-27": {
+     "rank": 687,
+     "of": 698,
+     "overall": "0-7-0",
+     "rating": -19.47,
+     "strength": -3.2017,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/28/"
+    },
+    "colors": [
+     "#8F0018",
+     "#C8880A"
+    ],
+    "mascot": "Maroons",
+    "conference": "Upstate Eight - West",
+    "team_source": "https://www.maxpreps.com/il/elgin/elgin-maroons/basketball/"
+   }
+  },
+  "bartlett": {
+   "ihsa_name": "Bartlett",
+   "ihsa_class_2025_26": "4A",
+   "sectional_2025_26": "Bartlett Sectional",
+   "history": {
+    "seasons": 11,
+    "all_time_w": 119,
+    "all_time_l": 160,
+    "regionals": 4,
+    "sectionals": 1,
+    "super_sectionals": 0,
+    "state_trophies": 0,
+    "state_titles": [],
+    "last_class": "4A",
+    "recent": [
+     {
+      "season": "2017-18",
+      "cls": "4A",
+      "titles": "R",
+      "place": null,
+      "w": null,
+      "l": null
+     }
+    ],
+    "source": "https://www.ihsa.org/data/bkb/records/sum-b.htm"
+   },
+   "maxpreps": {
+    "24-25": {
+     "rank": 358,
+     "of": 763,
+     "overall": "12-18-0",
+     "rating": 1.86,
+     "strength": 5.4235,
+     "source": "https://www.maxpreps.com/il/basketball/24-25/rankings/15/"
+    },
+    "link": "https://www.maxpreps.com/il/bartlett/bartlett-hawks/basketball/",
+    "mascot_url": "https://image.maxpreps.io/school-mascot/5/1/e/51eb4104-9219-4fa4-b8f0-6c3801c7fb2f.gif?version=636858229200000000&width=1024&height=1024",
+    "25-26": {
+     "rank": 445,
+     "of": 767,
+     "overall": "9-24-0",
+     "rating": -2.58,
+     "strength": 6.0859,
+     "source": "https://www.maxpreps.com/il/basketball/25-26/rankings/19/"
+    },
+    "26-27": {
+     "rank": 277,
+     "of": 698,
+     "overall": "6-2-0",
+     "rating": 3.8,
+     "strength": -5.6765,
+     "source": "https://www.maxpreps.com/il/basketball/rankings/12/"
+    },
+    "colors": [
+     "#005B34",
+     "#022C66"
+    ],
+    "mascot": "Hawks",
+    "conference": "Upstate Eight - West",
+    "team_source": "https://www.maxpreps.com/il/bartlett/bartlett-hawks/basketball/"
+   }
   }
  },
  "candidates": [],

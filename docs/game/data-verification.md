@@ -16,10 +16,10 @@ checked against a public source during development, and what was not.
 | Lyons Township colors are royal blue and gold | MaxPreps, Public School Review, IHSA school archive |
 | York colors are kelly green and white | school and IHSA listings |
 | Downers Grove North colors are purple and white | ihsa.org/data/school/schools/0422.htm |
-| **2025-26 IHSA class (1A-4A) of all 174 schools** | IHSA site assignments, https://www.ihsa.org/archive/bkb/2025-26/1assign.htm (also 2assign, 3assign, 4assign); found via the current page https://www.ihsa.org/data/bkb/1assign.htm |
+| **2025-26 IHSA class (1A-4A) of 198 of 199 schools** (Cissna Park is not in the 2025-26 assignment pages) | IHSA site assignments, https://www.ihsa.org/archive/bkb/2025-26/1assign.htm (also 2assign, 3assign, 4assign); found via the current page https://www.ihsa.org/data/bkb/1assign.htm |
 | **State-series history** of 173 schools: regional, sectional and super-sectional titles, state trophies, state titles, all-time state-series record, season-by-season results since 2010-11 | IHSA boys basketball records, "Season summaries by school", https://www.ihsa.org/data/bkb/records/sum-a.htm ... sum-w.htm (cited per school in the database and the Team Database screen) |
-| **Records and Illinois MaxPreps ranks** for 2024-25 and 2025-26 (full seasons) and 2026-27 (in progress, as of 2026-12-15), for every school MaxPreps ranks (173 of 174; Rich Township has no listing under that name) | MaxPreps Illinois rankings, https://www.maxpreps.com/il/basketball/rankings/1/ and the /25-26/ and /24-25/ archives (each school's MaxPreps page is cited per school) |
-| **Conference** of 172 of 174 schools | The league MaxPreps lists on the school's team page |
+| **Records and Illinois MaxPreps ranks** for 2024-25 and 2025-26 (full seasons) and 2026-27 (in progress, as of 2026-12-15), for every school MaxPreps ranks (198 of 199; Rich Township has no listing under that name) | MaxPreps Illinois rankings, https://www.maxpreps.com/il/basketball/rankings/1/ and the /25-26/ and /24-25/ archives (each school's MaxPreps page is cited per school) |
+| **Conference** of 197 of 199 schools | The league MaxPreps lists on the school's team page |
 | **Colours** of schools not checked by hand | The school colours MaxPreps lists (MaxPreps maps them to its own palette, so shades are approximate). Labelled "MaxPreps school listing" per school |
 
 All of the above were fetched by `node tools/research-schools.mjs` on 2026-12-15 into

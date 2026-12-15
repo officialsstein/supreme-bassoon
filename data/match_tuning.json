@@ -136,7 +136,66 @@
   "tight_penalty": 0.22,
   "kick_open_ft": 6.5,
   "dunk_rate_open": 0.55,
-  "dunk_rate_traffic": 0.15
+  "dunk_rate_traffic": 0.15,
+  "plays": {
+   "_doc": "Off-ball set plays (src/match/ai.ts runPlay). Each team-think tick (0.4 s) after min_possession_s in the half court, with no play or pick-and-roll running, a play starts with probability call_rate (+ (100 - coach.patience)/patience_div). kinds are relative weights. Spots are attack space (u ft from the end line, v ft lateral; v is mirrored to the weak side). The screener plants for set_s once in place (or after max_set_s), the cutter then cuts for cut_s, and the passer adds cutter_pass_bonus (points of expected value) to a pass to the cutter during the cut.",
+   "call_rate": 0.06,
+   "patience_div": 600,
+   "min_possession_s": 2.0,
+   "set_s": 1.1,
+   "max_set_s": 3.0,
+   "cut_s": 2.0,
+   "cutter_pass_bonus": 0.35,
+   "kinds": {
+    "pindown": 1.0,
+    "flare": 0.7,
+    "backscreen": 0.6
+   },
+   "spots": {
+    "pindown": {
+     "cutter_start": [
+      4,
+      7
+     ],
+     "screen": [
+      9,
+      10
+     ],
+     "cutter_end": [
+      19,
+      17
+     ]
+    },
+    "flare": {
+     "cutter_start": [
+      22,
+      5
+     ],
+     "screen": [
+      21,
+      10
+     ],
+     "cutter_end": [
+      20,
+      20
+     ]
+    },
+    "backscreen": {
+     "cutter_start": [
+      19,
+      16
+     ],
+     "screen": [
+      15,
+      11
+     ],
+     "cutter_end": [
+      4,
+      2
+     ]
+    }
+   }
+  }
  },
  "inbound": {
   "_doc": "Dead-ball flow (src/match/engine.ts). After a made basket the closest defender-turned-inbounder grabs the ball under the net and steps out behind the baseline; the clock keeps running (NFHS). made_basket_pause: seconds before he moves; other_pause_base/other_pause_scale: whistle pause = base + scale * pauseScale; pickup_ft: how close he must be to grab it; fallback_s: if blocked this long he is placed at the spot (never mid-court); pass_wait_s: CPU looks before throwing it in; big_bias_ft: bigs preferred by this many feet.",
@@ -178,6 +237,41 @@
   "closeout_extra_ft": 3,
   "closeout_want": 1.38,
   "closeout_short_ft": 0.8,
-  "tag_roll_ft": 13
+  "tag_roll_ft": 13,
+  "_doc_fronts": "Fronts and zones (src/match/ai.ts defend/zone). front_post: a team with front_post set fronts a post-up (man within post_u_ft of the end line and post_v_ft of the lane middle), standing front_ft between him and the ball. Coaches front when coach.pressure >= front_pressure or the opposing post scores post_pts_trigger points. Match-up zone: zone spots of a 2-3, but each defender picks up the nearest attacker inside matchup_range_ft and plays him at matchup_tight (0 = stay home, 1 = man). Box-and-one: four in a box (box spots) and the best-scoring opponent chased man-to-man; coaches go to it when one opponent has boxone_share of his team's points (at least boxone_min_pts) and coach.zone_rate >= boxone_zone_rate.",
+  "post_u_ft": 14,
+  "post_v_ft": 9,
+  "front_ft": 2.2,
+  "front_pressure": 60,
+  "post_pts_trigger": 10,
+  "matchup_range_ft": 11,
+  "matchup_tight": 0.85,
+  "zone_tight": 0.45,
+  "zone_range_ft": 7,
+  "box_spots": [
+   [
+    19,
+    -8
+   ],
+   [
+    19,
+    8
+   ],
+   [
+    6,
+    -8
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "boxone_share": 0.4,
+  "boxone_min_pts": 10,
+  "boxone_zone_rate": 40,
+  "matchup_zone_rate": [
+   45,
+   62
+  ]
  }
 }
