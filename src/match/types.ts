@@ -101,6 +101,8 @@ export interface MatchConfig {
   autoSubs: boolean; sliders: Record<string, number>; crowd: number; // 0..1 attendance fill
   rivalry: number; // 0..1
   shotMeter: boolean; timingWindowMul: number;
+  /** Neutral site (state semifinals/finals): no home-court crowd edge, played in the finals arena. */
+  neutral?: boolean;
 }
 
 /** Per-frame user input, already converted to court space by the caller. */

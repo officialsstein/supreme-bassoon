@@ -5,15 +5,17 @@ Found by running the unit and integration tests and by playing builds headless a
 
 | # | Sev | Area | What happens | Notes / workaround |
 |---|---|---|---|---|
-| 1 | S2 | Match pace | CPU-vs-CPU games run about 75-85 possessions per team in 32 minutes. Real Illinois varsity games are closer to 55-65. Scores run about 15-20% high | Tune `movement`, the AI patience values and `data/match_tuning.json`. Quick-sim results are calibrated to realistic scores |
+| 1 | S2 | Match pace / shooting | After the half-court patience fix (`offense` in `data/match_tuning.json`) CPU games average about 62 points a team, but still about 85 possession-estimate units (lots of misses and offensive rebounds) and about 32% field-goal shooting. Real varsity games shoot about 42-45% | Shot model and rebound tuning in `match_tuning.json` |
 | 2 | S2 | Turnovers | A much weaker team (tier 3 vs tier 5) commits 20-30 turnovers, mostly under pressure | Sliders → turnovers |
 | 3 | S2 | Rebounding | Some rebounds bounce out of bounds more often than in real games | Physics restitution in `match_tuning.json` |
 | 4 | S3 | Officials | The three officials are positioned by simple rules and can bunch on one side or stand in the near-side camera's view. They do not make the calls; the rules engine does | Presentation only |
-| 5 | S3 | Animation | Procedural limbs can clip through bodies during screens, box-outs and crowded rebounds. Hands do not grip the ball exactly | No IK yet |
+| 5 | S3 | Animation | Skinned bodies can clip during screens, box-outs and crowded rebounds. Arm IK aims the hands at the ball but fingers do not grip it. Garments are cut from the body mesh, so tight bends can show skin through cloth | |
 | 6 | S3 | Camera | In small gyms the broadcast and 2K cameras are clamped inside the walls, so they look alike there | Try Courtside or Baseline |
 | 7 | S3 | State bracket | Seeding is statewide by rating, with byes to a power of two. The real IHSA sends schools to geographic regional and sectional sites | Documented simplification |
-| 8 | S3 | Data | Most colors, conferences, classes and capacities are estimates (see data-verification.md). Conference and class assignments may not match 2026-27 | Edit `tools/data/schools-seed.txt` |
-| 9 | S3 | Audio | Spoken PA and commentary depend on the operating system's speech voices, and some browsers have none. Lines are skipped when speech is busy | Settings → Audio |
+| 8 | S3 | Data | Classes are IHSA 2025-26 and may have changed for 2026-27. Colours not checked by hand are MaxPreps palette approximations. Gym names and capacities are estimates | Re-run `tools/research-schools.mjs --refresh` and `tools/build-schools.mjs` |
+| 14 | S3 | Logos | Some MaxPreps logos keep a thin light edge or frame after the white background is removed | Local logo pack only |
+| 15 | S4 | Pregame | The match clock starts while the pregame show is still speaking; the lineup call finishes during the first possessions | Turn off Settings → Audio → Pregame show |
+| 9 | S3 | Audio | Spoken PA and commentary depend on the operating system's voices; some browsers have none and quality varies (neural voices in Edge sound far better than older system voices). Routine lines are dropped when the queue backs up | Settings → Audio (pick voices, test them) |
 | 10 | S4 | Your player | When you control a team and do not move, your selected defender stands still. There is no auto-defense assist | Switch players (Q) |
 | 11 | S4 | Timeouts | NFHS timeout counts follow older NFHS text (3 x 60 s + 2 x 30 s). They have not been confirmed against the current rule book | `data/match_rules.json` |
 | 12 | S4 | Audio | Browsers block audio until the first click or key press, so the title screen is silent until then | Browser policy |

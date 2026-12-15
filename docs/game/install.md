@@ -44,6 +44,29 @@ npm run test:unit      # Vitest: match engine, rules, stats, season, bracket
 npm run test:e2e       # builds, then Playwright drives the real page in headless Chromium
 ```
 
+## Optional: a personal build with school logos
+
+The repository and the released file contain no school logos. To see them in your own copy:
+
+```bash
+node tools/research-schools.mjs
+```
+
+```bash
+node tools/fetch-logos.mjs
+```
+
+```bash
+npm run build:single
+```
+
+The first command refreshes `tools/data/research_snapshot.json` (it is already committed, so you
+can skip it). The second downloads the mascot image MaxPreps shows for each school into
+`assets/logos-local/` (git ignores that folder). The build then puts them on centre court, the
+scorebug, the pregame card and the Team Database. Logos are the schools' trademarks: keep that
+build to yourself. To build without them, run `LOGO_PACK=off npm run build:single` (this is how
+`release/illinois-hardwood-27.html` is built).
+
 ## Windows executable
 
 None is built. A desktop wrapper (Electron or Tauri) around the same build is on the

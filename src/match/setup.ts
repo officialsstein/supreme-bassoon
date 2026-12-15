@@ -9,7 +9,7 @@ export interface QuickOpts {
   homeId: string; awayId: string; seed?: number; rulesId?: string; difficulty?: DifficultyId;
   homeControl?: 'cpu' | 'user'; awayControl?: 'cpu' | 'user'; homeRoster?: Player[]; awayRoster?: Player[];
   periodMinutes?: number; crowd?: number; rivalry?: number; shotMeter?: boolean; autoSubs?: boolean;
-  sliders?: Record<string, number>; userPid?: string; homeUniform?: TeamSetup['uniform']; awayUniform?: TeamSetup['uniform'];
+  sliders?: Record<string, number>; userPid?: string; neutral?: boolean; homeUniform?: TeamSetup['uniform']; awayUniform?: TeamSetup['uniform'];
 }
 
 /**
@@ -33,6 +33,6 @@ export function quickConfig(o: QuickOpts): MatchConfig {
     home, away, rules: r, difficulty: o.difficulty ?? 'varsity', seed,
     autoSubs: o.autoSubs ?? true, sliders: { ...tuning.sliders, ...(o.sliders ?? {}) },
     crowd: o.crowd ?? 0.8, rivalry: o.rivalry ?? (hs.rivals.includes(as.id) ? 1 : 0.2),
-    shotMeter: o.shotMeter ?? true, timingWindowMul: 1,
+    shotMeter: o.shotMeter ?? true, timingWindowMul: 1, neutral: o.neutral ?? false,
   };
 }

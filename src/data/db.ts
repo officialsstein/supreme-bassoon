@@ -28,8 +28,21 @@ export interface School {
   uniforms: { manufacturer: string; template: string; home: UniformColors; away: UniformColors; alternate: UniformColors };
   venue: { name: string; archetype: VenueArchetype; capacity: number; capacity_verified: boolean };
   rivals: string[];
+  /** Documented season results (MaxPreps), null when the school had no listing. 2026-27 is in progress. */
+  record?: Partial<Record<'2024-25' | '2025-26' | '2026-27', SeasonFact | null>> | null;
+  /** IHSA state-series history summary, null when unmatched. */
+  ihsa?: IhsaHistory | null;
+  /** Where each documented fact came from. */
+  sources?: { maxpreps: string | null; ihsa_history: string | null; ihsa_class: string | null; colors: string | null } | null;
 }
-export type VenueArchetype = 'fieldhouse' | 'modern' | 'city' | 'catholic' | 'rural' | 'historic';
+/** One season's documented record and Illinois-wide MaxPreps rank. */
+export interface SeasonFact { overall: string; state_rank: number; of: number; in_progress?: boolean }
+/** IHSA state-series history as summarised by tools/research-schools.mjs. */
+export interface IhsaHistory {
+  name: string; state_titles: string[]; state_trophies: number; sectionals: number; super_sectionals: number; regionals: number;
+  all_time: string; seasons: number; recent: { season: string; cls: string; titles: string; place: number | null; w: number; l: number }[];
+}
+export type VenueArchetype = 'fieldhouse' | 'modern' | 'city' | 'catholic' | 'rural' | 'historic' | 'pit' | 'barn' | 'arena';
 
 /** A rules preset from data/match_rules.json. */
 export interface Rules {

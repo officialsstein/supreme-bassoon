@@ -29,22 +29,29 @@ with the reason, or it is absent.
 ## Presentation
 | Feature | Status | Notes |
 |---|---|---|
-| Distinct gyms by venue type: historic, fieldhouse, modern, city, Catholic, rural | Built | Walls, roof, basket mounts, stage, windows, balcony, scoreboard type, lighting and capacity-driven bleachers all differ |
+| Distinct gyms by venue type: historic, fieldhouse, modern, city, Catholic, rural, **pit** (sunken bowl, seats on four sides, concourse rail), **barn** (arched wooden roof, stage, walls tight to the lines) | Built | Walls, roof, basket mounts, stage, windows, balcony, scoreboard type, lighting and capacity-driven bleachers all differ; wall tone and finish also vary per school |
+| Neutral **state-finals arena** (Champaign) for the state semifinals and finals | Built | Lower bowl, concourse, upper deck, LED ribbon boards, portable stanchions, centre-hung board, neutral floor, each end a school's student section. Original design, not a model of the real arena |
+| Documented IHSA state-title banners for every school | Built | From IHSA records |
+| School logos (centre court, scorebug, pregame card, Team Database) | Partial | Only in a personal build with the local logo pack (`tools/fetch-logos.mjs`); the release uses original marks |
 | Glenbard West showcase gym (balcony, brick, wood roof beams, 2022 state title banner) | Built | Approximation, not a scan |
-| Procedural player models: height, build, skin, hair, headbands, sleeves, socks, shoes | Built | Primitive-based. No real likenesses |
-| Uniforms: home, away, alternate; five templates; NFHS-legal numbers | Built | Original designs, no manufacturer marks |
-| Procedural animation: run, slide, dribble, shoot, layup, dunk, block, pass, catch, box-out, screen, bench, huddle | Built | Not motion capture; limbs can clip |
+| Skinned human players, officials, coaches, managers and fans | Built | CC0 Quaternius base bodies (male and female), scaled per height and build; six hairstyles, beards, eight skin tones. Generated people, no real likenesses |
+| Garments cut from the body mesh: tank, tee, long sleeve, shorts, slacks, jeans, socks, shoes, arm and leg sleeves, knee pads, headbands | Built | Tinted per team and person |
+| Uniforms: home, away, alternate; a per-school design (wordmark style, font, side panels, piping, number placement) printed on the jersey with front and back numbers and names | Built | Original designs, no manufacturer marks |
+| Animation: 83 CC0 clips (8-direction jog, walk and defensive slide, sprint, idles, jump, sits, celebrations, hit reactions) blended by a state machine, plus two-bone arm IK and head look-at driven by the live ball, rim and pass target | Built | "Thousands of animations" is not literal: the variety comes from blending and IK on top of 83 clips |
 | Officials (three-person crew), head and assistant coaches, student managers, scorer's table, benches | Built | Officials are presentation only; they do not make the calls |
-| Crowd: instanced fans by section, student-section themes, reactions to scores, blocks and runs | Built | Low-poly |
+| Crowd: real human figures (4 body types x 12 baked poses), per-fan clothing, hair and skin; student sections stand, chant on the beat, lean on the rail, wave at visiting free throws and hold original signs | Built | Baked poses, not full per-fan animation |
+| **Stadium pulse**: home-crowd energy meter (HUD), driven by home plays, runs and late close games; feeds chants, the crowd bed and a small, tunable pressure on visiting free throws | Built | `pulse` in `data/match_tuning.json`; no effect at neutral sites |
 | Scorebug, shot clocks, live in-gym scoreboard, PBP ticker, lower thirds, captions | Built | |
 | Cameras: Broadcast, 2K sideline, Baseline, Livestream, Courtside, Player lock, Free | Built | |
 | Audio: synthesized ball, rim, net, squeaks, whistle, buzzer, crowd bed and cheers, pep-band stabs; gym-sized reverb; buses for master, SFX, crowd, band, PA and commentary | Built | No samples |
-| PA announcer and commentary (lineups, scoring calls, fouls, subs, runs, finals) | Built | Uses the browser's speech synthesis. Lines are original |
+| Pregame show every game: caller's overview (records, MaxPreps rank, last season, IHSA titles, rivalry; dynasty records in season modes), PA welcome, anthem call, both starting lineups called player by player with height and class | Built | Facts only, with sources named. Spoken through the system's speech voices |
+| PA announcer and commentary (lineups, scoring calls, fouls, subs, runs, crowd surges, finals) | Built | Best available system voices picked automatically (neural voices first), separate PA and caller voices, chosen voices in Settings, paced queue, crowd ducking. No voice is downloaded or recorded |
+| Pregame matchup card and **local-livestream graphics** option (compact bug with records, LIVE tag) | Built | Settings → Graphics |
 
 ## Modes
 | Mode | Status | Notes |
 |---|---|---|
-| Play Now | Built | Any two of 145 schools; control home, away or neither; rules, difficulty, quarter length, attendance, theme, uniforms, sliders, seed |
+| Play Now | Built | Any two of 174 schools; control home, away or neither; rules, difficulty, quarter length, attendance, theme, uniforms, sliders, seed |
 | Spectator | Built | CPU vs CPU with every camera |
 | Dynasty | Built | Schedule (conference round robin, holiday tournaments, non-conference), statewide sim, Elo rankings, standings, news and social feed, state series, offseason (graduation, progression, freshmen, coaching carousel, college interest, program ratings drifting with results), history |
 | Road to State | Built | Class bracket of every school in the class; auto or manual seeding; regional semifinal through the state final, plus a third-place game |

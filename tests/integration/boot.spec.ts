@@ -67,7 +67,7 @@ test('a dynasty can be started and a week advanced from the menus', async ({ pag
   await expect(page.getByText(/Glenbard West Hilltoppers · 2026-27/)).toBeVisible();
   await page.getByRole('button', { name: 'Start season ▸' }).click();
   await page.getByRole('button', { name: 'Sim this game' }).click();
-  await expect(page.getByText(/Record [01]-[01]/)).toBeVisible();
+  await expect(page.getByText(/Record (?!0-0)\d+-\d+/)).toBeVisible(); // a week can hold two games
   for (const tab of ['Schedule', 'Roster', 'Program', 'Rankings', 'Standings', 'State Series', 'News']) await page.getByRole('button', { name: tab, exact: true }).click();
   expect(errors).toEqual([]);
 });

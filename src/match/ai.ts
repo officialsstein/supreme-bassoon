@@ -3,6 +3,7 @@
 // fatigue, fouls. Defenders guard assignments and help; they do not all chase the ball.
 import { normal, range } from '../core/rng';
 import { overall } from '../sim/players';
+import { tuning } from '../data/db';
 import { COURT, distToHoop, fromAttack, inFrontcourt, inLane, isThree, toAttack } from './court';
 import type { Match, TeamRT } from './engine';
 import { makeProbability, type ShotEnv } from './shots';
@@ -125,8 +126,11 @@ function holderThink(m: Match, p: MP): void {
   const driveV = noise((blockers === 0 ? 1.25 : blockers === 1 ? 0.75 : 0.4) * (p.p.r.layup + p.p.r.speed) / 150 * (dist < 22 ? 1 : 0.8));
   const timeInPoss = m.time - m.possStart;
   // High-school half-court offense: work the ball (swing, screen, cut) before settling.
-  const patience = 12 + coach.patience / 8 - coach.pace / 12;
-  let threshold = 1.02 - (sc < 6 ? 0.55 : sc < 10 ? 0.2 : 0) - (trailingLate ? 0.12 : 0) + (timeInPoss < patience && t.transition <= 0 ? 0.32 : 0);
+  const OT = tuning.offense;
+  const patience = OT.patience_base + coach.patience / OT.patience_per - coach.pace / OT.pace_per;
+  let threshold = 1.02 - (sc < 6 ? 0.55 : sc < 10 ? 0.2 : 0) - (trailingLate ? 0.12 : 0) + (timeInPoss < patience && t.transition <= 0 ? OT.early_look_penalty : 0);
+  // Transition: run to the rim or take a wide-open look; otherwise flow into the half-court set.
+  if (t.transition > 0 && dist > 6 && defD < OT.transition_open_ft) threshold += OT.early_look_penalty;
   if (endOfPeriod && m.clock < 3.5) threshold = 0;
   if (protect && sc > 9) threshold = 1.6; // run clock, only great looks
   // Lane violation guard.

@@ -10,7 +10,9 @@ import { CameraRig, type CamTarget } from './camera';
 import { Crowd, type CrowdTheme } from './crowd';
 import { buildGym, type GymBuild } from './gym';
 import { type AnimState, type Rig, buildRig, coachOutfit, managerOutfit, newAnim, officialOutfit, playerOutfit, poseRig, poseSimple } from './people';
-import { abbrev } from './textures';
+import { abbrev, shade } from './textures';
+import { Human, type HumanSpec, clothMaterial, humans } from './humans';
+import { designFor, hash, jerseyWrap, refWrap, shortsWrap, teeWrap } from './uniforms';
 
 /** Graphics settings the view honours. */
 export interface GfxSettings { quality: 0 | 1 | 2; shadows: boolean; crowdDensity: 0 | 1 | 2; pixelRatio: number; showNames: boolean }
@@ -22,7 +24,7 @@ const P_STRIDE = 6; // x, y, z, face, act index, runPhase
 const ACTS = ['idle', 'move', 'dribble', 'shoot', 'layup', 'dunk', 'pass', 'catch', 'jump', 'block', 'steal', 'stumble', 'ft', 'inbound', 'celebrate', 'screen', 'boxout', 'sit', 'huddle', 'dejected'] as const;
 
 /** Extra people placed by the presenter (not simulated by the engine). */
-interface Extra { rig: Rig; x: number; z: number; face: number; speed: number; phase: number; mode: number; role: string; team: number }
+interface Extra { rig: Rig | null; hum: Human | null; x: number; z: number; face: number; speed: number; phase: number; mode: number; role: string; team: number }
 
 /**
  * Builds and runs the 3D view of a match.
@@ -33,7 +35,9 @@ export class MatchView {
   readonly cam: CameraRig;
   readonly gym: GymBuild;
   readonly crowd: Crowd;
-  private rigs: Rig[] = []; private anims: AnimState[] = [];
+  private rigs: (Rig | null)[] = []; private anims: AnimState[] = [];
+  /** Skinned people (null where the primitive figure is used: low quality, or models not loaded). */
+  private hums: (Human | null)[] = [];
   private ball: THREE.Mesh; private ballShadow: THREE.Mesh;
   private ring: THREE.Mesh; // user indicator
   private extras: Extra[] = [];
@@ -46,22 +50,44 @@ export class MatchView {
   constructor(private renderer: THREE.WebGLRenderer, private m: Match, private gfx: GfxSettings, theme: CrowdTheme) {
     this.home = m.cfg.home.school; this.away = m.cfg.away.school;
     this.scene.background = new THREE.Color('#0d0f12');
-    this.gym = buildGym(this.home, gfx.quality, []);
+    this.gym = buildGym(this.home, gfx.quality, [], m.cfg.neutral ? 'state-finals' : 'home');
     this.scene.add(this.gym.group);
     renderer.shadowMap.enabled = gfx.shadows;
     renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.crowd = new Crowd(this.gym.seats, this.home, this.away, theme, m.cfg.crowd, gfx.crowdDensity, m.cfg.seed ^ 77);
+    this.crowd = new Crowd(this.gym.seats, this.home, this.away, theme, m.cfg.crowd, gfx.crowdDensity, m.cfg.seed ^ 77, gfx.quality > 0 ? humans() : null);
     this.scene.add(this.crowd.group);
     this.cam = new CameraRig(renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight));
     const bd = this.gym.bounds;
     this.cam.room = { halfL: bd.maxX, halfW: bd.maxZ, H: bd.maxY + 2, standTop: this.gym.stands.top, standBack: this.gym.stands.back };
     // Players.
+    const L = gfx.quality > 0 ? humans() : null;
     for (const p of m.players) {
       const setup = p.team === 0 ? m.cfg.home : m.cfg.away;
       const u = setup.school.uniforms[setup.uniform];
-      const rig = buildRig(p.heightFt, p.p.look.build * (0.92 + (p.p.weightLb - 160) / 600), p.p.look, playerOutfit(setup.school, u, p.p.number, p.p.last, p.p.look.shoe));
-      this.scene.add(rig.root); this.rigs.push(rig); this.anims.push(newAnim());
-      if (gfx.showNames) { const s = nameSprite(`${p.p.number} ${p.p.last}`); s.position.y = p.heightFt + 1.6; rig.root.add(s); this.labelSprites.push(s); }
+      const build = p.p.look.build * (0.92 + (p.p.weightLb - 160) / 600);
+      let root: THREE.Object3D;
+      if (L) {
+        const lk = p.p.look, sch = setup.school, des = designFor(sch);
+        const sockColor = hash(sch.id) % 3 === 0 ? u.body : '#f2f2f2';
+        const wear: HumanSpec['wear'] = [
+          { g: 'tank', m: clothMaterial(jerseyWrap(sch, u, p.p.number, p.p.last, des)) },
+          { g: 'shorts', m: clothMaterial(shortsWrap(sch, u, p.p.number, des)) },
+          { g: lk.sockHeight ? 'socksHigh' : 'socksLow', m: clothMaterial(sockColor, 0.95) },
+          { g: 'shoes', m: clothMaterial(SHOES[lk.shoe % SHOES.length], 0.45) },
+        ];
+        if (lk.armSleeve === 1) wear.push({ g: 'sleeveL', m: clothMaterial('#151515', 0.6) });
+        if (lk.armSleeve === -1) wear.push({ g: 'sleeveR', m: clothMaterial(u.body === '#ffffff' ? '#f4f4f4' : '#151515', 0.6) });
+        if (lk.legSleeve) wear.push({ g: 'legSleeve', m: clothMaterial('#151515', 0.6) });
+        if (lk.kneeSleeve) wear.push({ g: 'kneePad', m: clothMaterial('#1d1d1d', 0.6) });
+        if (lk.headband) wear.push({ g: 'headband', m: clothMaterial(u.trim, 0.9) });
+        const hum = new Human(L, { gender: 'male', heightFt: p.heightFt, build, skin: skinIndex(lk.skin), hair: lk.hair, hairColor: lk.hairColor, wear });
+        this.hums.push(hum); this.rigs.push(null); root = hum.root;
+      } else {
+        const rig = buildRig(p.heightFt, build, p.p.look, playerOutfit(setup.school, u, p.p.number, p.p.last, p.p.look.shoe));
+        this.hums.push(null); this.rigs.push(rig); root = rig.root;
+      }
+      this.scene.add(root); this.anims.push(newAnim());
+      if (gfx.showNames) { const s = nameSprite(`${p.p.number} ${p.p.last}`); s.position.y = p.heightFt + 1.6; root.add(s); this.labelSprites.push(s); }
     }
     // Ball.
     this.ball = new THREE.Mesh(new THREE.SphereGeometry(0.39, 24, 16), new THREE.MeshStandardMaterial({ map: ballTexture(), roughness: 0.55 }));
@@ -71,19 +97,32 @@ export class MatchView {
     this.ring = new THREE.Mesh(new THREE.RingGeometry(1.3, 1.65, 32), new THREE.MeshBasicMaterial({ color: '#ffd23f', transparent: true, opacity: 0.85, depthWrite: false }));
     this.ring.rotation.x = -Math.PI / 2; this.ring.position.y = 0.03; this.scene.add(this.ring);
     // Officials (NFHS three-person crew), coaches, student managers, scorers.
-    for (let i = 0; i < 3; i++) this.addExtra(buildRig(5.95, 1.05, look(i + 2, 0), officialOutfit()), 'ref', -1);
+    // Who they are is generated from the game seed: fictional people, varied each game.
+    const rs = m.cfg.seed >>> 0;
+    const pick = (i: number, n: number): number => (hash(String(rs + i * 7919)) % n);
+    const adult = (i: number, h: number, b: number, wear: HumanSpec['wear'], gender?: 'male' | 'female'): HumanSpec => {
+      const g = gender ?? (pick(i, 4) === 0 ? 'female' : 'male');
+      return { gender: g, heightFt: g === 'female' ? h - 0.35 : h, build: b, skin: pick(i + 1, 8), hair: pick(i + 2, 8), hairColor: pick(i + 3, 6), beard: g === 'male' && pick(i + 4, 3) === 0, wear };
+    };
+    const slacks = (c: string): HumanSpec['wear'] => [{ g: 'pants', m: clothMaterial(c, 0.8) }, { g: 'shoes', m: clothMaterial('#141414', 0.4) }];
+    for (let i = 0; i < 3; i++) {
+      this.addExtra(L ? adult(10 + i, 5.95, 1.05, [{ g: 'tee', m: clothMaterial(refWrap()) }, ...slacks('#121212')]) : null, buildRig, 5.95, 1.05, look(i + 2, 0), officialOutfit(), 'ref', -1);
+    }
     for (const team of [0, 1]) {
       const s = team === 0 ? this.home : this.away;
-      this.addExtra(buildRig(5.9, 1.1, look(team * 3 + 1, 3), coachOutfit(s, false)), 'head-coach', team);
-      this.addExtra(buildRig(5.8, 1.0, look(team * 2 + 4, 2), coachOutfit(s, true)), 'assistant', team);
-      this.addExtra(buildRig(5.5, 0.95, look(team + 5, 1), managerOutfit(s)), 'manager', team);
+      this.addExtra(L ? adult(20 + team, 5.95, 1.12, [{ g: 'longsleeve', m: clothMaterial(shade(s.colors.primary, -0.1), 0.85) }, ...slacks('#2a2a2e')]) : null, buildRig, 5.9, 1.1, look(team * 3 + 1, 3), coachOutfit(s, false), 'head-coach', team);
+      this.addExtra(L ? adult(30 + team, 5.8, 1.0, [{ g: 'tee', m: clothMaterial(s.colors.secondary, 0.85) }, ...slacks('#33343a')]) : null, buildRig, 5.8, 1.0, look(team * 2 + 4, 2), coachOutfit(s, true), 'assistant', team);
+      this.addExtra(L ? adult(40 + team, 5.5, 0.92, [{ g: 'tee', m: clothMaterial(teeWrap(s, s.colors.primary, s.colors.secondary === '#ffffff' ? '#ffffff' : s.colors.secondary)) }, ...slacks('#3a3a3e')]) : null, buildRig, 5.5, 0.95, look(team + 5, 1), managerOutfit(s), 'manager', team);
     }
-    for (let i = 0; i < 2; i++) this.addExtra(buildRig(5.7, 1, look(i + 1, 4), coachOutfit(this.home, i === 1)), 'scorer', 0);
+    for (let i = 0; i < 2; i++) this.addExtra(L ? adult(50 + i, 5.7, 1.0, [{ g: 'tee', m: clothMaterial(i ? this.home.colors.secondary : this.home.colors.primary, 0.85) }, ...slacks('#2e2e33')]) : null, buildRig, 5.7, 1, look(i + 1, 4), coachOutfit(this.home, i === 1), 'scorer', 0);
   }
 
-  private addExtra(rig: Rig, role: string, team: number): void {
-    this.scene.add(rig.root);
-    this.extras.push({ rig, x: 0, z: -COURT.halfWid - 4, face: Math.PI / 2, speed: 0, phase: Math.random(), mode: 0, role, team });
+  private addExtra(spec: HumanSpec | null, make: typeof buildRig, h: number, b: number, lk: Parameters<typeof buildRig>[2], o: Parameters<typeof buildRig>[3], role: string, team: number): void {
+    const L = humans();
+    const hum = spec && L ? new Human(L, spec) : null;
+    const rig = hum ? null : make(h, b, lk, o);
+    this.scene.add(hum ? hum.root : rig!.root);
+    this.extras.push({ rig, hum, x: 0, z: -COURT.halfWid - 4, face: Math.PI / 2, speed: 0, phase: Math.random(), mode: 0, role, team });
   }
 
   /** Window resize. */
@@ -128,7 +167,13 @@ export class MatchView {
     const late = m.period >= m.rules.periods && m.clock < 120 && Math.abs(hs - as) <= 6 ? 1 : 0;
     const cp = this.cam.cam.position;
     this.crowd.clearX = cp.x; this.crowd.clearY = cp.y; this.crowd.clearZ = cp.z;
-    this.crowd.update(dt, late);
+    // Stadium pulse drives the stands: chants on the beat when it is loud, arms up behind the
+    // basket on visiting free throws, and a higher baseline energy.
+    const pl = m.pulse;
+    this.crowd.chantBps = pl.chanting() && m.phase !== 'live' ? 1.1 + pl.level * 0.5 : pl.roaring() ? 1.4 : 0;
+    this.crowd.distract = !m.cfg.neutral && m.pending.kind === 'ft' && m.pending.team === 1;
+    this.crowd.excite = Math.max(this.crowd.excite, pl.level * 0.85);
+    this.crowd.update(dt, Math.max(late, m.lateClose()));
     // Camera target.
     const b = this.ball.position;
     const pt = ctrlPid ? m.players.find(p => p.p.id === ctrlPid) : undefined;
@@ -145,7 +190,11 @@ export class MatchView {
     for (let i = 0; i < m.players.length; i++) {
       const p = m.players[i];
       const defending = m.poss >= 0 && p.team !== m.poss && p.onCourt;
-      poseRig(this.rigs[i], p, this.anims[i], dt, defending, bl.holder === p, bl.y);
+      const hum = this.hums[i];
+      if (hum) {
+        const dir = m.dir(p.team);
+        hum.posePlayer(p, { defending, hasBall: bl.holder === p, ball: bl, rim: { x: dir * COURT.rimX, y: COURT.rimY, z: 0 }, idx: i }, dt);
+      } else poseRig(this.rigs[i]!, p, this.anims[i], dt, defending, bl.holder === p, bl.y);
     }
     this.ball.position.set(bl.x, bl.y, bl.z);
     this.ball.rotation.x += (bl.mode === 'air' ? 8 : Math.hypot(bl.vx, bl.vz) / 0.39) * dt * 0.5;
@@ -190,7 +239,11 @@ export class MatchView {
       let da = moveFace - e.face; while (da > Math.PI) da -= Math.PI * 2; while (da < -Math.PI) da += Math.PI * 2;
       e.face += da * Math.min(1, dt * 8);
       e.mode = sp > 2 ? 1 : mode;
-      poseSimple(e.rig, e.x, e.z, e.face, sp > 2 ? sp : 0, e.phase, e.mode, dt);
+      if (e.hum) {
+        // Coaches fold their arms or talk now and then while play is on; managers and scorers sit.
+        const flavour = e.mode === 0 && (e.role === 'head-coach' || e.role === 'assistant') ? (Math.floor(m.time / 9 + e.team) % 3 === 1 ? 6 : Math.floor(m.time / 9 + e.team) % 3 === 2 ? 7 : 0) : e.mode;
+        e.hum.poseExtra(e.x, e.z, e.face, sp > 2 ? sp : 0, flavour, dt, this.extras.indexOf(e));
+      } else poseSimple(e.rig!, e.x, e.z, e.face, sp > 2 ? sp : 0, e.phase, e.mode, dt);
     }
   }
 
@@ -227,7 +280,12 @@ export class MatchView {
       const fake: MP = { ...p, x: f.p[o], y: f.p[o + 1], z: f.p[o + 2], face: f.p[o + 3], act: ACTS[f.p[o + 4]] ?? 'idle', runPhase: f.p[o + 5], vx: 0, vz: 0 };
       const nf = this.frames[Math.min(this.frames.length - 1, Math.floor(this.replay.i) + 1)];
       fake.vx = (nf.p[o] - f.p[o]) * 30; fake.vz = (nf.p[o + 2] - f.p[o + 2]) * 30;
-      poseRig(this.rigs[i], fake, this.anims[i], dt, false, false, f.b[1]);
+      const hum = this.hums[i];
+      if (hum) {
+        const nb = nf.b, vb = { x: f.b[0], y: f.b[1], z: f.b[2], vx: (nb[0] - f.b[0]) * 30, vy: (nb[1] - f.b[1]) * 30, vz: (nb[2] - f.b[2]) * 30, mode: 'air' };
+        const near = Math.hypot(vb.x - fake.x, vb.z - fake.z) < 1.6 && vb.y < fake.heightFt * 1.3;
+        hum.posePlayer(fake, { defending: false, hasBall: near, ball: vb, rim: { x: m.dir(p.team) * COURT.rimX, y: COURT.rimY, z: 0 }, idx: i }, dt);
+      } else poseRig(this.rigs[i]!, fake, this.anims[i], dt, false, false, f.b[1]);
     });
     this.ball.position.set(f.b[0], f.b[1], f.b[2]);
     this.ballShadow.position.set(f.b[0], 0.02, f.b[2]);
@@ -235,6 +293,8 @@ export class MatchView {
 
   /** Frees GPU resources. */
   dispose(): void {
+    for (const h of this.hums) h?.dispose();
+    for (const e of this.extras) e.hum?.dispose();
     this.scene.traverse(o => {
       if (o instanceof THREE.Mesh || o instanceof THREE.InstancedMesh) {
         o.geometry.dispose();
@@ -251,6 +311,10 @@ export class MatchView {
 function look(skin: number, hair: number): { skin: number; hair: number; hairColor: number; headband: boolean; armSleeve: 0; legSleeve: boolean; kneeSleeve: boolean; sockHeight: number } {
   return { skin, hair, hairColor: (skin + hair) % 5, headband: false, armSleeve: 0, legSleeve: false, kneeSleeve: false, sockHeight: 1 };
 }
+
+const SHOES = ['#f4f4f4', '#111111', '#c8202b', '#1e4fb5', '#e8e8e8', '#f2b705'];
+/** Generated players carry skin as 0..1; older saves as an index. */
+const skinIndex = (s: number): number => (s < 1 ? Math.floor(s * 8) : Math.round(s));
 
 let ballTex: THREE.CanvasTexture | null = null;
 function ballTexture(): THREE.CanvasTexture {

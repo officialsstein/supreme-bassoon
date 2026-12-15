@@ -122,5 +122,34 @@
   "fatigue": 50,
   "speed": 50,
   "pressure": 50
+ },
+ "offense": {
+  "_doc": "Half-court patience: seconds of ball movement before a merely-good look is taken = patience_base + coach.patience/patience_per - coach.pace/pace_per. High-school teams average roughly 55-70 possessions in 32 minutes.",
+  "patience_base": 20,
+  "patience_per": 8,
+  "pace_per": 12,
+  "early_look_penalty": 0.45,
+  "transition_open_ft": 7
+ },
+ "pulse": {
+  "_doc": "Stadium pulse (src/match/pulse.ts): home crowd energy 0..1. Gameplay effect is deliberately small: at full pulse a visiting free-throw shooter gets ft_pressure_max extra pressure (makeProbability: pressure * 6% * (1 - consistency/110)), i.e. about 1-2 percentage points.",
+  "base_floor": 0.18,
+  "venue_weight": 0.3,
+  "decay_per_sec": 0.05,
+  "late_close_bonus": 0.3,
+  "home_score": 0.05,
+  "home_three": 0.04,
+  "home_dunk": 0.12,
+  "home_and1": 0.06,
+  "home_block": 0.07,
+  "home_steal": 0.05,
+  "run_per_point": 0.012,
+  "away_score": 0.035,
+  "away_run_per_point": 0.01,
+  "home_ft_miss": 0.01,
+  "away_ft_miss": 0.03,
+  "ft_pressure_max": 0.5,
+  "chant_at": 0.45,
+  "roar_at": 0.78
  }
 }

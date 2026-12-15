@@ -5,8 +5,16 @@
 import type { MatchEvent } from '../match/types';
 
 /** Volume settings 0..1 per bus. */
-export interface AudioSettings { master: number; sfx: number; crowd: number; band: number; pa: number; commentary: number; speech: boolean }
-export const defaultAudio = (): AudioSettings => ({ master: 0.8, sfx: 0.9, crowd: 0.7, band: 0.5, pa: 0.8, commentary: 0.7, speech: true });
+export interface AudioSettings {
+  master: number; sfx: number; crowd: number; band: number; pa: number; commentary: number; speech: boolean;
+  /** Spoken pregame show (overview + starting lineups). */
+  pregame: boolean;
+  /** Chosen system voice names ('' = pick the best automatically). */
+  paVoice: string; commentaryVoice: string;
+  /** How far the crowd bed drops while the announcer talks, 0..1. */
+  duck: number;
+}
+export const defaultAudio = (): AudioSettings => ({ master: 0.8, sfx: 0.9, crowd: 0.7, band: 0.5, pa: 0.8, commentary: 0.7, speech: true, pregame: true, paVoice: '', commentaryVoice: '', duck: 0.55 });
 
 /** Synthesised game audio. */
 export class GameAudio {
@@ -16,7 +24,6 @@ export class GameAudio {
   private crowdGain: GainNode | null = null; private crowdFilter: BiquadFilterNode | null = null;
   private noise: AudioBuffer | null = null;
   private excite = 0.2;
-  private lastSpeak = 0;
   settings: AudioSettings = defaultAudio();
 
   /** Lazily creates the context (browsers require a user gesture). */
@@ -52,6 +59,14 @@ export class GameAudio {
     const s = this.settings;
     this.buses.master.gain.value = s.master; this.buses.sfx.gain.value = s.sfx; this.buses.crowd.gain.value = s.crowd;
     this.buses.band.gain.value = s.band; this.buses.pa.gain.value = s.pa; this.buses.commentary.gain.value = s.commentary;
+  }
+
+  /** Ducks the crowd and band under the announcer. */
+  duck(on: boolean): void {
+    if (!this.buses || !this.ctx) return;
+    const k = on ? 1 - this.settings.duck : 1;
+    this.buses.crowd.gain.setTargetAtTime(this.settings.crowd * k, this.ctx.currentTime, on ? 0.08 : 0.5);
+    this.buses.band.gain.setTargetAtTime(this.settings.band * k, this.ctx.currentTime, on ? 0.08 : 0.5);
   }
 
   /** Suspends/resumes (pause menu). */
@@ -114,18 +129,5 @@ export class GameAudio {
     [1, 1.26, 1.5, 2].forEach((r, i) => { const o = this.osc('sawtooth', root * r, 0.7); const f = this.ctx!.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1600; o.connect(f); this.env(f, 'band', 0.07, 0.02 + i * 0.01, 0.6); });
   }
 
-  /** Speaks a line through the PA or commentary voice (speech synthesis), rate-limited. */
-  speak(text: string, voice: 'pa' | 'commentary', force = false): void {
-    if (!this.settings.speech || typeof speechSynthesis === 'undefined') return;
-    const now = performance.now();
-    if (!force && now - this.lastSpeak < 2500) return;
-    if (speechSynthesis.speaking && !force) return;
-    this.lastSpeak = now;
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = voice === 'pa' ? 0.92 : 1.08; u.pitch = voice === 'pa' ? 0.8 : 1.0;
-      u.volume = this.settings.master * (voice === 'pa' ? this.settings.pa : this.settings.commentary);
-      speechSynthesis.speak(u);
-    } catch { /* speech is optional */ }
-  }
+
 }

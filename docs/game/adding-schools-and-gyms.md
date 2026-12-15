@@ -25,8 +25,15 @@ Gyms are generated from `venue.archetype` and `venue.capacity`. To change one:
   balcony, stage, windows, wall type and colour, seat type, basket mount, scoreboard type,
   lighting, floor wood, lane paint and reverb), then add its name to `VenueArchetype` in
   `src/data/db.ts`.
-- **Real banners:** `documentedBanners()` in `gym.ts`. Add only titles you can source.
-  Dynasty titles are added automatically.
+- **Archetypes now:** historic, fieldhouse, modern, city, catholic, rural, pit, barn, plus `arena`
+  (the neutral state-finals site, `buildGym(..., 'state-finals')`). Flags `roof` (flat or arch),
+  `fourSided`, `upperDeck` and `dark` drive the bowl, concourse, upper deck and arena lighting.
+- **Real banners:** `documentedBanners()` in `gym.ts` turns the IHSA state titles stored on each
+  school into banners. Dynasty titles are added automatically.
+- **Research data:** `node tools/research-schools.mjs` fetches IHSA classes and histories and
+  MaxPreps rankings into `tools/data/research_snapshot.json`; `--add N` lists ranked schools not in
+  the seed as candidates. New seed rows only need id, name, mascot, city, region, venue and
+  capacity; class, conference and colours come from the snapshot.
 
 ## Rules presets
 `data/match_rules.json`, under `rulesets`. Copy a preset and change the period length, shot

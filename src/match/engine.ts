@@ -11,6 +11,7 @@ import { coachDeadBall, coachLive, teamThink, thinkPlayer } from './ai';
 import { COURT, distToHoop, inFrontcourt, inLane, isThree, outOfBounds, toAttack } from './court';
 import { ballistic, flightTime, stepBall } from './physics';
 import { aimOffset, entryAngle, makeProbability, type ShotEnv } from './shots';
+import { Pulse } from './pulse';
 import {
   type Act, type BallState, type DribbleMove, type MatchConfig, type MatchEvent, type MP, type Pending,
   type Phase, type Scheme, type ShotInfo, type TeamSetup, type UserInput, noInput,
@@ -77,9 +78,21 @@ export class Match {
   elapsed = 0;
   /** Game seconds played so far (all periods). */
   gameSec(): number { return this.elapsed; }
+  /** Home crowd energy (stadium pulse). */
+  readonly pulse: Pulse;
+  /** 0..1: how late and close the game is (fourth quarter or OT, within two possessions). */
+  lateClose(): number {
+    if (this.period < this.rules.periods || this.phase === 'final') return 0;
+    const [h, a] = this.score(), gap = Math.abs(h - a);
+    if (gap > 6) return 0;
+    const t = Math.max(0, 1 - this.clock / (this.periodLength() || 1));
+    return t * (1 - gap / 7);
+  }
 
   constructor(cfg: MatchConfig, tuneOverride?: Tuning) {
     this.cfg = cfg; this.rules = cfg.rules; this.k = tuneOverride ?? defaultTuning;
+    const hr = cfg.home.school.ratings;
+    this.pulse = new Pulse(this.k.pulse, hr.student_section, hr.home_court, cfg.neutral ? cfg.crowd * 0.5 : cfg.crowd);
     this.rng = makeRng(cfg.seed);
     this.diff = this.k.difficulty[cfg.difficulty];
     this.clock = this.periodLength(); this.shotClock = this.rules.shot_clock;
@@ -143,7 +156,7 @@ export class Match {
   /** Opponent team index. */
   opp(t: 0 | 1): 0 | 1 { return (1 - t) as 0 | 1; }
   /** Pushes an event for the presentation layers. */
-  emit(e: MatchEvent): void { if (this.events.length < 400) this.events.push(e); }
+  emit(e: MatchEvent): void { this.pulse.onEvent(e); if (this.events.length < 400) this.events.push(e); }
   /** Adds a play-by-play line. */
   say(team: 0 | 1 | -1, text: string): void { this.pbp.push({ period: this.period, clock: this.clock, team, text, score: this.score() }); }
   /** Distance between two players. */
@@ -261,6 +274,7 @@ export class Match {
    */
   step(dt: number): void {
     this.time += dt; this.phaseT += dt;
+    this.pulse.tick(dt, this.lateClose());
     this.handleUsers(dt);
     if (this.phase === 'live') {
       for (const t of this.teams) {
@@ -556,7 +570,7 @@ export class Match {
       dist: d, three, kind, contest, speed: Math.hypot(p.vx, p.vz), energy: p.energy,
       timing, timingWindow: this.k.shooting.timing_window * this.cfg.timingWindowMul,
       hot: p.shotHot,
-      pressure: kind === 'ft' ? (late ? 1 : 0.3) * (homeTeam ? 0.6 : 1) * (0.5 + this.cfg.crowd * 0.5) : late ? 0.5 : 0,
+      pressure: (kind === 'ft' ? (late ? 1 : 0.3) * (homeTeam ? 0.6 : 1) * (0.5 + this.cfg.crowd * 0.5) + (homeTeam || this.cfg.neutral ? 0 : this.pulse.ftPressure()) : late ? 0.5 : 0),
       slider: this.cfg.sliders.shooting ?? 50,
       exec: (this.isUser(t) ? 1 + this.diff.user_shot_bonus : this.diff.execution),
     };

@@ -2,7 +2,8 @@
 // match loop and the window.game test hook. Menus are DOM; the match is three.js.
 import * as THREE from 'three';
 import { GameAudio } from '../audio/audio';
-import { Commentary } from '../audio/commentary';
+import { Announcer } from '../audio/announcer';
+import { Commentary, type PregameCtx } from '../audio/commentary';
 import { Input } from '../input/input';
 import { Match } from '../match/engine';
 import { quickConfig } from '../match/setup';
@@ -23,7 +24,7 @@ export type SceneId = 'title' | 'playnow' | 'match' | 'postgame' | 'dynasty' | '
 export type Screen = (app: App, arg?: unknown) => HTMLElement;
 
 /** Options for a match started from any mode. */
-export interface MatchOpts { theme: CrowdTheme; onDone?: (m: Match) => void; label?: string; attract?: boolean }
+export interface MatchOpts { theme: CrowdTheme; onDone?: (m: Match) => void; label?: string; attract?: boolean; pregame?: PregameCtx }
 
 export const STEP = 1 / 60;
 
@@ -43,7 +44,8 @@ export class App {
   pauseScreen: ((app: App) => HTMLElement) | null = null;
   private acc = 0; private lastT = 0; private fpsT = 0; private frames = 0; fps = 0; frameMs = 0;
   private lastShot: unknown = null;
-  private speaking: string[] = [];
+  /** PA + commentary speech queue (best system voices, pacing, crowd ducking). */
+  readonly announcer = new Announcer(() => { const a = this.settings.audio; return { enabled: a.speech, master: a.master, pa: a.pa, commentary: a.commentary, paVoice: a.paVoice || undefined, commentaryVoice: a.commentaryVoice || undefined }; }, on => this.audio.duck(on));
   speed = 1;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -114,9 +116,10 @@ export class App {
     this.beginMatch(cfg, opts);
     this.startAudio();
     if (this.hud && this.com) {
-      const intro = this.com.intro();
-      this.hud.lowerThird(`${cfg.away.school.name} at ${cfg.home.school.name}`, `${cfg.home.school.venue.name} · ${cfg.home.school.city}, IL · Class ${cfg.home.school.classification}${opts.label ? ` · ${opts.label}` : ''}`, 6);
-      this.speaking = intro.map(l => l.text);
+      const venue = cfg.neutral ? 'State Finals · Champaign, IL' : `${cfg.home.school.venue.name} · ${cfg.home.school.city}, IL`;
+      this.hud.lowerThird(`${cfg.away.school.name} at ${cfg.home.school.name}`, `${venue}${cfg.neutral ? '' : ` · Class ${cfg.home.school.classification}`}${opts.label ? ` · ${opts.label}` : ''}`, 6);
+      this.hud.matchup(opts.pregame);
+      if (this.settings.audio.pregame) this.announcer.push(this.com.intro({ label: opts.label, ...opts.pregame }), 999);
     }
   }
 
@@ -129,7 +132,7 @@ export class App {
     this.view.cam.mode = opts.attract ? 'broadcast' : s.camera; this.view.cam.zoom = s.camZoom; this.view.cam.height = s.camHeight;
     this.view.resize(innerWidth, innerHeight);
     if (!opts.attract) {
-      this.hud = new Hud(m, s.showHint); document.body.append(this.hud.root);
+      this.hud = new Hud(m, s.showHint, s.hudStyle); document.body.append(this.hud.root);
       this.hud.debug.classList.toggle('hidden', !s.showDebug);
       this.com = new Commentary(m);
     }
@@ -143,7 +146,7 @@ export class App {
     this.hud?.root.remove(); this.hud = null; this.com = null;
     this.pauseEl?.remove(); this.pauseEl = null;
     this.match = null; this.matchOpts = null; this.paused = false;
-    if (typeof speechSynthesis !== 'undefined') try { speechSynthesis.cancel(); } catch { /* ignore */ }
+    this.announcer.cancel();
   }
 
   /** Pauses or resumes the match (with the pause menu). */
@@ -200,7 +203,7 @@ export class App {
     if (this.com && this.hud) {
       for (const l of this.com.lines(evs)) {
         if (l.voice === 'commentary') this.hud.say(l.text);
-        if (l.priority >= 2 || l.voice === 'pa') this.speaking.push(l.text);
+        if (l.priority >= 2 || l.voice === 'pa') this.announcer.push([{ text: l.text, voice: l.voice, droppable: l.priority < 3, gap: 200 }]);
       }
       if (evs.some(e => e.t === 'timeout' || e.t === 'run')) this.audio.bandStab();
     }
@@ -243,8 +246,8 @@ export class App {
       else this.renderer.render(this.view.scene, this.view.cam.cam);
       if (this.view.replay.active === false) this.hud?.setReplay(false);
       this.hud?.update(dt, this.view.cam.cam, this.ctrlId(), innerWidth, innerHeight);
-      if (!this.paused) this.audio.update(dt, this.match.period >= this.match.rules.periods && this.match.clock < 120 ? 1 : 0);
-      if (this.speaking.length && typeof speechSynthesis !== 'undefined' && !speechSynthesis.speaking) this.audio.speak(this.speaking.shift()!, 'pa', true);
+      if (!this.paused) this.audio.update(dt, Math.max(this.match.lateClose(), this.match.pulse.level));
+      if (!this.paused) this.announcer.update(performance.now());
       if (this.hud && this.settings.showDebug) this.updateDebug();
     } else { this.renderer.clear(); }
   }

@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import type { School } from '../data/db';
 import { COURT } from '../match/court';
+import { logoImage } from './logos';
 
 /** Darkens/lightens a hex colour by f (-1..1). */
 export function shade(hex: string, f: number): string {
@@ -121,7 +122,15 @@ export function floorTexture(s: School, st: FloorStyle, quality: number): THREE.
   // Boundary and division lines.
   g.strokeRect(X(-COURT.halfLen), Z(-COURT.halfWid), COURT.halfLen * 2 * ppf, COURT.halfWid * 2 * ppf);
   g.beginPath(); g.moveTo(X(0), Z(-COURT.halfWid)); g.lineTo(X(0), Z(COURT.halfWid)); g.stroke();
-  // Centre circle and original centre mark.
+  // Centre circle: the school's logo from the local logo pack on bare wood, else the original mark.
+  const logo = logoImage(s.id);
+  if (logo) {
+    g.save(); g.translate(X(0), Z(0)); g.rotate(-Math.PI / 2);
+    const sz = (COURT.centerR * 2 + 3) * ppf;
+    g.globalAlpha = 0.94; g.drawImage(logo, -sz / 2, -sz / 2, sz, sz); g.globalAlpha = 1;
+    g.restore();
+    g.lineWidth = lw; g.strokeStyle = line; g.beginPath(); g.arc(X(0), Z(0), COURT.centerR * ppf, 0, Math.PI * 2); g.stroke();
+  } else {
   g.fillStyle = shade(primary, 0); g.beginPath(); g.arc(X(0), Z(0), COURT.centerR * ppf, 0, Math.PI * 2); g.fill();
   g.strokeStyle = secondary === '#FFFFFF' ? '#ffffff' : secondary; g.lineWidth = 0.35 * ppf;
   g.beginPath(); g.arc(X(0), Z(0), (COURT.centerR - 0.4) * ppf, 0, Math.PI * 2); g.stroke();
@@ -135,6 +144,7 @@ export function floorTexture(s: School, st: FloorStyle, quality: number): THREE.
   g.font = `bold ${0.9 * ppf}px Arial, sans-serif`;
   g.fillText(st.logoText.toUpperCase(), 0, 3.1 * ppf);
   g.restore();
+  }
   // Sideline lettering (city).
   g.save(); g.font = `bold ${1.6 * ppf}px Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = st.borderPaint ? onColor(primary, '#ffffff') : primary;

@@ -4,7 +4,7 @@
 // Venue details are approximations (docs/data-verification.md lists what is verified).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import type { School, VenueArchetype } from '../data/db';
+import { type School, type VenueArchetype, allSchools } from '../data/db';
 import { COURT } from '../match/court';
 import { ScoreboardFace, ShotClockFace, bannerTexture, floorTexture, onColor, shade, signTexture } from './textures';
 
@@ -21,31 +21,67 @@ export interface GymSpec {
   lights: 'led' | 'highbay' | 'cage';
   wood: string; lanePaint: boolean; borderPaint: boolean;
   reverb: number; // acoustic size 0..1
+  /** Roof shape: flat deck with trusses, or an arched barrel roof (old barn gyms). */
+  roof: 'flat' | 'arch';
+  /** Seating on all four sides (pits and arenas). */
+  fourSided: boolean;
+  /** Second seating tier above a concourse (arenas). */
+  upperDeck: boolean;
+  /** Dark bowl with the light focused on the floor (arenas). */
+  dark: boolean;
 }
 
+/** Where a game is played: the home school's gym, or the neutral state-finals arena. */
+export type Site = 'home' | 'state-finals';
+
+const FLAT = { roof: 'flat', fourSided: false, upperDeck: false, dark: false } as const;
 const SPECS: Record<VenueArchetype, Omit<GymSpec, 'archetype' | 'bleacherSides' | 'endBleachers'>> = {
-  historic: { sideMargin: 9, endMargin: 10, ceiling: 34, balcony: true, stage: false, windows: true, wall: '#8a4b38', wallKind: 'brick', seat: 'wood', basket: 'ceiling', scoreboard: 'wall', lights: 'highbay', wood: '#c9935a', lanePaint: true, borderPaint: false, reverb: 0.75 },
-  fieldhouse: { sideMargin: 10, endMargin: 12, ceiling: 42, balcony: false, stage: false, windows: true, wall: '#bfb7a8', wallKind: 'block', seat: 'wood', basket: 'ceiling', scoreboard: 'center', lights: 'highbay', wood: '#d2a36a', lanePaint: true, borderPaint: false, reverb: 0.9 },
-  modern: { sideMargin: 10, endMargin: 11, ceiling: 36, balcony: false, stage: false, windows: false, wall: '#d9d9de', wallKind: 'panel', seat: 'plastic', basket: 'ceiling', scoreboard: 'wall', lights: 'led', wood: '#dcb27c', lanePaint: true, borderPaint: true, reverb: 0.6 },
-  city: { sideMargin: 7, endMargin: 6, ceiling: 26, balcony: false, stage: false, windows: true, wall: '#c8c3b0', wallKind: 'block', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'cage', wood: '#b9864f', lanePaint: true, borderPaint: false, reverb: 0.85 },
-  catholic: { sideMargin: 8, endMargin: 8, ceiling: 30, balcony: false, stage: true, windows: true, wall: '#b8a98d', wallKind: 'brick', seat: 'wood', basket: 'ceiling', scoreboard: 'wall', lights: 'highbay', wood: '#c4935c', lanePaint: true, borderPaint: false, reverb: 0.8 },
-  rural: { sideMargin: 7, endMargin: 7, ceiling: 25, balcony: false, stage: true, windows: true, wall: '#e1d6bd', wallKind: 'block', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'highbay', wood: '#cf9f63', lanePaint: false, borderPaint: false, reverb: 0.7 },
+  historic: { sideMargin: 9, endMargin: 10, ceiling: 34, balcony: true, stage: false, windows: true, wall: '#8a4b38', wallKind: 'brick', seat: 'wood', basket: 'ceiling', scoreboard: 'wall', lights: 'highbay', wood: '#c9935a', lanePaint: true, borderPaint: false, reverb: 0.75, ...FLAT },
+  fieldhouse: { sideMargin: 10, endMargin: 12, ceiling: 42, balcony: false, stage: false, windows: true, wall: '#bfb7a8', wallKind: 'block', seat: 'wood', basket: 'ceiling', scoreboard: 'center', lights: 'highbay', wood: '#d2a36a', lanePaint: true, borderPaint: false, reverb: 0.9, ...FLAT },
+  modern: { sideMargin: 10, endMargin: 11, ceiling: 36, balcony: false, stage: false, windows: false, wall: '#d9d9de', wallKind: 'panel', seat: 'plastic', basket: 'ceiling', scoreboard: 'wall', lights: 'led', wood: '#dcb27c', lanePaint: true, borderPaint: true, reverb: 0.6, ...FLAT },
+  city: { sideMargin: 7, endMargin: 6, ceiling: 26, balcony: false, stage: false, windows: true, wall: '#c8c3b0', wallKind: 'block', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'cage', wood: '#b9864f', lanePaint: true, borderPaint: false, reverb: 0.85, ...FLAT },
+  catholic: { sideMargin: 8, endMargin: 8, ceiling: 30, balcony: false, stage: true, windows: true, wall: '#b8a98d', wallKind: 'brick', seat: 'wood', basket: 'ceiling', scoreboard: 'wall', lights: 'highbay', wood: '#c4935c', lanePaint: true, borderPaint: false, reverb: 0.8, ...FLAT },
+  // Sunken bowl: the floor sits below a concourse, seats drop to the court on all four sides.
+  pit: { sideMargin: 8, endMargin: 9, ceiling: 38, balcony: false, stage: false, windows: false, wall: '#3c424b', wallKind: 'panel', seat: 'plastic', basket: 'ceiling', scoreboard: 'center', lights: 'led', wood: '#d8ab72', lanePaint: true, borderPaint: true, reverb: 0.85, roof: 'flat', fourSided: true, upperDeck: false, dark: false },
+  // Old small-town gym: arched roof, stage at one end, walls tight to the lines.
+  barn: { sideMargin: 4, endMargin: 5, ceiling: 27, balcony: false, stage: true, windows: true, wall: '#d6c39c', wallKind: 'wood', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'highbay', wood: '#c99558', lanePaint: false, borderPaint: false, reverb: 0.95, roof: 'arch', fourSided: false, upperDeck: false, dark: false },
+  // Neutral college arena for the state semifinals and finals: bowl, upper deck, centre-hung board.
+  arena: { sideMargin: 16, endMargin: 18, ceiling: 78, balcony: false, stage: false, windows: false, wall: '#16191e', wallKind: 'panel', seat: 'plastic', basket: 'stanchion', scoreboard: 'center', lights: 'led', wood: '#e0b680', lanePaint: true, borderPaint: true, reverb: 1, roof: 'flat', fourSided: true, upperDeck: true, dark: true },
+  rural: { sideMargin: 7, endMargin: 7, ceiling: 25, balcony: false, stage: true, windows: true, wall: '#e1d6bd', wallKind: 'block', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'highbay', wood: '#cf9f63', lanePaint: false, borderPaint: false, reverb: 0.7, ...FLAT },
 };
 
-/** Builds the spec for a school's venue. */
+/** Builds the spec for a school's venue. Wall tone and finish vary per school within the archetype. */
 export function gymSpec(s: School): GymSpec {
   const a = s.venue.archetype, base = SPECS[a];
   const cap = s.venue.capacity;
+  const hv = hashId(s.id);
+  const wall = base.dark ? base.wall : new THREE.Color(base.wall).offsetHSL(((hv % 7) - 3) / 140, 0, ((hv >> 3) % 5 - 2) / 40);
+  const kinds: GymSpec['wallKind'][] = ['brick', 'block', 'panel', 'wood'];
   return {
     ...base, archetype: a,
-    bleacherSides: cap < 1100 ? 'near' : 'both',
-    endBleachers: cap > 2600 && a !== 'city',
-    ceiling: base.ceiling + Math.max(0, (cap - 2500) / 400),
+    wall: typeof wall === 'string' ? wall : `#${wall.getHexString()}`,
+    wallKind: (hv >> 6) % 4 === 0 && !base.dark ? kinds[(hv >> 8) % 4] : base.wallKind,
+    bleacherSides: cap < 1100 && !base.fourSided ? 'near' : 'both',
+    endBleachers: base.fourSided || (cap > 2600 && a !== 'city'),
+    ceiling: base.ceiling + Math.max(0, (Math.min(cap, 6000) - 2500) / 400),
+  };
+}
+
+function hashId(id: string): number { let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/** The neutral host used to paint the state-finals arena (no school's colours or name). */
+export function finalsHost(): School {
+  return {
+    id: '__state-finals', name: 'State Finals', mascot: 'Boys Basketball', city: 'Champaign', region: 'Central Illinois', conference: 'IHSA State Series',
+    classification: '4A', colors: { primary: '#1d2b53', secondary: '#f2b31b' },
+    verified: { colors: false, conference: false, classification: false, venue: false }, tier: 3,
+    ratings: allSchools()[0].ratings, ratings_source: '', coach: allSchools()[0].coach, uniforms: allSchools()[0].uniforms,
+    venue: { name: 'State Finals arena (Champaign)', archetype: 'arena', capacity: 15000, capacity_verified: false }, rivals: [],
   };
 }
 
 /** A seat in the crowd: position, facing and section tag. */
-export interface Seat { x: number; y: number; z: number; face: number; section: 'student' | 'home' | 'away' | 'family' | 'band'; row: number }
+export interface Seat { x: number; y: number; z: number; face: number; section: 'student' | 'awayStudent' | 'home' | 'away' | 'family' | 'band'; row: number }
 
 /** Everything the renderer needs from the built gym. */
 export interface GymBuild {
@@ -61,23 +97,26 @@ export interface GymBuild {
  * Builds a complete gym for the home school.
  * @example const gym = buildGym(school('glenbard-west'), 2, []); scene.add(gym.group);
  */
-export function buildGym(s: School, quality: number, extraBanners: string[][]): GymBuild {
+export function buildGym(home: School, quality: number, extraBanners: string[][], site: Site = 'home'): GymBuild {
+  const finals = site === 'state-finals';
+  const s = finals ? finalsHost() : home;
   const spec = gymSpec(s);
   const g = new THREE.Group();
   const P = s.colors.primary, S2 = s.colors.secondary;
   const halfL = COURT.halfLen + spec.endMargin, halfW = COURT.halfWid + spec.sideMargin;
   const rowsBySide = (spec.bleacherSides === 'both' ? 2 : 1) + (spec.endBleachers ? 0.8 : 0);
   const perRow = (halfL * 2 - 10) / 1.75;
-  const rows = Math.max(5, Math.min(spec.balcony ? 14 : 24, Math.round(s.venue.capacity / (perRow * rowsBySide))));
+  const rows = Math.max(5, Math.min(spec.balcony ? 14 : spec.upperDeck ? 22 : 24, Math.round((spec.upperDeck ? s.venue.capacity * 0.55 : s.venue.capacity) / (perRow * rowsBySide))));
   const rise = 0.95, depth = 2.15;
   const bleachDepth = rows * depth;
-  const roomHalfW = halfW + bleachDepth + 2;
-  const roomHalfL = halfL + (spec.endBleachers ? bleachDepth * 0.7 : 0) + (spec.stage ? 14 : 3);
-  const H = Math.max(spec.ceiling, rows * rise + 18, 40); // room for a broadcast camera above the stands
+  const deckDepth = spec.upperDeck ? 14 * depth + 10 : spec.fourSided ? 6 : 0; // concourse (+ upper deck)
+  const roomHalfW = halfW + bleachDepth + 2 + deckDepth;
+  const roomHalfL = halfL + (spec.endBleachers ? bleachDepth * (spec.fourSided ? 1 : 0.7) + deckDepth : 0) + (spec.stage ? 14 : 3);
+  const H = Math.max(spec.ceiling, rows * rise + 18 + (spec.upperDeck ? 14 * rise + 16 : 0), 40); // room for a broadcast camera above the stands
 
   // Floor (court + apron, textured) and surrounding floor.
   const floorMat = new THREE.MeshStandardMaterial({
-    map: floorTexture(s, { wood: spec.wood, grain: 1, lanePaint: spec.lanePaint, borderPaint: spec.borderPaint, logoText: `${s.mascot}`, baseline: s.name, sideline: s.city }, quality),
+    map: floorTexture(s, { wood: spec.wood, grain: 1, lanePaint: spec.lanePaint, borderPaint: spec.borderPaint, logoText: `${s.mascot}`, baseline: finals ? 'Illinois' : s.name, sideline: s.city }, quality),
     roughness: 0.32, metalness: 0.0,
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(COURT.halfLen * 2 + 12, COURT.halfWid * 2 + 12), floorMat);
@@ -115,7 +154,19 @@ export function buildGym(s: School, quality: number, extraBanners: string[][]): 
       for (let k = -3; k <= 3; k++) { const d = new THREE.BoxGeometry(0.25, 4.5, 0.25); d.rotateX(k % 2 ? 0.6 : -0.6); d.translate(x, H - 3, k * roomHalfW / 3.5); beamGeos.push(d); }
     }
   }
-  const beams = new THREE.Mesh(mergeGeometries(beamGeos), beamMat); g.add(beams);
+  if (spec.roof === 'arch') {
+    // Barrel roof: curved glulam ribs and a curved deck instead of a flat truss ceiling.
+    beamGeos.length = 0;
+    const rise2 = Math.min(10, H * 0.35), spring = H - rise2;
+    for (let i = 0; i <= beamN; i++) {
+      const rib = new THREE.TorusGeometry(roomHalfW, 0.6, 6, 28, Math.PI);
+      rib.scale(1, rise2 / roomHalfW, 1); rib.rotateY(Math.PI / 2); rib.translate(-roomHalfL + i * (roomHalfL * 2 / beamN), spring, 0); beamGeos.push(rib);
+    }
+    const deck = new THREE.CylinderGeometry(roomHalfW, roomHalfW, roomHalfL * 2, 32, 1, true, 0, Math.PI);
+    deck.rotateZ(Math.PI / 2); deck.scale(1, rise2 / roomHalfW, 1); deck.translate(0, spring, 0);
+    g.add(new THREE.Mesh(deck, new THREE.MeshStandardMaterial({ color: '#c9a77a', roughness: 0.85, side: THREE.BackSide, map: wallTexture({ ...spec, wallKind: 'wood', wall: '#c9a77a' }) })));
+  }
+  const beams = new THREE.Mesh(mergeGeometries(beamGeos), spec.roof === 'arch' ? new THREE.MeshStandardMaterial({ color: '#7a5532', roughness: 0.7 }) : beamMat); g.add(beams);
   const ductMat = new THREE.MeshStandardMaterial({ color: '#9aa1a8', roughness: 0.4, metalness: 0.6 });
   for (const sz of [-0.55, 0.55]) {
     const duct = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, roomHalfL * 1.9, 14), ductMat);
@@ -134,9 +185,9 @@ export function buildGym(s: School, quality: number, extraBanners: string[][]): 
 
   // Lighting: gym light is mostly overhead and even; one shadow-casting key.
   const lights: THREE.Light[] = [];
-  const hemi = new THREE.HemisphereLight(spec.lights === 'led' ? '#ffffff' : '#fff2dc', shade(spec.wood, -0.4), spec.lights === 'cage' ? 1.25 : 1.5);
+  const hemi = new THREE.HemisphereLight(spec.lights === 'led' ? '#ffffff' : '#fff2dc', shade(spec.wood, -0.4), spec.dark ? 0.75 : spec.lights === 'cage' ? 1.25 : 1.5);
   g.add(hemi); lights.push(hemi);
-  const key = new THREE.DirectionalLight(spec.lights === 'led' ? '#ffffff' : '#ffeed6', spec.lights === 'cage' ? 1.4 : 1.9);
+  const key = new THREE.DirectionalLight(spec.lights === 'led' ? '#ffffff' : '#ffeed6', spec.dark ? 2.6 : spec.lights === 'cage' ? 1.4 : 1.9);
   key.position.set(8, H + 20, 6); key.target.position.set(0, 0, 0);
   key.castShadow = quality > 0;
   key.shadow.mapSize.set(quality >= 2 ? 2048 : 1024, quality >= 2 ? 2048 : 1024);
@@ -169,9 +220,30 @@ export function buildGym(s: School, quality: number, extraBanners: string[][]): 
   const nearStart = halfW + 1.5, farStart = halfW + 1.5;
   const len = halfL - 2;
   // Near side (behind the benches, the side the broadcast camera faces): home fans + student section.
-  addRun(-1, 'z', nearStart, rows, -len, len, 0, (t) => (t > 0.66 ? 'student' : t < 0.12 ? 'band' : 'home'));
-  if (spec.bleacherSides === 'both') addRun(1, 'z', farStart, rows, -len, len, 0, (t) => (t < 0.45 ? 'away' : 'family'));
-  if (spec.endBleachers) for (const sx of [-1, 1]) addRun(sx, 'x', halfL + 1.5, Math.round(rows * 0.7), -halfW + 4, halfW - 4, 0, () => (sx > 0 ? 'student' : 'family'));
+  addRun(-1, 'z', nearStart, rows, -len, len, 0, (t) => (finals ? (t < 0.5 ? 'home' : 'away') : t > 0.66 ? 'student' : t < 0.12 ? 'band' : 'home'));
+  if (spec.bleacherSides === 'both') addRun(1, 'z', farStart, rows, -len, len, 0, (t) => (finals ? (t < 0.5 ? 'away' : 'home') : t < 0.45 ? 'away' : 'family'));
+  if (spec.fourSided) {
+    // Bowl: full end stands. At the finals each end is a school's student section.
+    for (const sx of [-1, 1]) addRun(sx, 'x', halfL + 1.5, rows, -halfW + 2, halfW - 2, 0, () => (sx > 0 ? 'student' : finals ? 'awayStudent' : 'family'));
+    // Concourse ring with a rail at the top of the lower bowl.
+    const cy = rows * rise + 0.6, ringMat = new THREE.MeshStandardMaterial({ color: '#2b2f36', roughness: 0.8 });
+    const railMat = new THREE.MeshStandardMaterial({ color: P, emissive: finals ? P : '#000000', emissiveIntensity: 0.25 });
+    const cw = halfW + 1.5 + bleachDepth, cl = halfL + 1.5 + bleachDepth;
+    for (const sz of [-1, 1]) {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(cl * 2 + 12, 0.6, 6), ringMat); deck.position.set(0, cy, sz * (cw + 3)); g.add(deck);
+      const end = new THREE.Mesh(new THREE.BoxGeometry(6, 0.6, cw * 2), ringMat); end.position.set(sz * (cl + 3), cy, 0); g.add(end);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(cl * 2, 1.6, 0.3), railMat); rail.position.set(0, cy + 1.1, sz * cw); g.add(rail);
+      const rail2 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.6, cw * 2), railMat); rail2.position.set(sz * cl, cy + 1.1, 0); g.add(rail2);
+    }
+    if (spec.upperDeck) {
+      const by = cy + 10, up = 14;
+      for (const sz of [-1, 1]) addRun(sz, 'z', cw + 6, up, -cl, cl, by, (t) => (sz < 0 ? (t > 0.5 ? 'home' : 'family') : t < 0.5 ? 'away' : 'family'));
+      for (const sx of [-1, 1]) addRun(sx, 'x', cl + 6, up, -cw, cw, by, () => 'family');
+      // LED ribbon board on the upper-deck fascia.
+      const ribbon = new THREE.MeshBasicMaterial({ map: signTexture(finals ? 'Boys Basketball State Finals' : `${s.name} ${s.mascot}`, '#0b0d10', '#f2b31b', 2048, 96) });
+      for (const sz of [-1, 1]) { const rb = new THREE.Mesh(new THREE.PlaneGeometry(cl * 2, 3), ribbon); rb.position.set(0, by - 1.5, sz * (cw + 5.9)); rb.rotation.y = sz > 0 ? Math.PI : 0; g.add(rb); }
+    }
+  } else if (spec.endBleachers) for (const sx of [-1, 1]) addRun(sx, 'x', halfL + 1.5, Math.round(rows * 0.7), -halfW + 4, halfW - 4, 0, () => (sx > 0 ? 'student' : 'family'));
   if (spec.balcony) {
     // Historic gyms: a balcony ring above the main bleachers.
     const by = rows * rise + 6;
@@ -225,7 +297,8 @@ export function buildGym(s: School, quality: number, extraBanners: string[][]): 
   }
 
   // Banners on the side walls high up: real, documented history only + titles won in dynasty.
-  const banners: string[][] = [...documentedBanners(s.id), [s.name.toUpperCase(), s.mascot.toUpperCase(), 'BASKETBALL'], [s.conference.toUpperCase(), 'CONFERENCE', 'MEMBER'], ...extraBanners];
+  const banners: string[][] = finals ? ['1A', '2A', '3A', '4A'].map(c => ['ILLINOIS', 'STATE FINALS', `CLASS ${c}`, 'BOYS BASKETBALL'])
+    : [...documentedBanners(s), [s.name.toUpperCase(), s.mascot.toUpperCase(), 'BASKETBALL'], [s.conference.toUpperCase(), 'CONFERENCE', 'MEMBER'], ...extraBanners];
   banners.forEach((lines, i) => {
     const sx = i % 2 ? 1 : -1;
     const bm = new THREE.Mesh(new THREE.PlaneGeometry(5, 7.5), new THREE.MeshStandardMaterial({ map: bannerTexture(lines, i % 3 === 2 ? S2 : P, i % 3 === 2 ? P : onColor(P, S2)), side: THREE.DoubleSide, roughness: 0.9 }));
@@ -233,7 +306,7 @@ export function buildGym(s: School, quality: number, extraBanners: string[][]): 
     bm.position.set(-roomHalfL * 0.6 + slot * 7.5, H - 12, sx * (roomHalfW - 0.4)); bm.rotation.y = sx > 0 ? Math.PI : 0; g.add(bm);
   });
   // Wall lettering above the student section.
-  const word = new THREE.Mesh(new THREE.PlaneGeometry(34, 5), new THREE.MeshBasicMaterial({ map: signTexture(`Home of the ${s.mascot}`, shade(P, -0.15), onColor(P, S2), 1024, 150) }));
+  const word = new THREE.Mesh(new THREE.PlaneGeometry(34, 5), new THREE.MeshBasicMaterial({ map: signTexture(finals ? 'March in Champaign' : `Home of the ${s.mascot}`, shade(P, -0.15), onColor(P, S2), 1024, 150) }));
   word.position.set(roomHalfL * 0.35, Math.min(H - 4, rows * rise + 10), -(roomHalfW - 0.15)); g.add(word);
 
   // Scorer's table and team benches (chairs) on the near sideline.
@@ -265,11 +338,18 @@ export function buildGym(s: School, quality: number, extraBanners: string[][]): 
   };
 }
 
-/** Documented, verifiable banner content only (everything else is generic). */
-function documentedBanners(id: string): string[][] {
-  // Glenbard West: 2022 IHSA Class 4A boys basketball state champions (Daily Herald, 2022-03-13).
-  if (id === 'glenbard-west') return [['IHSA STATE', 'CHAMPIONS', 'CLASS 4A', '2022']];
-  return [];
+/**
+ * Documented, verifiable banner content only (everything else is generic): IHSA state titles
+ * and trophy finishes from the school's IHSA records page (data/school_database.json `ihsa`).
+ */
+function documentedBanners(s: School): string[][] {
+  const out: string[][] = [];
+  for (const t of s.ihsa?.state_titles ?? []) {
+    const [season, cls] = t.split(' ');
+    const year = season.includes('-') ? String(Number(season.slice(0, 4)) + 1) : season;
+    out.push(['IHSA STATE', 'CHAMPIONS', cls ? `CLASS ${cls}` : 'BOYS BASKETBALL', year]);
+  }
+  return out.slice(-8);
 }
 
 function wallTexture(spec: GymSpec): THREE.CanvasTexture {
@@ -281,6 +361,9 @@ function wallTexture(spec: GymSpec): THREE.CanvasTexture {
     g.strokeStyle = spec.wallKind === 'brick' ? 'rgba(220,210,200,0.5)' : 'rgba(0,0,0,0.12)'; g.lineWidth = 2;
     for (let y = 0; y < 256; y += bh) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); for (let x = (y / bh) % 2 ? bw / 2 : 0; x < 256; x += bw) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + bh); g.stroke(); } }
     if (spec.wallKind === 'brick') { g.globalAlpha = 0.15; for (let i = 0; i < 300; i++) { g.fillStyle = Math.random() > 0.5 ? '#000' : '#fff'; g.fillRect(Math.random() * 256, Math.random() * 256, 6, 3); } g.globalAlpha = 1; }
+  } else if (spec.wallKind === 'wood') {
+    // Vertical tongue-and-groove boards.
+    for (let x = 0; x < 256; x += 16) { g.fillStyle = `rgba(${x % 32 ? '60,35,15' : '255,240,220'},0.07)`; g.fillRect(x, 0, 16, 256); g.fillStyle = 'rgba(50,30,10,0.25)'; g.fillRect(x, 0, 1, 256); }
   } else if (spec.wallKind === 'panel') {
     g.strokeStyle = 'rgba(0,0,0,0.08)'; for (let x = 0; x < 256; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); }
   }
@@ -317,6 +400,13 @@ function buildHoop(dir: number, spec: GymSpec, H: number, halfL: number, roomHal
     strut.position.set(dir * (COURT.boardX + 1.2), (H + COURT.boardTop) / 2, 0); g.add(strut);
     for (const sz of [-1, 1]) { const brace = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, H - COURT.boardTop + 2, 6), steel); brace.position.set(dir * (COURT.boardX + 4), (H + COURT.boardTop) / 2, sz * 3); brace.rotation.z = dir * 0.25; g.add(brace); }
     const frame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.3, 0.3), steel); frame.position.set(dir * (COURT.boardX + 1.2), COURT.boardTop - 0.4, 0); g.add(frame);
+  } else if (spec.basket === 'stanchion') {
+    // Portable arena stanchion: padded base on the floor behind the baseline, boom arm to the board.
+    const pad = new THREE.MeshStandardMaterial({ color: primary, roughness: 0.7 });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(6, 3.2, 5), pad); base.position.set(dir * (COURT.halfLen + 7), 1.6, 0); g.add(base);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(1, 9, 1), pad); post.position.set(dir * (COURT.halfLen + 6), 7.5, 0); post.rotation.z = dir * 0.12; g.add(post);
+    const boom = new THREE.Mesh(new THREE.BoxGeometry(COURT.halfLen + 6 - COURT.boardX, 0.6, 0.8), steel);
+    boom.position.set(dir * (COURT.boardX + (COURT.halfLen + 6 - COURT.boardX) / 2), COURT.boardTop - 0.2, 0); g.add(boom);
   } else {
     // Wall-mounted: a truss from the end wall.
     const span = roomHalfL - COURT.boardX;

@@ -1,6 +1,7 @@
 // Menu screens: title, Play Now, settings (graphics/camera/gameplay/audio/controls/accessibility),
 // team database, saves, about/data notes, pause menu and postgame. Display only: every change
 // goes through App methods or the match's public commands (requestSub, callTimeout, schemes).
+import { availableVoices } from '../audio/voices';
 import { type DifficultyId, type School, allRules, allSchools, dbDisclaimer, dbSeason, tuning } from '../data/db';
 import { ACTIONS, type Action } from '../input/input';
 import type { Match } from '../match/engine';
@@ -8,6 +9,7 @@ import { quickConfig } from '../match/setup';
 import type { MP, Scheme } from '../match/types';
 import { CAM_MODES, type CamMode } from '../render/camera';
 import { THEMES, type CrowdTheme } from '../render/crowd';
+import { hasLogoPack, logoUrl } from '../render/logos';
 import { abbrev } from '../render/textures';
 import { deleteSave, download, exportSave, listSlots, readSave, validate } from '../save/saves';
 import { fmtHeight, gradeLabel, overall } from '../sim/players';
@@ -125,6 +127,7 @@ export function settingsScreen(app: App): HTMLElement {
       slider('Render resolution', s.resolutionScale, 0.5, 1.5, 0.05, v => { s.resolutionScale = v; apply(); }, v => `${Math.round(v * 100)}%`),
       select('Frame cap', s.fpsCap, [[60, '60 FPS (display rate)'], [30, '30 FPS']], v => { s.fpsCap = v; apply(); }),
       toggle('Player name labels', s.showNames, v => { s.showNames = v; apply(); }),
+      select('Game graphics', s.hudStyle, [['tv', 'TV broadcast'], ['stream', 'Local livestream (compact bug, LIVE tag)']], v => { s.hudStyle = v; apply(); }),
       toggle('Performance / debug overlay', s.showDebug, v => { s.showDebug = v; apply(); }),
       h('div', { class: 'row', style: 'margin-top:8px' }, btn(document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen', () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.(); setTimeout(draw, 300); }, 'small')),
       h('div', { class: 'note' }, 'Quality, crowd density and name labels apply from the next game. The window size is the browser window; fullscreen uses the display resolution, and Render resolution scales the 3D buffer.')));
@@ -144,8 +147,11 @@ export function settingsScreen(app: App): HTMLElement {
       Object.keys(tuning.sliders).map(k => slider(k.replace(/_/g, ' '), s.sliders[k] ?? 50, 0, 100, 1, v => { s.sliders[k] = v; apply(); }))));
     if (tab === 'Audio') mount(body, h('div', { class: 'card' },
       (['master', 'sfx', 'crowd', 'band', 'pa', 'commentary'] as const).map(k => slider(k === 'sfx' ? 'Sound effects' : k === 'pa' ? 'PA announcer' : k[0].toUpperCase() + k.slice(1), s.audio[k], 0, 1, 0.05, v => { s.audio[k] = v; apply(); }, v => `${Math.round(v * 100)}%`)),
-      toggle('Spoken PA / commentary (browser speech voices)', s.audio.speech, v => { s.audio.speech = v; apply(); }),
-      h('div', { class: 'note' }, 'All sounds are synthesised in the browser; nothing is sampled from real broadcasts. Spoken lines use your system\'s speech voices when available.')));
+      toggle('Spoken PA / commentary (system speech voices)', s.audio.speech, v => { s.audio.speech = v; apply(); }),
+      toggle('Pregame show (overview + starting lineups)', s.audio.pregame, v => { s.audio.pregame = v; apply(); }),
+      slider('Crowd ducking under the announcer', s.audio.duck, 0, 0.9, 0.05, v => { s.audio.duck = v; apply(); }, v => `${Math.round(v * 100)}%`),
+      voicePickers(app, apply),
+      h('div', { class: 'note' }, 'All sounds are synthesised in the browser; nothing is sampled from real broadcasts. Speech uses the voices your system provides: the best available English voices are chosen automatically (neural "Natural"/"Online" voices in Edge or Windows, Google voices in Chrome, Siri voices on a Mac). No voice is downloaded and no speech service is called.')));
     if (tab === 'Controls') {
       const b = app.input.bindings;
       const rows = ACTIONS.map(a => h('tr', null,
@@ -176,9 +182,41 @@ export function settingsScreen(app: App): HTMLElement {
   draw();
   return h('div', { class: 'menu full' }, h('div', { class: 'page' }, h('div', { class: 'row' }, back(app), h('h1', null, 'Settings')), tabBar, body));
 }
+/** PA / commentary voice selectors with a test button; lists only the system's English voices. */
+function voicePickers(app: App, apply: () => void): HTMLElement {
+  const list = typeof speechSynthesis === 'undefined' ? [] : availableVoices(speechSynthesis.getVoices());
+  const s = app.settings.audio, now = app.announcer.voiceNames();
+  const opts: [string, string][] = [['', 'Best available (automatic)'], ...list.map(n => [n, n] as [string, string])];
+  return h('div', null,
+    select(`PA voice (now: ${now.pa})`, s.paVoice, opts, v => { s.paVoice = v; apply(); app.announcer.pickVoices(); }),
+    select(`Commentary voice (now: ${now.commentary})`, s.commentaryVoice, opts, v => { s.commentaryVoice = v; apply(); app.announcer.pickVoices(); }),
+    h('div', { class: 'row' },
+      btn('Test PA', () => { app.announcer.cancel(); app.announcer.push([{ text: 'And now... the starting lineup for YOUR home team!', voice: 'pa' }]); }, 'small'),
+      btn('Test commentary', () => { app.announcer.cancel(); app.announcer.push([{ text: 'He rises from the wing... got it! The gym is shaking.', voice: 'commentary' }]); }, 'small')),
+    list.length ? null : h('div', { class: 'note warn' }, 'No English speech voices reported by this browser yet (some load a moment after start; reopen this tab).'));
+}
 const padName = (i: number): string => ['A / Cross', 'B / Circle', 'X / Square', 'Y / Triangle', 'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2', 'View / Share', 'Menu / Options', 'L3', 'R3', 'D-up', 'D-down', 'D-left', 'D-right'][i] ?? `Button ${i}`;
 
 // ------------------------------------------------------------------ team database
+const TITLE_WORDS: Record<string, string> = { R: 'Regional', S: 'Sectional', U: 'Super-Sectional', Q: 'Quarterfinal' };
+const PLACE: Record<number, string> = { 1: 'State champion', 2: 'State runner-up', 3: 'State 3rd', 4: 'State 4th' };
+/** Documented results (MaxPreps records and ranks, IHSA state-series history) with their sources. */
+function factsBlock(s: School): HTMLElement | null {
+  if (!s.record && !s.ihsa) return null;
+  const seasons = (['2026-27', '2025-26', '2024-25'] as const).map(k => [k, s.record?.[k]] as const).filter(([, v]) => v);
+  const ih = s.ihsa;
+  return h('div', null,
+    h('h2', null, 'Documented results'),
+    seasons.length ? h('table', null, h('tr', null, h('th', { class: 'l' }, 'Season'), h('th', null, 'Record'), h('th', null, 'IL rank')),
+      seasons.map(([k, v]) => h('tr', null, h('td', { class: 'l' }, k + (v!.in_progress ? ' (in progress)' : '')), h('td', null, v!.overall.replace(/-0$/, '')), h('td', null, `#${v!.state_rank} of ${v!.of}`)))) : null,
+    ih ? h('div', { class: 'note' }, `IHSA (${ih.name}): ${ih.seasons} state-series seasons on record, all-time ${ih.all_time}; ${ih.regionals} regional, ${ih.sectionals} sectional, ${ih.super_sectionals} super-sectional titles; ${ih.state_trophies} state trophies.`) : null,
+    ih?.state_titles.length ? h('div', { class: 'note' }, h('b', null, 'State titles: '), ih.state_titles.join(', ')) : null,
+    ih?.recent.length ? h('div', { class: 'note' }, 'Recent state series: ', ih.recent.slice(-6).reverse().map(r => `${r.season} ${r.w}-${r.l}${r.place ? ` ${PLACE[r.place] ?? ''}` : r.titles ? ` ${TITLE_WORDS[r.titles.slice(-1)] ?? ''} title` : ''}`).join(' · ')) : null,
+    h('div', { class: 'note' }, 'Sources: ',
+      s.sources?.maxpreps ? h('a', { href: s.sources.maxpreps, target: '_blank', rel: 'noopener' }, 'MaxPreps') : null, s.sources?.maxpreps && s.sources?.ihsa_history ? ' · ' : null,
+      s.sources?.ihsa_history ? h('a', { href: s.sources.ihsa_history, target: '_blank', rel: 'noopener' }, 'IHSA records') : null,
+      s.sources?.colors ? ` · colours: ${s.sources.colors}` : null));
+}
 const RATING_KEYS = Object.keys(allSchools()[0].ratings) as (keyof School['ratings'])[];
 /** Searchable database of every school and its program ratings. */
 export function teamsScreen(app: App): HTMLElement {
@@ -187,6 +225,7 @@ export function teamsScreen(app: App): HTMLElement {
   const regions = [...new Set(allSchools().map(s => s.region))].sort();
   const show = (s: School): void => mount(detail,
     h('div', { style: `border-top:5px solid ${s.colors.primary};padding-top:6px` }),
+    logoUrl(s.id) ? h('img', { src: logoUrl(s.id)!, alt: '', style: 'width:72px;height:72px;object-fit:contain;float:right' }) : null,
     h('div', { style: 'font-size:22px;font-weight:900' }, `${s.name} ${s.mascot}`),
     h('div', { class: 'note' }, `${s.city} · ${s.region} · ${s.conference} · Class ${s.classification}`),
     h('div', { class: 'note' }, 'Verified: ', ...(['colors', 'conference', 'classification', 'venue'] as const).map(k => h('span', { class: `tag ${s.verified[k] ? 'ok' : 'est'}` }, `${k}${s.verified[k] ? '' : '?'}`))),
@@ -194,6 +233,7 @@ export function teamsScreen(app: App): HTMLElement {
     h('div', { class: 'note' }, `Venue: ${s.venue.name} — ${s.venue.archetype}, capacity ~${s.venue.capacity}${s.venue.capacity_verified ? '' : ' (estimate)'}`),
     h('div', { class: 'note' }, `Coach philosophy: pace ${s.coach.pace}, 3PT rate ${s.coach.three_point_rate}, pressure ${s.coach.pressure}, zone ${s.coach.zone_rate}, patience ${s.coach.patience}`),
     s.rivals.length ? h('div', { class: 'note' }, `Rivals: ${s.rivals.map(r => allSchools().find(x => x.id === r)?.name ?? r).join(', ')}`) : null,
+    factsBlock(s),
     h('h2', null, 'Program ratings'), h('div', { class: 'note warn' }, s.ratings_source),
     h('table', null, RATING_KEYS.map(k => h('tr', null, h('td', { class: 'l' }, k.replace(/_/g, ' ')), h('td', null, s.ratings[k]), h('td', { style: 'width:120px' }, h('div', { class: 'bar' }, h('i', { style: `width:${s.ratings[k]}%` })))))));
   const draw = (): void => {
@@ -244,7 +284,7 @@ export function aboutScreen(app: App): HTMLElement {
   return h('div', { class: 'menu full' }, h('div', { class: 'page' }, h('div', { class: 'row' }, back(app), h('h1', null, 'About, Data & Credits')),
     h('div', { class: 'scroll' }, h('div', { class: 'cols' },
       h('div', { class: 'card' }, h('h2', null, 'What this is'),
-        h('p', { class: 'note' }, 'Illinois Hardwood 27 is an independent, unofficial high-school basketball game. It is not affiliated with or endorsed by the IHSA, the NFHS, any school, conference or media outlet. School names, cities and colors are used descriptively; no school logos are reproduced — center-court marks, banners and uniforms are original designs.'),
+        h('p', { class: 'note' }, 'Illinois Hardwood 27 is an independent, unofficial high-school basketball game. It is not affiliated with or endorsed by the IHSA, the NFHS, any school, conference or media outlet. School names, cities and colors are used descriptively. The released file reproduces no school logos: centre-court marks, banners and uniforms are original designs. A personal build can include a local logo pack (tools/fetch-logos.mjs downloads the marks MaxPreps shows for each school into assets/logos-local, which is never committed); logos are the schools\' trademarks and that pack is for private use only.' + (hasLogoPack() ? ' This build includes a local logo pack.' : '')),
         h('p', { class: 'note' }, 'Every player, coach and student is fictional and procedurally generated. No real student-athlete names, likenesses or personal data are used. Commentators, the PA announcer, the "Hardwood Wire" news outlet and social-media handles are fictional; no real reporter is quoted.')),
       h('div', { class: 'card' }, h('h2', null, 'Data honesty'),
         h('p', { class: 'note' }, dbDisclaimer),

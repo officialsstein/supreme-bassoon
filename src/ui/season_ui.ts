@@ -32,11 +32,11 @@ function playWorldGame(app: App, homeId: string, awayId: string, label: string, 
     homeId, awayId, seed: hashStr(`${w.seed}:${w.year}:${label}:${homeId}`) >>> 0, difficulty: app.settings.difficulty, periodMinutes: app.settings.periodMinutes,
     homeControl: userHome ? 'user' : 'cpu', awayControl: userHome ? 'cpu' : 'user', homeRoster: rosterFor(w, H), awayRoster: rosterFor(w, A),
     crowd: neutral ? 0.95 : Math.min(1, 0.45 + H.ratings.community / 200 + H.ratings.student_section / 250), shotMeter: app.settings.shotMeter, autoSubs: app.settings.autoSubs,
-    sliders: app.settings.sliders, userPid: career,
+    sliders: app.settings.sliders, userPid: career, neutral,
   });
   cfg.home.school = H; cfg.away.school = A; // dynasty rating changes affect home court, crowd and AI
   cfg.rivalry = H.rivals.includes(awayId) || A.rivals.includes(homeId) ? Math.max(H.ratings.rivalry_intensity, A.ratings.rivalry_intensity) / 100 : 0.2;
-  app.startMatch(cfg, { theme: themeFor(H, cfg.rivalry > 0.5), label, onDone: done });
+  app.startMatch(cfg, { theme: themeFor(H, cfg.rivalry > 0.5), label, onDone: done, pregame: { records: { [homeId]: rec(w, homeId), [awayId]: rec(w, awayId) }, documented: false } });
 }
 
 /** Saves the world into the current slot. */
@@ -50,7 +50,7 @@ function schoolPicker(app: App, title: string, sub: string, onPick: (id: string,
   let cls: ClassId | 'all' = 'all', q = '', slot = '1';
   const list = h('div', { class: 'cols' });
   const draw = (): void => mount(list, [...allSchools()].filter(s => (cls === 'all' || s.classification === cls) && (!q || `${s.name} ${s.city}`.toLowerCase().includes(q.toLowerCase())))
-    .sort((a, b) => b.ratings.overall - a.ratings.overall).slice(0, 60)
+    .sort((a, b) => b.ratings.overall - a.ratings.overall)
     .map(s => h('button', { class: 'btn', style: `border-left-color:${s.colors.primary}`, onclick: () => onPick(s.id, slot) }, `${s.name} ${s.mascot}`, h('small', null, `${s.classification} · ${s.conference} · OVR ${s.ratings.overall} · ${s.venue.name}`))));
   draw();
   return h('div', { class: 'menu full' }, h('div', { class: 'page' },
@@ -176,7 +176,7 @@ function simBracketPeek(w: World, b: Bracket): BracketGame | null {
 function playBracket(app: App, b: Bracket, g: BracketGame): void {
   const w = app.world!;
   const neutral = g.round >= b.rounds.length - 2;
-  playWorldGame(app, g.a!, g.b!, `Class ${b.cls} ${g === b.third ? 'Third Place' : b.rounds[g.round]}${neutral ? ' · State Farm Center (neutral)' : ''}`, m => {
+  playWorldGame(app, g.a!, g.b!, `Class ${b.cls} ${g === b.third ? 'Third Place' : b.rounds[g.round]}${neutral ? ' · State Finals, Champaign (neutral)' : ''}`, m => {
     const [hs, as] = m.score();
     recordBracket(w, b, g, hs, as, m.box, Math.max(0, m.period - m.rules.periods));
     finishGame(app, m);

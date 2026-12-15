@@ -10,3 +10,59 @@
 #   date: 2026-01-31
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
+- path: assets/models/human_male.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs (gltf-transform: texture shrink, meshopt)"
+  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard] - Superhero_Male_FullBody", url: "https://quaternius.com (fetched from the public mirror github.com/tomoponz/novel-game-prototype, assets/models/Universal Base Characters[Standard])"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/human_female.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs"
+  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard] - Superhero_Female_FullBody", url: "https://quaternius.com (same mirror)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/human_hair.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs (six hairstyles rigged to the head bone, merged)"
+  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard] - Hairstyles", url: "https://quaternius.com (same mirror)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/human_crowd.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs (bodies and four hairstyles simplified to ~12% with meshoptimizer)"
+  source: {vendor: "Quaternius", product: "Universal Base Characters [Standard]", url: "https://quaternius.com (same mirror)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/anims_a.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs (60 of 120 clips kept, scale tracks and non-pelvis translation dropped, resampled)"
+  source: {vendor: "Quaternius", product: "Universal Animation Library (UAL1)", url: "https://quaternius.com (fetched from the public mirror github.com/DyingStar-game/DyingStar, assets/Universal Animation Library)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: assets/models/anims_b.glb
+  origin: cc0
+  tool: "tools/build-humans.mjs (23 of 134 clips kept)"
+  source: {vendor: "Quaternius", product: "Universal Animation Library 2 (UAL2)", url: "https://quaternius.com (same mirror)"}
+  licence: {id: CC0-1.0}
+  date: 2026-12-15
+  ships: true
+- path: tools/data/research_snapshot.json
+  origin: research
+  tool: "tools/research-schools.mjs (facts only: classes, records, ranks, title counts, league names, listed colours, source URLs)"
+  source: {vendor: "IHSA and MaxPreps public pages", url: "https://www.ihsa.org/data/bkb/records/ ; https://www.ihsa.org/archive/bkb/2025-26/ ; https://www.maxpreps.com/il/basketball/rankings/"}
+  licence: {id: facts, note: "Numbers and names only; no article text, images or logos"}
+  date: 2026-12-15
+  ships: true
+- path: assets/logos-local/
+  origin: third-party
+  tool: "tools/fetch-logos.mjs (optional, run by the player)"
+  source: {vendor: "MaxPreps (school mascot images)", url: "https://image.maxpreps.io/school-mascot/"}
+  licence: {id: none, note: "School trademarks. Not committed (gitignored) and not in the release build (LOGO_PACK=off). Personal builds only."}
+  date: 2026-12-15
+  ships: false

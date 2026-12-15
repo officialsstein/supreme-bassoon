@@ -71,13 +71,15 @@ export interface Settings {
   difficulty: DifficultyId; periodMinutes: number; shotMeter: boolean; autoSubs: boolean; showDebug: boolean;
   audio: AudioSettings; sliders: Record<string, number>; autosave: boolean;
   textScale: number; colorblind: boolean; reduceMotion: boolean; gameSpeed: number; showHint: boolean;
+  /** In-game graphics package: TV broadcast, or a local high-school livestream look. */
+  hudStyle: 'tv' | 'stream';
 }
 export const defaultSettings = (): Settings => ({
   quality: 1, shadows: true, crowdDensity: 1, resolutionScale: 1, fpsCap: 60, showNames: false,
   camera: 'broadcast', camZoom: 1, camHeight: 1,
   difficulty: 'varsity', periodMinutes: 8, shotMeter: true, autoSubs: true, showDebug: false,
   audio: defaultAudio(), sliders: {}, autosave: true,
-  textScale: 1, colorblind: false, reduceMotion: false, gameSpeed: 1, showHint: true,
+  textScale: 1, colorblind: false, reduceMotion: false, gameSpeed: 1, showHint: true, hudStyle: 'tv',
 });
 
 /** Loads settings, filling in new defaults. */

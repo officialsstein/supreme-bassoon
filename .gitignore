@@ -178,3 +178,7 @@ $RECYCLE.BIN/
 dist-single/
 .vitest/
 /playwright-report/
+
+# research page cache (tools/research-schools.mjs) and the personal logo pack (tools/fetch-logos.mjs)
+tools/data/cache/
+assets/logos-local/
