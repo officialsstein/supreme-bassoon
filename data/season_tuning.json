@@ -1,0 +1,49 @@
+{
+  "_doc": "Season and quick-sim tuning. Values are game-balance estimates; see docs/game/formulas.md.",
+  "quick_sim": {
+    "possessions_base": 58,
+    "possessions_per_pace_point": 0.16,
+    "home_court_rating_bonus": 1.6,
+    "home_court_per_rating": 0.02,
+    "turnover_base": 0.17,
+    "turnover_per_rating_diff": 0.0025,
+    "three_rate_base": 0.24,
+    "three_rate_per_coach_point": 0.0028,
+    "two_make_base": 0.47,
+    "three_make_base": 0.32,
+    "make_per_rating_diff": 0.0042,
+    "shooting_foul_rate": 0.085,
+    "ft_make_base": 0.66,
+    "oreb_base": 0.27,
+    "oreb_per_rating_diff": 0.003,
+    "steal_share_of_turnovers": 0.55,
+    "block_rate": 0.06,
+    "assist_rate": 0.55,
+    "ot_possessions": 8
+  },
+  "season": {
+    "regular_season_games": 26,
+    "conference_games_target": 12,
+    "holiday_tournament_games": 4,
+    "elo_k": 28,
+    "elo_home": 45,
+    "elo_start_per_overall": 9,
+    "elo_start_base": 1000,
+    "weeks": 14
+  },
+  "progression": {
+    "base_growth": 3.0,
+    "development_weight": 0.06,
+    "potential_gap_weight": 0.12,
+    "random_sd": 2.2,
+    "height_growth_in_by_grade": { "9": 1.4, "10": 0.9, "11": 0.4, "12": 0 },
+    "freshman_quality_offset": -14,
+    "freshmen_per_year": 3
+  },
+  "recruiting": {
+    "offer_threshold_d1": 76,
+    "offer_threshold_d2": 68,
+    "offer_threshold_d3": 60,
+    "exposure_weight": 0.08
+  }
+}

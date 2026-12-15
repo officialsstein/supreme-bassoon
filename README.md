@@ -17,6 +17,12 @@
 
 ---
 
+> **This repository contains _Illinois Hardwood 27_**, a 3D Illinois high-school basketball game
+> built for the browser. To play, open `release/illinois-hardwood-27.html`. Docs:
+> [docs/game/README.md](docs/game/README.md) (install, controls, features, known bugs,
+> roadmap, modding, data verification).
+
+
 ## Make me a game
 
 Open Claude Code in a copy of this repository and say what you want:

@@ -1,0 +1,166 @@
+# Illinois Hardwood 27 — school seed data (human-edited source of truth)
+# Regenerate data/school_database.json with:  node tools/build-schools.mjs
+#
+# Columns (pipe separated):
+#   id | name | mascot | city | region | conference | class | primary | secondary | tier | venue | capacity | verified
+#
+# tier      1-5 game-balance estimate of basketball program strength (NOT an official rating).
+# venue     archetype used by the gym generator: fieldhouse | modern | city | catholic | rural | historic
+# capacity  estimated gym seating (NOT verified unless noted in docs/data-verification.md)
+# verified  comma list of fields checked against a public source in this build: colors, venue_name, none
+#
+# Conferences and classes are best-effort estimates for 2026-27 and MUST be checked
+# against ihsa.org before being treated as fact. Every field is editable.
+#
+# --- Western Suburbs ---
+glenbard-west|Glenbard West|Hilltoppers|Glen Ellyn|West Suburbs|West Suburban Silver|4A|#0B6B35|#FFFFFF|5|historic|2200|colors,venue_name
+glenbard-east|Glenbard East|Rams|Lombard|West Suburbs|Upstate Eight|4A|#C8102E|#000000|2|modern|1800|none
+glenbard-north|Glenbard North|Panthers|Carol Stream|West Suburbs|DuKane|4A|#1C2D5A|#C5B358|3|modern|2000|none
+glenbard-south|Glenbard South|Raiders|Glen Ellyn|West Suburbs|Upstate Eight|3A|#7A0019|#FFFFFF|2|modern|1500|none
+york|York|Dukes|Elmhurst|West Suburbs|West Suburban Silver|4A|#00843D|#FFFFFF|4|fieldhouse|2600|colors
+lyons-township|Lyons Township|Lions|La Grange|West Suburbs|West Suburban Silver|4A|#1F3FA0|#F2B705|3|fieldhouse|2500|colors
+hinsdale-central|Hinsdale Central|Red Devils|Hinsdale|West Suburbs|West Suburban Silver|4A|#C8102E|#FFFFFF|3|fieldhouse|2400|none
+hinsdale-south|Hinsdale South|Hornets|Darien|West Suburbs|West Suburban Gold|4A|#003A70|#F2A900|2|modern|1600|none
+downers-grove-north|Downers Grove North|Trojans|Downers Grove|West Suburbs|West Suburban Silver|4A|#4B2E83|#FFFFFF|4|modern|2400|colors
+downers-grove-south|Downers Grove South|Mustangs|Downers Grove|West Suburbs|West Suburban Gold|4A|#002D72|#C8102E|3|modern|2200|none
+oak-park-river-forest|Oak Park-River Forest|Huskies|Oak Park|West Suburbs|West Suburban Silver|4A|#E35205|#1B365D|4|fieldhouse|2600|none
+proviso-west|Proviso West|Panthers|Hillside|West Suburbs|West Suburban Gold|4A|#00573F|#FFC72C|3|fieldhouse|2800|none
+proviso-east|Proviso East|Pirates|Maywood|West Suburbs|West Suburban Gold|4A|#582C83|#FFC72C|4|historic|2700|none
+addison-trail|Addison Trail|Blazers|Addison|West Suburbs|West Suburban Gold|4A|#003DA5|#FFFFFF|2|modern|1800|none
+willowbrook|Willowbrook|Warriors|Villa Park|West Suburbs|West Suburban Gold|4A|#C8102E|#002D72|2|modern|1800|none
+wheaton-warrenville-south|Wheaton Warrenville South|Tigers|Wheaton|West Suburbs|DuKane|4A|#FF6A13|#000000|3|modern|2200|none
+wheaton-north|Wheaton North|Falcons|Wheaton|West Suburbs|DuKane|4A|#B9975B|#00205B|2|modern|2000|none
+naperville-central|Naperville Central|Redhawks|Naperville|West Suburbs|DuPage Valley|4A|#C8102E|#000000|3|fieldhouse|2500|none
+naperville-north|Naperville North|Huskies|Naperville|West Suburbs|DuPage Valley|4A|#00205B|#A6192E|3|modern|2300|none
+benet|Benet Academy|Redwings|Lisle|West Suburbs|East Suburban Catholic|4A|#A6192E|#FFFFFF|5|catholic|1800|none
+neuqua-valley|Neuqua Valley|Wildcats|Naperville|West Suburbs|DuPage Valley|4A|#5B2C83|#B1B3B3|3|modern|2600|none
+waubonsie-valley|Waubonsie Valley|Warriors|Aurora|West Suburbs|DuPage Valley|4A|#00573F|#C5B358|3|modern|2400|none
+metea-valley|Metea Valley|Mustangs|Aurora|West Suburbs|DuPage Valley|4A|#0057B8|#A2AAAD|3|modern|2400|none
+west-aurora|West Aurora|Blackhawks|Aurora|West Suburbs|DuPage Valley|4A|#003087|#C8102E|3|fieldhouse|2600|none
+# --- North Shore and Northern Suburbs ---
+new-trier|New Trier|Trevians|Winnetka|North Shore|Central Suburban South|4A|#00573F|#A2AAAD|4|fieldhouse|2800|none
+loyola-academy|Loyola Academy|Ramblers|Wilmette|North Shore|Catholic League|4A|#7A0019|#C5B358|3|catholic|1900|none
+glenbrook-north|Glenbrook North|Spartans|Northbrook|North Shore|Central Suburban North|4A|#00573F|#FFC72C|3|modern|2200|none
+glenbrook-south|Glenbrook South|Titans|Glenview|North Shore|Central Suburban South|4A|#002D72|#C8102E|3|modern|2300|none
+evanston|Evanston|Wildkits|Evanston|North Shore|Central Suburban South|4A|#E35205|#003DA5|4|fieldhouse|3000|none
+highland-park|Highland Park|Giants|Highland Park|North Shore|Central Suburban North|4A|#00573F|#FFC72C|2|modern|1800|none
+deerfield|Deerfield|Warriors|Deerfield|North Shore|Central Suburban North|4A|#00573F|#FFFFFF|2|modern|1800|none
+lake-forest|Lake Forest|Scouts|Lake Forest|North Shore|North Suburban|4A|#00573F|#FFFFFF|2|modern|1900|none
+stevenson|Stevenson|Patriots|Lincolnshire|North Shore|North Suburban|4A|#002D72|#C8102E|4|modern|3000|none
+maine-south|Maine South|Hawks|Park Ridge|North Shore|Central Suburban South|4A|#003DA5|#FFFFFF|3|modern|2400|none
+maine-west|Maine West|Warriors|Des Plaines|North Shore|Central Suburban North|4A|#C8102E|#FFFFFF|2|modern|1800|none
+maine-east|Maine East|Blue Demons|Park Ridge|North Shore|Central Suburban North|4A|#003DA5|#FFFFFF|2|fieldhouse|2000|none
+niles-north|Niles North|Vikings|Skokie|North Shore|Central Suburban South|4A|#003DA5|#C5B358|2|modern|1900|none
+niles-west|Niles West|Wolves|Skokie|North Shore|Central Suburban South|4A|#7A0019|#B1B3B3|2|modern|1900|none
+hersey|Hersey|Huskies|Arlington Heights|North Shore|Mid-Suburban East|4A|#00205B|#B1B3B3|2|modern|2000|none
+rolling-meadows|Rolling Meadows|Mustangs|Rolling Meadows|North Shore|Mid-Suburban West|4A|#00573F|#FFFFFF|3|modern|1800|none
+prospect|Prospect|Knights|Mount Prospect|North Shore|Mid-Suburban East|4A|#003DA5|#F2A900|3|modern|2000|none
+barrington|Barrington|Broncos|Barrington|North Shore|Mid-Suburban West|4A|#E35205|#000000|3|modern|2600|none
+palatine|Palatine|Pirates|Palatine|North Shore|Mid-Suburban West|4A|#C8102E|#000000|3|modern|2400|none
+libertyville|Libertyville|Wildcats|Libertyville|North Shore|North Suburban|4A|#C8102E|#FFFFFF|3|modern|2100|none
+warren|Warren Township|Blue Devils|Gurnee|North Shore|North Suburban|4A|#003DA5|#FFFFFF|3|modern|2600|none
+# --- Chicago Public League ---
+simeon|Simeon|Wolverines|Chicago|Chicago Public League|Chicago Public League|4A|#003DA5|#FFC72C|5|city|1500|none
+whitney-young|Whitney Young|Dolphins|Chicago|Chicago Public League|Chicago Public League|4A|#7A0019|#FFC72C|5|city|1600|none
+kenwood|Kenwood|Broncos|Chicago|Chicago Public League|Chicago Public League|4A|#00205B|#E35205|5|city|1300|none
+morgan-park|Morgan Park|Mustangs|Chicago|Chicago Public League|Chicago Public League|3A|#582C83|#FFC72C|5|city|1200|none
+curie|Curie|Condors|Chicago|Chicago Public League|Chicago Public League|4A|#003DA5|#FFC72C|4|city|1400|none
+lincoln-park|Lincoln Park|Lions|Chicago|Chicago Public League|Chicago Public League|4A|#00205B|#FFC72C|3|city|1200|none
+lane-tech|Lane Tech|Champions|Chicago|Chicago Public League|Chicago Public League|4A|#003DA5|#F2A900|3|fieldhouse|2500|none
+hyde-park|Hyde Park|Thunderbirds|Chicago|Chicago Public League|Chicago Public League|3A|#00573F|#FFC72C|3|city|1200|none
+phillips|Phillips|Wildcats|Chicago|Chicago Public League|Chicago Public League|3A|#7A0019|#FFC72C|3|city|1000|none
+bogan|Bogan|Bengals|Chicago|Chicago Public League|Chicago Public League|3A|#E35205|#000000|3|city|1100|none
+westinghouse|Westinghouse|Warriors|Chicago|Chicago Public League|Chicago Public League|3A|#003DA5|#FFC72C|4|city|1100|none
+taft|Taft|Eagles|Chicago|Chicago Public League|Chicago Public League|4A|#C8102E|#003DA5|2|city|1300|none
+orr|Orr|Spartans|Chicago|Chicago Public League|Chicago Public League|2A|#582C83|#FFC72C|4|city|900|none
+payton|Payton|Grizzlies|Chicago|Chicago Public League|Chicago Public League|3A|#00205B|#E35205|2|city|900|none
+# --- Chicago Catholic and Private ---
+mount-carmel|Mount Carmel|Caravan|Chicago|Chicago Catholic|Catholic League|4A|#5C3317|#FFFFFF|3|catholic|1400|none
+brother-rice|Brother Rice|Crusaders|Chicago|Chicago Catholic|Catholic League|4A|#00573F|#C5B358|3|catholic|1500|none
+st-ignatius|St. Ignatius|Wolfpack|Chicago|Chicago Catholic|Catholic League|4A|#7A0019|#C5B358|3|historic|1300|none
+st-rita|St. Rita|Mustangs|Chicago|Chicago Catholic|Catholic League|4A|#C8102E|#000000|4|catholic|1500|none
+marist|Marist|RedHawks|Chicago|Chicago Catholic|East Suburban Catholic|4A|#C8102E|#FFFFFF|3|catholic|1700|none
+de-la-salle|De La Salle|Meteors|Chicago|Chicago Catholic|Catholic League|4A|#00573F|#000000|3|catholic|1200|none
+st-patrick|St. Patrick|Shamrocks|Chicago|Chicago Catholic|East Suburban Catholic|4A|#00573F|#C5B358|3|catholic|1300|none
+fenwick|Fenwick|Friars|Oak Park|Chicago Catholic|Catholic League|4A|#000000|#F2A900|3|catholic|1300|none
+depaul-prep|DePaul College Prep|Rams|Chicago|Chicago Catholic|Catholic League|3A|#003DA5|#C8102E|4|modern|1400|none
+st-laurence|St. Laurence|Vikings|Burbank|Chicago Catholic|Catholic League|3A|#00573F|#C5B358|2|catholic|1100|none
+marian-catholic|Marian Catholic|Spartans|Chicago Heights|Chicago Catholic|East Suburban Catholic|3A|#003DA5|#FFFFFF|3|catholic|1400|none
+carmel-catholic|Carmel Catholic|Corsairs|Mundelein|Chicago Catholic|East Suburban Catholic|4A|#7A0019|#C5B358|3|catholic|1500|none
+notre-dame-niles|Notre Dame College Prep|Dons|Niles|Chicago Catholic|East Suburban Catholic|4A|#00205B|#C5B358|3|catholic|1500|none
+# --- Southern Suburbs ---
+homewood-flossmoor|Homewood-Flossmoor|Vikings|Flossmoor|South Suburbs|Southwest Suburban Blue|4A|#C8102E|#000000|4|modern|3000|none
+thornton|Thornton|Wildcats|Harvey|South Suburbs|Southland|4A|#582C83|#FFFFFF|4|historic|3000|none
+bloom|Bloom|Blazing Trojans|Chicago Heights|South Suburbs|Southland|3A|#E35205|#000000|3|fieldhouse|2500|none
+rich-township|Rich Township|Raptors|Richton Park|South Suburbs|Southland|4A|#003DA5|#B1B3B3|3|modern|2000|none
+hillcrest|Hillcrest|Hawks|Country Club Hills|South Suburbs|Southland|3A|#003DA5|#C8102E|4|modern|1800|none
+oak-lawn|Oak Lawn|Spartans|Oak Lawn|South Suburbs|South Suburban|4A|#00573F|#FFC72C|2|modern|1800|none
+lincoln-way-east|Lincoln-Way East|Griffins|Frankfort|South Suburbs|Southwest Suburban Red|4A|#003DA5|#C5B358|3|modern|2600|none
+lincoln-way-central|Lincoln-Way Central|Knights|New Lenox|South Suburbs|Southwest Suburban Red|4A|#002D72|#FFC72C|2|modern|2400|none
+lincoln-way-west|Lincoln-Way West|Warriors|New Lenox|South Suburbs|Southwest Suburban Red|4A|#00573F|#000000|2|modern|2200|none
+lockport|Lockport|Porters|Lockport|South Suburbs|Southwest Suburban Red|4A|#C8102E|#FFFFFF|3|fieldhouse|2600|none
+joliet-west|Joliet West|Tigers|Joliet|South Suburbs|Southwest Prairie West|4A|#7A0019|#FFC72C|4|modern|2600|none
+joliet-central|Joliet Central|Steelmen|Joliet|South Suburbs|Southwest Prairie East|4A|#C8102E|#000000|3|historic|2500|none
+bolingbrook|Bolingbrook|Raiders|Bolingbrook|South Suburbs|Southwest Prairie East|4A|#003DA5|#FFC72C|4|modern|3000|none
+# --- Downstate and Other Illinois Programs ---
+normal-community|Normal Community|Ironmen|Normal|Central Illinois|Big 12|4A|#C8102E|#000000|4|modern|2800|none
+normal-west|Normal West|Wildcats|Normal|Central Illinois|Big 12|4A|#00205B|#FFC72C|3|modern|2400|none
+bloomington|Bloomington|Purple Raiders|Bloomington|Central Illinois|Big 12|3A|#582C83|#FFC72C|3|fieldhouse|2600|none
+peoria|Peoria|Lions|Peoria|Central Illinois|Big 12|4A|#C8102E|#00573F|5|fieldhouse|2700|none
+peoria-manual|Peoria Manual|Rams|Peoria|Central Illinois|Big 12|3A|#C8102E|#FFFFFF|4|historic|2400|none
+peoria-richwoods|Peoria Richwoods|Knights|Peoria|Central Illinois|Big 12|3A|#00205B|#C8102E|3|modern|2200|none
+east-peoria|East Peoria|Raiders|East Peoria|Central Illinois|Mid-Illini|3A|#7A0019|#FFC72C|2|modern|2000|none
+metamora|Metamora|Redbirds|Metamora|Central Illinois|Mid-Illini|3A|#C8102E|#000000|3|modern|2400|none
+moline|Moline|Maroons|Moline|Western Illinois|Western Big 6|4A|#7A0019|#FFFFFF|4|historic|5300|none
+rock-island|Rock Island|Rocks|Rock Island|Western Illinois|Western Big 6|4A|#C8102E|#000000|4|fieldhouse|3500|none
+quincy|Quincy|Blue Devils|Quincy|Western Illinois|Western Big 6|4A|#003DA5|#FFFFFF|4|historic|3500|none
+champaign-central|Champaign Central|Maroons|Champaign|Central Illinois|Big 12|3A|#7A0019|#FFFFFF|3|historic|2400|none
+champaign-centennial|Champaign Centennial|Chargers|Champaign|Central Illinois|Big 12|3A|#00573F|#FFC72C|2|modern|2000|none
+springfield|Springfield|Senators|Springfield|Central Illinois|Central State Eight|3A|#00573F|#FFFFFF|3|historic|2200|none
+springfield-southeast|Springfield Southeast|Spartans|Springfield|Central Illinois|Central State Eight|3A|#C8102E|#000000|3|modern|2200|none
+decatur-macarthur|Decatur MacArthur|Generals|Decatur|Central Illinois|Big 12|3A|#003DA5|#C8102E|3|modern|2200|none
+edwardsville|Edwardsville|Tigers|Edwardsville|Metro East|Southwestern|4A|#E35205|#000000|4|modern|3000|none
+belleville-east|Belleville East|Lancers|Belleville|Metro East|Southwestern|4A|#003DA5|#E35205|3|modern|2400|none
+belleville-west|Belleville West|Maroons|Belleville|Metro East|Southwestern|4A|#7A0019|#FFFFFF|4|modern|2400|none
+east-st-louis|East St. Louis|Flyers|East St. Louis|Metro East|Southwestern|3A|#E35205|#003DA5|4|fieldhouse|2800|none
+collinsville|Collinsville|Kahoks|Collinsville|Metro East|Southwestern|4A|#C8102E|#000000|3|historic|4000|none
+ofallon|O'Fallon|Panthers|O'Fallon|Metro East|Southwestern|4A|#582C83|#FFC72C|3|modern|2600|none
+rockford-auburn|Rockford Auburn|Knights|Rockford|Northern Illinois|NIC-10|4A|#00205B|#C8102E|3|modern|2200|none
+rockford-east|Rockford East|E-Rabs|Rockford|Northern Illinois|NIC-10|4A|#C8102E|#000000|3|modern|2200|none
+dekalb|DeKalb|Barbs|DeKalb|Northern Illinois|DuPage Valley|4A|#582C83|#FFC72C|3|modern|2400|none
+kaneland|Kaneland|Knights|Maple Park|Northern Illinois|Interstate 8|3A|#C8102E|#000000|2|modern|1800|none
+geneva|Geneva|Vikings|Geneva|Northern Illinois|DuKane|4A|#582C83|#FFC72C|3|modern|2200|none
+batavia|Batavia|Bulldogs|Batavia|Northern Illinois|DuKane|4A|#C8102E|#000000|3|modern|2200|none
+st-charles-east|St. Charles East|Fighting Saints|St. Charles|Northern Illinois|DuKane|4A|#7A0019|#FFC72C|2|modern|2300|none
+st-charles-north|St. Charles North|North Stars|St. Charles|Northern Illinois|DuKane|4A|#00205B|#00843D|3|modern|2300|none
+# --- Additional programs (not on the priority list) so all four classes can field a bracket ---
+pontiac|Pontiac|Indians|Pontiac|Central Illinois|Illini Prairie|3A|#C8102E|#000000|3|historic|2600|none
+peoria-notre-dame|Peoria Notre Dame|Irish|Peoria|Central Illinois|Big 12|3A|#00573F|#FFC72C|3|catholic|1800|none
+rochester|Rochester|Rockets|Rochester|Central Illinois|Central State Eight|3A|#C8102E|#FFFFFF|3|modern|2000|none
+sacred-heart-griffin|Sacred Heart-Griffin|Cyclones|Springfield|Central Illinois|Central State Eight|3A|#00573F|#FFC72C|3|catholic|1500|none
+danville|Danville|Vikings|Danville|Central Illinois|Big 12|3A|#C8102E|#000000|3|fieldhouse|3000|none
+urbana|Urbana|Tigers|Urbana|Central Illinois|Big 12|3A|#E35205|#000000|2|modern|1800|none
+mahomet-seymour|Mahomet-Seymour|Bulldogs|Mahomet|Central Illinois|Apollo|3A|#C8102E|#FFFFFF|2|modern|2000|none
+teutopolis|Teutopolis|Wooden Shoes|Teutopolis|Southern Illinois|National Trail|2A|#00573F|#FFFFFF|4|rural|2000|none
+pinckneyville|Pinckneyville|Panthers|Pinckneyville|Southern Illinois|Cahokia|2A|#00205B|#FFC72C|4|historic|2200|none
+nashville|Nashville|Hornets|Nashville|Southern Illinois|Cahokia|2A|#00205B|#C8102E|3|rural|1500|none
+breese-central|Breese Central|Cougars|Breese|Southern Illinois|Cahokia|2A|#00205B|#FFC72C|3|rural|1600|none
+breese-mater-dei|Breese Mater Dei|Knights|Breese|Southern Illinois|South Central|2A|#00573F|#FFC72C|3|catholic|1400|none
+monticello|Monticello|Sages|Monticello|Central Illinois|Illini Prairie|2A|#C8102E|#000000|3|rural|1600|none
+pleasant-plains|Pleasant Plains|Cardinals|Pleasant Plains|Central Illinois|Sangamo|2A|#C8102E|#FFFFFF|2|rural|1300|none
+byron|Byron|Tigers|Byron|Northern Illinois|Big Northern|2A|#E35205|#000000|2|rural|1400|none
+rockridge|Rockridge|Rockets|Taylor Ridge|Western Illinois|Three Rivers|2A|#C8102E|#003DA5|2|rural|1400|none
+paris|Paris|Tigers|Paris|Southern Illinois|Little Illini|2A|#E35205|#000000|3|rural|1800|none
+robinson|Robinson|Maroons|Robinson|Southern Illinois|Little Illini|2A|#7A0019|#FFFFFF|3|rural|1600|none
+effingham-st-anthony|Effingham St. Anthony|Bulldogs|Effingham|Southern Illinois|National Trail|1A|#00205B|#FFC72C|3|catholic|1000|none
+okawville|Okawville|Rockets|Okawville|Southern Illinois|Washington County|1A|#C8102E|#000000|3|rural|900|none
+galena|Galena|Pirates|Galena|Northern Illinois|Northwest Upstate Illini|1A|#E35205|#000000|2|rural|900|none
+lena-winslow|Lena-Winslow|Panthers|Lena|Northern Illinois|Northwest Upstate Illini|1A|#582C83|#FFC72C|2|rural|900|none
+scales-mound|Scales Mound|Hornets|Scales Mound|Northern Illinois|Northwest Upstate Illini|1A|#000000|#FFC72C|3|rural|700|none
+seneca|Seneca|Fighting Irish|Seneca|Northern Illinois|Tri-County|1A|#00573F|#FFFFFF|2|rural|900|none
+princeville|Princeville|Princes|Princeville|Central Illinois|Prairieland|1A|#C8102E|#FFFFFF|2|rural|900|none
+illini-bluffs|Illini Bluffs|Tigers|Glasford|Central Illinois|Prairieland|1A|#E35205|#000000|2|rural|900|none
+annawan|Annawan|Braves|Annawan|Western Illinois|Lincoln Trail|1A|#C8102E|#FFFFFF|2|rural|800|none
+cissna-park|Cissna Park|Timberwolves|Cissna Park|Central Illinois|Vermilion Valley|1A|#00205B|#B1B3B3|3|rural|800|none
+madison|Madison|Trojans|Madison|Metro East|Prairie State|1A|#C8102E|#000000|3|rural|900|none
+yorkville-christian|Yorkville Christian|Mustangs|Yorkville|Northern Illinois|Independent|1A|#002D72|#FFFFFF|3|catholic|700|none

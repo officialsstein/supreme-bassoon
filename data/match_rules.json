@@ -1,0 +1,120 @@
+{
+ "default": "ihsa-2026-27",
+ "rulesets": [
+  {
+   "id": "ihsa-2026-27",
+   "name": "IHSA 2026-27 (NFHS + IHSA shot clock)",
+   "period_minutes": 8,
+   "periods": 4,
+   "ot_minutes": 4,
+   "shot_clock": 35,
+   "shot_clock_foul_reset": 35,
+   "shot_clock_off_reb_reset": 35,
+   "bonus_mode": "nfhs2023",
+   "bonus_at": 5,
+   "double_bonus_at": 0,
+   "foul_out": 5,
+   "timeouts": {
+    "full": 3,
+    "thirty": 2,
+    "per_overtime": 1
+   },
+   "mercy": {
+    "enabled": true,
+    "from_period": 4,
+    "diff": 30
+   },
+   "three_point_radius_ft": 19.75,
+   "notes": "35-second shot clock is required for IHSA varsity starting 2026-27. Bonus: 2 free throws from the 5th team foul each quarter; team fouls reset every quarter (NFHS 2023-24). Running clock in the 4th quarter at 30+ points (IHSA mercy rule, 5-5-3 adoption). Overtime 4 minutes (NFHS). Timeout allotment per older NFHS text; confirm against the current rule book.",
+   "sources": [
+    "https://www.ihsa.org/documents/bk/Current/2023-24 Adopted Shot Clock Rule.pdf",
+    "https://www.shawlocal.com/high-school-sports/2026/06/18/ihsa-finalizes-plans-to-introduce-shot-clock-for-2026-27-basketball-seasons/",
+    "https://nfhs.org/resources/sports/basketball-rules-changes-2023-24",
+    "https://ihsa.org/Portals/0/Rule%20Adoptions%202024-25.pdf"
+   ]
+  },
+  {
+   "id": "ihsa-2023-24",
+   "name": "IHSA 2023-24 (no shot clock in most games)",
+   "period_minutes": 8,
+   "periods": 4,
+   "ot_minutes": 4,
+   "shot_clock": 0,
+   "shot_clock_foul_reset": 0,
+   "shot_clock_off_reb_reset": 0,
+   "bonus_mode": "nfhs2023",
+   "bonus_at": 5,
+   "double_bonus_at": 0,
+   "foul_out": 5,
+   "timeouts": {
+    "full": 3,
+    "thirty": 2,
+    "per_overtime": 1
+   },
+   "mercy": {
+    "enabled": true,
+    "from_period": 4,
+    "diff": 30
+   },
+   "three_point_radius_ft": 19.75,
+   "notes": "Before the mandate, the shot clock was only used at approved events. Bonus per NFHS 2023-24.",
+   "sources": [
+    "https://nfhs.org/resources/sports/basketball-rules-changes-2023-24"
+   ]
+  },
+  {
+   "id": "historic-one-and-one",
+   "name": "Historical (pre-2023 one-and-one, no shot clock)",
+   "period_minutes": 8,
+   "periods": 4,
+   "ot_minutes": 3,
+   "shot_clock": 0,
+   "shot_clock_foul_reset": 0,
+   "shot_clock_off_reb_reset": 0,
+   "bonus_mode": "oneAndOne",
+   "bonus_at": 7,
+   "double_bonus_at": 10,
+   "foul_out": 5,
+   "timeouts": {
+    "full": 3,
+    "thirty": 2,
+    "per_overtime": 1
+   },
+   "mercy": {
+    "enabled": false,
+    "from_period": 4,
+    "diff": 30
+   },
+   "three_point_radius_ft": 19.75,
+   "notes": "Team fouls per half: one-and-one from the 7th, two shots from the 10th. Overtime length for this preset is an approximation — set it to match the season you are recreating.",
+   "sources": []
+  },
+  {
+   "id": "exhibition-quick",
+   "name": "Exhibition (4-minute quarters)",
+   "period_minutes": 4,
+   "periods": 4,
+   "ot_minutes": 2,
+   "shot_clock": 35,
+   "shot_clock_foul_reset": 35,
+   "shot_clock_off_reb_reset": 35,
+   "bonus_mode": "nfhs2023",
+   "bonus_at": 5,
+   "double_bonus_at": 0,
+   "foul_out": 5,
+   "timeouts": {
+    "full": 3,
+    "thirty": 2,
+    "per_overtime": 1
+   },
+   "mercy": {
+    "enabled": false,
+    "from_period": 4,
+    "diff": 30
+   },
+   "three_point_radius_ft": 19.75,
+   "notes": "Not an IHSA ruleset: a shorter game for quick play.",
+   "sources": []
+  }
+ ]
+}

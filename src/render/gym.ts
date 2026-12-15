@@ -1,0 +1,329 @@
+// Gym generator. Each venue archetype has its own proportions, bleachers, walls, ceiling,
+// basket supports, scoreboard and lighting, and capacity drives bleacher rows, so a 700-seat
+// rural gym and a 3,000-seat fieldhouse are different rooms, not a recoloured arena.
+// Venue details are approximations (docs/data-verification.md lists what is verified).
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { School, VenueArchetype } from '../data/db';
+import { COURT } from '../match/court';
+import { ScoreboardFace, ShotClockFace, bannerTexture, floorTexture, onColor, shade, signTexture } from './textures';
+
+/** Physical layout of a gym archetype (feet). */
+export interface GymSpec {
+  archetype: VenueArchetype;
+  sideMargin: number; endMargin: number; ceiling: number;
+  bleacherSides: 'both' | 'near' | 'far';
+  endBleachers: boolean; balcony: boolean; stage: boolean; windows: boolean;
+  wall: string; wallKind: 'brick' | 'block' | 'panel' | 'wood';
+  seat: 'wood' | 'plastic';
+  basket: 'stanchion' | 'ceiling' | 'wall';
+  scoreboard: 'center' | 'wall';
+  lights: 'led' | 'highbay' | 'cage';
+  wood: string; lanePaint: boolean; borderPaint: boolean;
+  reverb: number; // acoustic size 0..1
+}
+
+const SPECS: Record<VenueArchetype, Omit<GymSpec, 'archetype' | 'bleacherSides' | 'endBleachers'>> = {
+  historic: { sideMargin: 9, endMargin: 10, ceiling: 34, balcony: true, stage: false, windows: true, wall: '#8a4b38', wallKind: 'brick', seat: 'wood', basket: 'ceiling', scoreboard: 'wall', lights: 'highbay', wood: '#c9935a', lanePaint: true, borderPaint: false, reverb: 0.75 },
+  fieldhouse: { sideMargin: 10, endMargin: 12, ceiling: 42, balcony: false, stage: false, windows: true, wall: '#bfb7a8', wallKind: 'block', seat: 'wood', basket: 'ceiling', scoreboard: 'center', lights: 'highbay', wood: '#d2a36a', lanePaint: true, borderPaint: false, reverb: 0.9 },
+  modern: { sideMargin: 10, endMargin: 11, ceiling: 36, balcony: false, stage: false, windows: false, wall: '#d9d9de', wallKind: 'panel', seat: 'plastic', basket: 'ceiling', scoreboard: 'wall', lights: 'led', wood: '#dcb27c', lanePaint: true, borderPaint: true, reverb: 0.6 },
+  city: { sideMargin: 7, endMargin: 6, ceiling: 26, balcony: false, stage: false, windows: true, wall: '#c8c3b0', wallKind: 'block', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'cage', wood: '#b9864f', lanePaint: true, borderPaint: false, reverb: 0.85 },
+  catholic: { sideMargin: 8, endMargin: 8, ceiling: 30, balcony: false, stage: true, windows: true, wall: '#b8a98d', wallKind: 'brick', seat: 'wood', basket: 'ceiling', scoreboard: 'wall', lights: 'highbay', wood: '#c4935c', lanePaint: true, borderPaint: false, reverb: 0.8 },
+  rural: { sideMargin: 7, endMargin: 7, ceiling: 25, balcony: false, stage: true, windows: true, wall: '#e1d6bd', wallKind: 'block', seat: 'wood', basket: 'wall', scoreboard: 'wall', lights: 'highbay', wood: '#cf9f63', lanePaint: false, borderPaint: false, reverb: 0.7 },
+};
+
+/** Builds the spec for a school's venue. */
+export function gymSpec(s: School): GymSpec {
+  const a = s.venue.archetype, base = SPECS[a];
+  const cap = s.venue.capacity;
+  return {
+    ...base, archetype: a,
+    bleacherSides: cap < 1100 ? 'near' : 'both',
+    endBleachers: cap > 2600 && a !== 'city',
+    ceiling: base.ceiling + Math.max(0, (cap - 2500) / 400),
+  };
+}
+
+/** A seat in the crowd: position, facing and section tag. */
+export interface Seat { x: number; y: number; z: number; face: number; section: 'student' | 'home' | 'away' | 'family' | 'band'; row: number }
+
+/** Everything the renderer needs from the built gym. */
+export interface GymBuild {
+  group: THREE.Group; spec: GymSpec; seats: Seat[];
+  scoreboard: ScoreboardFace; shotClocks: ShotClockFace[]; nets: THREE.Mesh[];
+  bounds: { minX: number; maxX: number; minZ: number; maxZ: number; maxY: number };
+  lights: THREE.Light[]; floorMat: THREE.MeshStandardMaterial;
+  /** Top of the near bleachers (y) and their back edge (|z|), for camera placement. */
+  stands: { top: number; back: number };
+}
+
+/**
+ * Builds a complete gym for the home school.
+ * @example const gym = buildGym(school('glenbard-west'), 2, []); scene.add(gym.group);
+ */
+export function buildGym(s: School, quality: number, extraBanners: string[][]): GymBuild {
+  const spec = gymSpec(s);
+  const g = new THREE.Group();
+  const P = s.colors.primary, S2 = s.colors.secondary;
+  const halfL = COURT.halfLen + spec.endMargin, halfW = COURT.halfWid + spec.sideMargin;
+  const rowsBySide = (spec.bleacherSides === 'both' ? 2 : 1) + (spec.endBleachers ? 0.8 : 0);
+  const perRow = (halfL * 2 - 10) / 1.75;
+  const rows = Math.max(5, Math.min(spec.balcony ? 14 : 24, Math.round(s.venue.capacity / (perRow * rowsBySide))));
+  const rise = 0.95, depth = 2.15;
+  const bleachDepth = rows * depth;
+  const roomHalfW = halfW + bleachDepth + 2;
+  const roomHalfL = halfL + (spec.endBleachers ? bleachDepth * 0.7 : 0) + (spec.stage ? 14 : 3);
+  const H = Math.max(spec.ceiling, rows * rise + 18, 40); // room for a broadcast camera above the stands
+
+  // Floor (court + apron, textured) and surrounding floor.
+  const floorMat = new THREE.MeshStandardMaterial({
+    map: floorTexture(s, { wood: spec.wood, grain: 1, lanePaint: spec.lanePaint, borderPaint: spec.borderPaint, logoText: `${s.mascot}`, baseline: s.name, sideline: s.city }, quality),
+    roughness: 0.32, metalness: 0.0,
+  });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(COURT.halfLen * 2 + 12, COURT.halfWid * 2 + 12), floorMat);
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
+  const outer = new THREE.Mesh(new THREE.PlaneGeometry(roomHalfL * 2 + 2, roomHalfW * 2 + 2), new THREE.MeshStandardMaterial({ color: shade(spec.wood, -0.25), roughness: 0.6 }));
+  outer.rotation.x = -Math.PI / 2; outer.position.y = -0.02; outer.receiveShadow = true; g.add(outer);
+
+  // Walls.
+  const wallMat = new THREE.MeshStandardMaterial({ color: spec.wall, roughness: 0.9, map: wallTexture(spec), side: THREE.BackSide });
+  const room = new THREE.Mesh(new THREE.BoxGeometry(roomHalfL * 2, H, roomHalfW * 2), wallMat);
+  room.position.y = H / 2 - 0.05; g.add(room);
+  // Wainscot / padding in school colours.
+  const padMat = new THREE.MeshStandardMaterial({ color: P, roughness: 0.8 });
+  for (const sx of [-1, 1]) {
+    const pad = new THREE.Mesh(new THREE.BoxGeometry(0.6, 6, roomHalfW * 2 - 2), padMat);
+    pad.position.set(sx * (roomHalfL - 0.35), 3, 0); g.add(pad);
+  }
+  // Windows (high clerestory) for older gyms.
+  if (spec.windows) {
+    const winMat = new THREE.MeshStandardMaterial({ color: '#30425a', emissive: '#1d2a3c', emissiveIntensity: 0.6, roughness: 0.2 });
+    const n = Math.floor(roomHalfL * 2 / 14);
+    for (let i = 0; i < n; i++) for (const sz of [-1, 1]) {
+      const w = new THREE.Mesh(new THREE.PlaneGeometry(spec.archetype === 'historic' ? 6 : 8, spec.archetype === 'historic' ? 9 : 5), winMat);
+      w.position.set(-roomHalfL + 7 + i * 14, H - 7, sz * (roomHalfW - 0.1)); w.rotation.y = sz > 0 ? Math.PI : 0; g.add(w);
+    }
+  }
+  // Ceiling: beams / trusses, HVAC ducts, light fixtures.
+  const beamMat = new THREE.MeshStandardMaterial({ color: spec.archetype === 'historic' ? '#5a3d24' : '#6d7178', roughness: 0.7, metalness: spec.archetype === 'historic' ? 0 : 0.4 });
+  const beamGeos: THREE.BufferGeometry[] = [];
+  const beamN = Math.floor(roomHalfL * 2 / 12);
+  for (let i = 0; i <= beamN; i++) {
+    const x = -roomHalfL + i * (roomHalfL * 2 / beamN);
+    const b = new THREE.BoxGeometry(0.8, spec.archetype === 'fieldhouse' ? 4 : 2, roomHalfW * 2); b.translate(x, H - (spec.archetype === 'fieldhouse' ? 2.5 : 1.2), 0); beamGeos.push(b);
+    if (spec.archetype === 'fieldhouse' || spec.archetype === 'modern') {
+      for (let k = -3; k <= 3; k++) { const d = new THREE.BoxGeometry(0.25, 4.5, 0.25); d.rotateX(k % 2 ? 0.6 : -0.6); d.translate(x, H - 3, k * roomHalfW / 3.5); beamGeos.push(d); }
+    }
+  }
+  const beams = new THREE.Mesh(mergeGeometries(beamGeos), beamMat); g.add(beams);
+  const ductMat = new THREE.MeshStandardMaterial({ color: '#9aa1a8', roughness: 0.4, metalness: 0.6 });
+  for (const sz of [-0.55, 0.55]) {
+    const duct = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, roomHalfL * 1.9, 14), ductMat);
+    duct.rotation.z = Math.PI / 2; duct.position.set(0, H - 5.5, sz * roomHalfW); g.add(duct);
+  }
+  // Light fixtures (emissive) in a grid over the court.
+  const fixMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: spec.lights === 'led' ? '#f4f7ff' : '#fff1d6', emissiveIntensity: 2.2 });
+  const fixGeo = spec.lights === 'led' ? new THREE.BoxGeometry(4, 0.3, 1.2) : new THREE.CylinderGeometry(1.1, 1.5, 1.2, 12);
+  const fixGeos: THREE.BufferGeometry[] = [];
+  for (let i = -3; i <= 3; i++) for (let k = -2; k <= 2; k++) { const f = fixGeo.clone(); f.translate(i * 13, H - (spec.archetype === 'fieldhouse' ? 8 : 4), k * 12); fixGeos.push(f); }
+  g.add(new THREE.Mesh(mergeGeometries(fixGeos), fixMat));
+  if (spec.lights === 'cage') {
+    const cage = new THREE.Mesh(mergeGeometries(fixGeos.map(f => f.clone().scale(1.15, 1.4, 1.15))), new THREE.MeshBasicMaterial({ color: '#333', wireframe: true }));
+    g.add(cage);
+  }
+
+  // Lighting: gym light is mostly overhead and even; one shadow-casting key.
+  const lights: THREE.Light[] = [];
+  const hemi = new THREE.HemisphereLight(spec.lights === 'led' ? '#ffffff' : '#fff2dc', shade(spec.wood, -0.4), spec.lights === 'cage' ? 1.25 : 1.5);
+  g.add(hemi); lights.push(hemi);
+  const key = new THREE.DirectionalLight(spec.lights === 'led' ? '#ffffff' : '#ffeed6', spec.lights === 'cage' ? 1.4 : 1.9);
+  key.position.set(8, H + 20, 6); key.target.position.set(0, 0, 0);
+  key.castShadow = quality > 0;
+  key.shadow.mapSize.set(quality >= 2 ? 2048 : 1024, quality >= 2 ? 2048 : 1024);
+  const sc = key.shadow.camera; sc.left = -50; sc.right = 50; sc.top = 32; sc.bottom = -32; sc.near = 5; sc.far = H + 60;
+  key.shadow.bias = -0.0008; key.shadow.normalBias = 0.03;
+  g.add(key); g.add(key.target); lights.push(key);
+  for (const sx of [-1, 1]) { const fill = new THREE.PointLight('#fff4e4', 280, 120, 1.4); fill.position.set(sx * 26, H - 6, 0); g.add(fill); lights.push(fill); }
+
+  // Bleachers and seats.
+  const seats: Seat[] = [];
+  const seatMat = new THREE.MeshStandardMaterial({ color: spec.seat === 'wood' ? '#b98a55' : P, roughness: 0.6 });
+  const riserMat = new THREE.MeshStandardMaterial({ color: '#555b63', roughness: 0.8, metalness: 0.3 });
+  const benchGeos: THREE.BufferGeometry[] = [], riserGeos: THREE.BufferGeometry[] = [];
+  const addRun = (side: number, axis: 'z' | 'x', start: number, nRows: number, from: number, to: number, baseY: number, section: (t: number, row: number) => Seat['section']): void => {
+    for (let r = 0; r < nRows; r++) {
+      const y = baseY + r * rise, off = start + r * depth;
+      const len = to - from;
+      const bench = new THREE.BoxGeometry(axis === 'z' ? len : depth * 0.45, 0.25, axis === 'z' ? depth * 0.45 : len);
+      const riser = new THREE.BoxGeometry(axis === 'z' ? len : depth, y + 0.6, axis === 'z' ? depth : len);
+      if (axis === 'z') { bench.translate((from + to) / 2, y + 1.4, side * (off + depth * 0.35)); riser.translate((from + to) / 2, (y + 0.6) / 2, side * (off + depth * 0.5)); }
+      else { bench.translate(side * (off + depth * 0.35), y + 1.4, (from + to) / 2); riser.translate(side * (off + depth * 0.5), (y + 0.6) / 2, (from + to) / 2); }
+      benchGeos.push(bench); riserGeos.push(riser);
+      for (let t = from + 0.9; t < to - 0.6; t += 1.75) {
+        const tn = (t - from) / len;
+        const p = axis === 'z' ? { x: t, z: side * (off + depth * 0.4) } : { x: side * (off + depth * 0.4), z: t };
+        seats.push({ x: p.x, y: y + 1.5, z: p.z, face: axis === 'z' ? (side > 0 ? Math.PI : 0) : (side > 0 ? -Math.PI / 2 : Math.PI / 2), section: section(tn, r), row: r });
+      }
+    }
+  };
+  const nearStart = halfW + 1.5, farStart = halfW + 1.5;
+  const len = halfL - 2;
+  // Near side (behind the benches, the side the broadcast camera faces): home fans + student section.
+  addRun(-1, 'z', nearStart, rows, -len, len, 0, (t) => (t > 0.66 ? 'student' : t < 0.12 ? 'band' : 'home'));
+  if (spec.bleacherSides === 'both') addRun(1, 'z', farStart, rows, -len, len, 0, (t) => (t < 0.45 ? 'away' : 'family'));
+  if (spec.endBleachers) for (const sx of [-1, 1]) addRun(sx, 'x', halfL + 1.5, Math.round(rows * 0.7), -halfW + 4, halfW - 4, 0, () => (sx > 0 ? 'student' : 'family'));
+  if (spec.balcony) {
+    // Historic gyms: a balcony ring above the main bleachers.
+    const by = rows * rise + 6;
+    for (const sz of [-1, 1]) addRun(sz, 'z', nearStart + bleachDepth - 6, 4, -len, len, by, () => (sz < 0 ? 'student' : 'family'));
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(len * 2, 3, 0.4), new THREE.MeshStandardMaterial({ color: P }));
+    for (const sz of [-1, 1]) { const r = rail.clone(); r.position.set(0, by + 1.4, sz * (nearStart + bleachDepth - 6.3)); g.add(r); }
+  }
+  g.add(new THREE.Mesh(mergeGeometries(benchGeos), seatMat));
+  g.add(new THREE.Mesh(mergeGeometries(riserGeos), riserMat));
+
+  // Stage at one end (Catholic and rural gyms).
+  if (spec.stage) {
+    const stage = new THREE.Mesh(new THREE.BoxGeometry(10, 4, roomHalfW * 1.2), new THREE.MeshStandardMaterial({ color: '#6b4a2f' }));
+    stage.position.set(roomHalfL - 5, 2, 0); g.add(stage);
+    const curtain = new THREE.Mesh(new THREE.PlaneGeometry(roomHalfW * 1.2, 14), new THREE.MeshStandardMaterial({ color: shade(P, -0.35), roughness: 1, side: THREE.DoubleSide }));
+    curtain.position.set(roomHalfL - 7, 11, 0); curtain.rotation.y = -Math.PI / 2; g.add(curtain);
+  }
+
+  // Baskets.
+  const nets: THREE.Mesh[] = [];
+  const shotClocks: ShotClockFace[] = [];
+  for (const dir of [-1, 1]) {
+    const hoopG = buildHoop(dir, spec, H, halfL, roomHalfL, P);
+    g.add(hoopG.group); nets.push(hoopG.net);
+    const scf = new ShotClockFace(); shotClocks.push(scf);
+    const scm = new THREE.Mesh(new THREE.PlaneGeometry(2, 1), new THREE.MeshBasicMaterial({ map: scf.texture }));
+    scm.position.set(dir * (COURT.boardX + 0.5), COURT.boardTop + 1.1, 0); scm.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2; g.add(scm);
+    const scb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.2, 2.2), new THREE.MeshStandardMaterial({ color: '#111' }));
+    scb.position.set(dir * (COURT.boardX + 0.8), COURT.boardTop + 1.1, 0); g.add(scb);
+  }
+
+  // Scoreboard.
+  const board = new ScoreboardFace(s, s);
+  const sbMat = new THREE.MeshBasicMaterial({ map: board.texture });
+  const housing = new THREE.MeshStandardMaterial({ color: '#15171a', roughness: 0.5 });
+  if (spec.scoreboard === 'center') {
+    const cube = new THREE.Group();
+    const box = new THREE.Mesh(new THREE.BoxGeometry(14, 7.5, 14), housing); cube.add(box);
+    for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(13, 6.5), sbMat); f.position.set(Math.sin(i * Math.PI / 2) * 7.05, 0, Math.cos(i * Math.PI / 2) * 7.05); f.rotation.y = i * Math.PI / 2; cube.add(f); }
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(14.2, 1.6, 14.2), new THREE.MeshStandardMaterial({ color: P, emissive: P, emissiveIntensity: 0.3 })); sign.position.y = -4.6; cube.add(sign);
+    cube.position.set(0, H - 10, 0); g.add(cube);
+  } else {
+    for (const sx of [-1, 1]) {
+      const wb = new THREE.Group();
+      const box = new THREE.Mesh(new THREE.BoxGeometry(1, 8.5, 16.5), housing); wb.add(box);
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(16, 8), sbMat); f.position.x = -sx * 0.51; f.rotation.y = sx > 0 ? -Math.PI / 2 : Math.PI / 2; wb.add(f);
+      const top = new THREE.Mesh(new THREE.PlaneGeometry(16, 2.2), new THREE.MeshBasicMaterial({ map: signTexture(`${s.name} ${s.mascot}`, P, onColor(P, S2)) }));
+      top.position.set(-sx * 0.52, 5.4, 0); top.rotation.y = f.rotation.y; wb.add(top);
+      wb.position.set(sx * (roomHalfL - 0.7), Math.min(H - 7, 19), 0); g.add(wb);
+    }
+  }
+
+  // Banners on the side walls high up: real, documented history only + titles won in dynasty.
+  const banners: string[][] = [...documentedBanners(s.id), [s.name.toUpperCase(), s.mascot.toUpperCase(), 'BASKETBALL'], [s.conference.toUpperCase(), 'CONFERENCE', 'MEMBER'], ...extraBanners];
+  banners.forEach((lines, i) => {
+    const sx = i % 2 ? 1 : -1;
+    const bm = new THREE.Mesh(new THREE.PlaneGeometry(5, 7.5), new THREE.MeshStandardMaterial({ map: bannerTexture(lines, i % 3 === 2 ? S2 : P, i % 3 === 2 ? P : onColor(P, S2)), side: THREE.DoubleSide, roughness: 0.9 }));
+    const slot = Math.floor(i / 2);
+    bm.position.set(-roomHalfL * 0.6 + slot * 7.5, H - 12, sx * (roomHalfW - 0.4)); bm.rotation.y = sx > 0 ? Math.PI : 0; g.add(bm);
+  });
+  // Wall lettering above the student section.
+  const word = new THREE.Mesh(new THREE.PlaneGeometry(34, 5), new THREE.MeshBasicMaterial({ map: signTexture(`Home of the ${s.mascot}`, shade(P, -0.15), onColor(P, S2), 1024, 150) }));
+  word.position.set(roomHalfL * 0.35, Math.min(H - 4, rows * rise + 10), -(roomHalfW - 0.15)); g.add(word);
+
+  // Scorer's table and team benches (chairs) on the near sideline.
+  const table = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(14, 2.6, 2.4), new THREE.MeshStandardMaterial({ color: P, roughness: 0.5 }));
+  top.position.y = 1.3; table.add(top);
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 2), new THREE.MeshBasicMaterial({ map: signTexture(s.name, P, onColor(P, S2)) }));
+  front.position.set(0, 1.3, 1.22); table.add(front);
+  table.position.set(0, 0, -COURT.halfWid - 4.2); g.add(table);
+  const chairMat = new THREE.MeshStandardMaterial({ color: '#2a2d33', roughness: 0.6 });
+  const chairGeos: THREE.BufferGeometry[] = [];
+  for (const sx of [-1, 1]) for (let i = 0; i < 12; i++) {
+    const x = sx * (7 + i * 1.7);
+    const seat = new THREE.BoxGeometry(1.4, 0.2, 1.4); seat.translate(x, 1.5, -COURT.halfWid - 2.9); chairGeos.push(seat);
+    const back = new THREE.BoxGeometry(1.4, 1.5, 0.2); back.translate(x, 2.3, -COURT.halfWid - 3.6); chairGeos.push(back);
+  }
+  g.add(new THREE.Mesh(mergeGeometries(chairGeos), chairMat));
+  // Water cooler and towels: the managers' station at each bench end.
+  for (const sx of [-1, 1]) {
+    const cooler = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 1.8, 16), new THREE.MeshStandardMaterial({ color: sx < 0 ? P : '#e05a1c' }));
+    cooler.position.set(sx * 28, 0.9, -COURT.halfWid - 3.2); g.add(cooler);
+  }
+
+  g.traverse(o => { if (o instanceof THREE.Mesh && !(o.material instanceof THREE.MeshBasicMaterial)) { o.receiveShadow = true; } });
+  return {
+    group: g, spec, seats, scoreboard: board, shotClocks, nets,
+    bounds: { minX: -roomHalfL + 1, maxX: roomHalfL - 1, minZ: -roomHalfW + 1, maxZ: roomHalfW - 1, maxY: H - 2 },
+    lights, floorMat, stands: { top: rows * rise + (spec.balcony ? 10 : 1.5), back: halfW + 1.5 + bleachDepth },
+  };
+}
+
+/** Documented, verifiable banner content only (everything else is generic). */
+function documentedBanners(id: string): string[][] {
+  // Glenbard West: 2022 IHSA Class 4A boys basketball state champions (Daily Herald, 2022-03-13).
+  if (id === 'glenbard-west') return [['IHSA STATE', 'CHAMPIONS', 'CLASS 4A', '2022']];
+  return [];
+}
+
+function wallTexture(spec: GymSpec): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = spec.wall; g.fillRect(0, 0, 256, 256);
+  if (spec.wallKind === 'brick' || spec.wallKind === 'block') {
+    const bw = spec.wallKind === 'brick' ? 32 : 64, bh = spec.wallKind === 'brick' ? 12 : 32;
+    g.strokeStyle = spec.wallKind === 'brick' ? 'rgba(220,210,200,0.5)' : 'rgba(0,0,0,0.12)'; g.lineWidth = 2;
+    for (let y = 0; y < 256; y += bh) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); for (let x = (y / bh) % 2 ? bw / 2 : 0; x < 256; x += bw) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + bh); g.stroke(); } }
+    if (spec.wallKind === 'brick') { g.globalAlpha = 0.15; for (let i = 0; i < 300; i++) { g.fillStyle = Math.random() > 0.5 ? '#000' : '#fff'; g.fillRect(Math.random() * 256, Math.random() * 256, 6, 3); } g.globalAlpha = 1; }
+  } else if (spec.wallKind === 'panel') {
+    g.strokeStyle = 'rgba(0,0,0,0.08)'; for (let x = 0; x < 256; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 4); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** Backboard, rim, net and support for one end. */
+function buildHoop(dir: number, spec: GymSpec, H: number, halfL: number, roomHalfL: number, primary: string): { group: THREE.Group; net: THREE.Mesh } {
+  const g = new THREE.Group();
+  // Glass backboard with border and shooter's square.
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.5, 6), new THREE.MeshPhysicalMaterial({ color: '#dfefff', transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0, transmission: 0 }));
+  glass.position.set(dir * (COURT.boardX + 0.06), (COURT.boardBottom + COURT.boardTop) / 2, 0); g.add(glass);
+  const lineMat = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+  const bar = (w: number, h: number, y: number, z: number): void => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.14, h, w), lineMat); m.position.set(dir * (COURT.boardX + 0.06), y, z); g.add(m); };
+  bar(6, 0.17, COURT.boardTop, 0); bar(6, 0.17, COURT.boardBottom, 0); bar(0.17, 3.5, (COURT.boardBottom + COURT.boardTop) / 2, 3); bar(0.17, 3.5, (COURT.boardBottom + COURT.boardTop) / 2, -3);
+  bar(2, 0.12, 11.5, 0); bar(2, 0.12, 10.0, 0); bar(0.12, 1.5, 10.75, 1); bar(0.12, 1.5, 10.75, -1);
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 6.4), new THREE.MeshStandardMaterial({ color: primary })); pad.position.set(dir * (COURT.boardX + 0.15), COURT.boardBottom - 0.3, 0); g.add(pad);
+  // Rim and flange.
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.045, 10, 36), new THREE.MeshStandardMaterial({ color: '#ff5a1f', roughness: 0.4, metalness: 0.5 }));
+  rim.rotation.x = Math.PI / 2; rim.position.set(dir * COURT.rimX, COURT.rimY, 0); rim.castShadow = true; g.add(rim);
+  const flange = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.5), rim.material); flange.position.set(dir * (COURT.boardX - 0.25), COURT.rimY - 0.05, 0); g.add(flange);
+  // Net: tapered open cylinder with a diamond texture.
+  const nc = document.createElement('canvas'); nc.width = 64; nc.height = 64; const ng = nc.getContext('2d')!;
+  ng.strokeStyle = '#ffffff'; ng.lineWidth = 3; for (let i = -64; i < 128; i += 16) { ng.beginPath(); ng.moveTo(i, 0); ng.lineTo(i + 64, 64); ng.stroke(); ng.beginPath(); ng.moveTo(i + 64, 0); ng.lineTo(i, 64); ng.stroke(); }
+  const nt = new THREE.CanvasTexture(nc); nt.wrapS = THREE.RepeatWrapping; nt.repeat.set(6, 2);
+  const net = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.45, 1.5, 18, 4, true), new THREE.MeshStandardMaterial({ map: nt, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, color: '#ffffff' }));
+  net.geometry.translate(0, -0.75, 0);
+  net.position.set(dir * COURT.rimX, COURT.rimY, 0); g.add(net);
+  // Support.
+  const steel = new THREE.MeshStandardMaterial({ color: '#4b5058', roughness: 0.5, metalness: 0.6 });
+  if (spec.basket === 'ceiling') {
+    const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, H - COURT.boardTop, 8), steel);
+    strut.position.set(dir * (COURT.boardX + 1.2), (H + COURT.boardTop) / 2, 0); g.add(strut);
+    for (const sz of [-1, 1]) { const brace = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, H - COURT.boardTop + 2, 6), steel); brace.position.set(dir * (COURT.boardX + 4), (H + COURT.boardTop) / 2, sz * 3); brace.rotation.z = dir * 0.25; g.add(brace); }
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.3, 0.3), steel); frame.position.set(dir * (COURT.boardX + 1.2), COURT.boardTop - 0.4, 0); g.add(frame);
+  } else {
+    // Wall-mounted: a truss from the end wall.
+    const span = roomHalfL - COURT.boardX;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(span, 0.4, 0.4), steel); arm.position.set(dir * (COURT.boardX + span / 2), 11.3, 0); g.add(arm);
+    for (const sz of [-1.5, 1.5]) { const a2 = new THREE.Mesh(new THREE.BoxGeometry(span, 0.25, 0.25), steel); a2.position.set(dir * (COURT.boardX + span / 2), 9.6, sz); g.add(a2); }
+    const wp = new THREE.Mesh(new THREE.BoxGeometry(0.8, 8, 6), new THREE.MeshStandardMaterial({ color: primary })); wp.position.set(dir * (roomHalfL - 0.4), 4, 0); g.add(wp);
+  }
+  void halfL;
+  return { group: g, net };
+}

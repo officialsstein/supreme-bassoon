@@ -1,0 +1,126 @@
+{
+ "_doc": "Every gameplay tuning value. Units: feet, seconds, ft/s. Edit and rebuild; no code change needed.",
+ "physics": {
+  "gravity": 32.17,
+  "ball_radius": 0.39,
+  "rim_radius": 0.75,
+  "rim_tube": 0.035,
+  "rim_height": 10,
+  "floor_restitution": 0.78,
+  "rim_restitution": 0.55,
+  "board_restitution": 0.62,
+  "floor_friction": 0.985,
+  "substeps": 4
+ },
+ "movement": {
+  "max_sprint": [
+   17.5,
+   23.5
+  ],
+  "max_run": [
+   12,
+   15.5
+  ],
+  "accel": [
+   16,
+   28
+  ],
+  "decel_mul": 1.35,
+  "slide_mul": 0.62,
+  "backpedal_mul": 0.7,
+  "dribble_mul": 0.9,
+  "turn_rate": 9,
+  "body_radius": 1.05,
+  "fatigue_drain_sprint": 0.0045,
+  "fatigue_drain_run": 0.0019,
+  "fatigue_drain_idle": 0.0006,
+  "fatigue_recover_bench": 0.007
+ },
+ "shooting": {
+  "_doc": "Base make probability by distance band before ratings, contest, timing, fatigue.",
+  "layup": 0.62,
+  "dunk": 0.92,
+  "close": 0.5,
+  "mid": 0.4,
+  "long2": 0.36,
+  "three": 0.33,
+  "ft": 0.68,
+  "rating_weight": 0.55,
+  "contest_max": 0.45,
+  "moving_penalty": 0.08,
+  "fatigue_penalty": 0.12,
+  "timing_window": 0.085,
+  "meter_rise_time": 0.52,
+  "make_offset": [
+   0,
+   0.26
+  ],
+  "miss_offset": [
+   0.62,
+   1.35
+  ]
+ },
+ "fouls": {
+  "shooting_foul_base": 0.045,
+  "reach_foul_base": 0.22,
+  "block_charge_base": 0.1,
+  "loose_ball_foul": 0.015
+ },
+ "turnovers": {
+  "steal_success_base": 0.1,
+  "travel_pressure_base": 0.0011,
+  "intercept_reach": 2.2
+ },
+ "difficulty": {
+  "rookie": {
+   "reaction": 0.55,
+   "decision": 0.45,
+   "discipline": 0.45,
+   "execution": 0.8,
+   "user_shot_bonus": 0.08
+  },
+  "jv": {
+   "reaction": 0.45,
+   "decision": 0.58,
+   "discipline": 0.55,
+   "execution": 0.88,
+   "user_shot_bonus": 0.04
+  },
+  "varsity": {
+   "reaction": 0.36,
+   "decision": 0.7,
+   "discipline": 0.68,
+   "execution": 0.95,
+   "user_shot_bonus": 0
+  },
+  "all_conference": {
+   "reaction": 0.3,
+   "decision": 0.8,
+   "discipline": 0.76,
+   "execution": 1,
+   "user_shot_bonus": -0.02
+  },
+  "all_state": {
+   "reaction": 0.24,
+   "decision": 0.88,
+   "discipline": 0.84,
+   "execution": 1,
+   "user_shot_bonus": -0.04
+  },
+  "simulation": {
+   "reaction": 0.22,
+   "decision": 0.92,
+   "discipline": 0.88,
+   "execution": 1,
+   "user_shot_bonus": -0.05
+  }
+ },
+ "sliders": {
+  "shooting": 50,
+  "fouls": 50,
+  "turnovers": 50,
+  "fatigue": 50,
+  "speed": 50,
+  "pressure": 50
+ }
+}
