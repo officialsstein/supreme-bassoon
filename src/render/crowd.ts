@@ -87,7 +87,7 @@ export class Crowd {
       else shirt = casual[Math.floor(rng() * casual.length)];
       shirts.push(shirt);
     }
-    this.look = lib && density > 0 ? 'people' : 'figures';
+    this.look = lib ? 'people' : 'figures'; // low density thins the people, it does not swap them for figures
     if (this.look === 'people') this.buildPeople(lib!, shirts, theme, home, away, rng);
     else this.buildFigures(shirts, rng);
     this.update(0, 0);

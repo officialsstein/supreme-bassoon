@@ -5,6 +5,7 @@ import { GameAudio } from '../audio/audio';
 import { Announcer } from '../audio/announcer';
 import { Commentary, type PregameCtx } from '../audio/commentary';
 import { Input } from '../input/input';
+import { TouchControls, isTouchDevice } from '../input/touch';
 import { Match } from '../match/engine';
 import { quickConfig } from '../match/setup';
 import type { MatchConfig } from '../match/types';
@@ -54,10 +55,26 @@ export class App {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
     document.body.append(this.ui);
+    // Portrait prompt (CSS shows it only on touch screens, in a match, held upright).
+    const rot = h('div', { class: 'rotate', 'aria-live': 'polite' }, h('div', { class: 'phone' }), h('b', null, 'Turn your phone sideways'), h('span', null, 'Illinois Hardwood 27 plays in landscape.'));
+    document.body.append(rot);
     addEventListener('resize', () => this.fit());
     addEventListener('pointerdown', () => this.startAudio(), { once: false });
     addEventListener('keydown', () => this.startAudio());
     this.applySettings();
+  }
+
+  /** True when on-screen touch controls should be used. */
+  touchOn(): boolean { const t = this.settings.touchControls; return t === 'on' || (t === 'auto' && isTouchDevice()); }
+
+  /** On phones: fullscreen + landscape lock when a game starts (needs the tap that started it). */
+  private enterMobileMode(): void {
+    if (!this.touchOn() || !this.settings.autoFullscreen || manual) return;
+    const de = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+    try {
+      const p = document.fullscreenElement ? Promise.resolve() : de.requestFullscreen ? de.requestFullscreen({ navigationUI: 'hide' }) : (de.webkitRequestFullscreen?.(), Promise.resolve());
+      void p.then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> }).lock?.('landscape')).catch(() => { /* iOS Safari: no lock; the rotate prompt covers it */ });
+    } catch { /* optional */ }
   }
 
   /** Starts WebAudio on the first gesture (browser rule). */
@@ -70,7 +87,9 @@ export class App {
   /** Applies graphics/audio settings. */
   applySettings(): void {
     const s = this.settings;
-    this.renderer.setPixelRatio(Math.min(2, (devicePixelRatio || 1) * s.resolutionScale));
+    // Phones report DPR 3+; past ~1.6 the cost outruns what the eye sees on a small screen.
+    this.renderer.setPixelRatio(Math.min(isTouchDevice() ? 1.6 : 2, (devicePixelRatio || 1) * s.resolutionScale));
+    document.body.classList.toggle('touch', this.touchOn());
     this.renderer.shadowMap.enabled = s.shadows;
     this.audio.settings = s.audio; this.audio.apply();
     document.documentElement.style.fontSize = `${Math.round(16 * (s.textScale ?? 1))}px`;
@@ -115,6 +134,7 @@ export class App {
     this.ui.replaceChildren();
     this.beginMatch(cfg, opts);
     this.startAudio();
+    this.enterMobileMode();
     if (this.hud && this.com) {
       const venue = cfg.neutral ? 'State Finals · Champaign, IL' : `${cfg.home.school.venue.name} · ${cfg.home.school.city}, IL`;
       this.hud.lowerThird(`${cfg.away.school.name} at ${cfg.home.school.name}`, `${venue}${cfg.neutral ? '' : ` · Class ${cfg.home.school.classification}`}${opts.label ? ` · ${opts.label}` : ''}`, 6);
@@ -135,6 +155,16 @@ export class App {
       this.hud = new Hud(m, s.showHint, s.hudStyle); document.body.append(this.hud.root);
       this.hud.debug.classList.toggle('hidden', !s.showDebug);
       this.com = new Commentary(m);
+      document.body.classList.add('in-match');
+      if (this.touchOn()) {
+        const tc = new TouchControls(this.settings.touch, a => {
+          if (a === 'pause') this.setPaused(!this.paused);
+          else this.input.press(a === 'camera' ? this.input.bindings.keys.camera[0] : a === 'replay' ? this.input.bindings.keys.replay[0] : this.input.bindings.keys.timeout[0]);
+        });
+        if (cfg.home.control !== 'user' && cfg.away.control !== 'user') tc.root.classList.add('watch'); // spectating: system buttons only
+        document.body.append(tc.root);
+        this.input.touch = tc;
+      }
     }
     this.paused = false; this.acc = 0;
     m.step(STEP);
@@ -144,6 +174,8 @@ export class App {
   endMatch(): void {
     this.view?.dispose(); this.view = null;
     this.hud?.root.remove(); this.hud = null; this.com = null;
+    this.input.touch?.dispose(); this.input.touch = null;
+    document.body.classList.remove('in-match');
     this.pauseEl?.remove(); this.pauseEl = null;
     this.match = null; this.matchOpts = null; this.paused = false;
     this.announcer.cancel();
@@ -153,6 +185,7 @@ export class App {
   setPaused(p: boolean): void {
     if (!this.match || this.matchOpts?.attract || this.match.phase === 'final') return;
     this.paused = p; this.audio.setPaused(p);
+    this.input.touch?.show(!p);
     this.pauseEl?.remove(); this.pauseEl = null;
     this.hud?.root.classList.toggle('hidden', p);
     if (p && this.pauseScreen) { this.pauseEl = this.pauseScreen(this); this.ui.append(this.pauseEl); }
@@ -174,6 +207,8 @@ export class App {
     if (this.scene !== 'match' || this.paused) this.menuNav(poll);
     if (!m || !this.view) return;
     if (this.scene === 'match' && poll.edge('pause')) this.setPaused(!this.paused);
+    // Phone turned upright mid-game: pause behind the rotate prompt instead of playing blind.
+    if (this.scene === 'match' && !this.paused && this.input.touch && innerHeight > innerWidth * 1.1 && m.cfg.home.control + m.cfg.away.control !== 'cpucpu') this.setPaused(true);
     if (this.scene === 'match' && !this.paused && poll.edge('camera')) {
       const i = CAM_MODES.findIndex(c => c.id === this.view!.cam.mode);
       this.view.cam.mode = CAM_MODES[(i + 1) % (CAM_MODES.length - 1)].id; // free cam only via settings
@@ -182,11 +217,13 @@ export class App {
     if (this.scene === 'match' && !this.paused && poll.edge('replay')) {
       if (this.view.replay.active) this.view.stopReplay(); else if (this.view.startReplay(6)) this.hud?.setReplay(true);
     }
+    this.input.touch?.show(!this.paused && !this.view.replay.active && m.phase !== 'final');
     if (this.paused || this.view.replay.active) return;
     // User input to the engine.
     for (const t of m.teams) {
       if (t.setup.control !== 'user' || this.scene !== 'match') continue;
       const offense = m.poss === t.idx || (m.pending.kind === 'ft' && m.pending.team === t.idx);
+      this.input.touch?.setOffense(offense);
       m.inputs[t.idx] = this.input.toUser(poll, this.view.cam.yaw(), offense);
     }
     const steps = this.matchOpts?.attract ? 1 : Math.max(1, Math.round(this.speed));

@@ -73,19 +73,37 @@ export interface Settings {
   textScale: number; colorblind: boolean; reduceMotion: boolean; gameSpeed: number; showHint: boolean;
   /** In-game graphics package: TV broadcast, or a local high-school livestream look. */
   hudStyle: 'tv' | 'stream';
+  /** On-screen touch controls: automatic on touch screens, always, or never. */
+  touchControls: 'auto' | 'on' | 'off';
+  /** Touch control size (0.8-1.4), opacity (0.3-1), vibration, mirrored layout. */
+  touch: { size: number; opacity: number; haptics: boolean; leftHanded: boolean };
+  /** On phones: go fullscreen and lock landscape when a game starts (where the browser allows). */
+  autoFullscreen: boolean;
 }
-export const defaultSettings = (): Settings => ({
+/** True on a phone or tablet (finger as the main pointer). */
+export function mobileDevice(): boolean {
+  return typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+}
+
+/** Defaults; phones and tablets start on lighter graphics (no shadows, fewer fans, 80% buffer). */
+export const defaultSettings = (mobile = mobileDevice()): Settings => ({
+  ...baseSettings(),
+  ...(mobile ? { shadows: false, crowdDensity: 0 as const, resolutionScale: 0.8, showHint: false, camZoom: 0.9 } : {}),
+});
+
+const baseSettings = (): Settings => ({
   quality: 1, shadows: true, crowdDensity: 1, resolutionScale: 1, fpsCap: 60, showNames: false,
   camera: 'broadcast', camZoom: 1, camHeight: 1,
   difficulty: 'varsity', periodMinutes: 8, shotMeter: true, autoSubs: true, showDebug: false,
   audio: defaultAudio(), sliders: {}, autosave: true,
   textScale: 1, colorblind: false, reduceMotion: false, gameSpeed: 1, showHint: true, hudStyle: 'tv',
+  touchControls: 'auto', touch: { size: 1, opacity: 0.7, haptics: true, leftHanded: false }, autoFullscreen: true,
 });
 
 /** Loads settings, filling in new defaults. */
 export function loadSettings(): Settings {
   const d = defaultSettings();
-  try { const raw = localStorage.getItem('ih27.settings'); if (!raw) return d; const s = JSON.parse(raw) as Partial<Settings>; return { ...d, ...s, audio: { ...d.audio, ...(s.audio ?? {}) } }; } catch { return d; }
+  try { const raw = localStorage.getItem('ih27.settings'); if (!raw) return d; const s = JSON.parse(raw) as Partial<Settings>; return { ...d, ...s, audio: { ...d.audio, ...(s.audio ?? {}) }, touch: { ...d.touch, ...(s.touch ?? {}) } }; } catch { return d; }
 }
 /** Saves settings. */
 export function saveSettings(s: Settings): void { try { localStorage.setItem('ih27.settings', JSON.stringify(s)); } catch { /* ignore */ } }

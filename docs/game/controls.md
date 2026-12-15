@@ -24,6 +24,26 @@ mapping. Press any button once so the browser detects the controller.
 | Instant replay (last 6 s) | V | (bindable) |
 | Pause menu: subs, strategy, box score, camera, audio | Esc or P | Menu / Options |
 
+## Touch screens (phones and tablets)
+
+On-screen controls appear automatically on touch screens (Settings → Controls → Touch screen:
+automatic, always or never; button size, opacity, vibration, left-handed layout). Play in
+landscape: held upright, the game pauses behind a "turn your phone sideways" prompt.
+
+| Action | Touch |
+|---|---|
+| Move | Drag anywhere on the left half of the screen: the stick appears under your thumb |
+| Sprint | Push the stick to its rim (the ring lights up) |
+| Shoot / Block | Big button, bottom right: hold, let go at the top of the meter |
+| Pass / Switch | Button left of Shoot |
+| Bounce pass / Steal | Button above Pass |
+| Lob | Button above Shoot (Sprint on defence) |
+| Dribble move | Move + stick direction |
+| Pick-and-roll | PnR |
+| Pause, camera, replay, timeout | Small buttons, top right |
+
+On defence the labels change to Block, Switch and Steal. Menus are tapped like any web page.
+
 **Shot meter.** A bar appears beside your shooter. Release inside the green band for the best
 chance. The result shows Excellent, Good, Early or Late. Turn the meter off in Play Now or
 Settings; the timing still counts.

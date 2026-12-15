@@ -141,3 +141,87 @@ body.rm .lower3 { animation: none; }
 #hud.stream .scorebug .sc { font-size: 15px; padding: 2px 10px; }
 #hud.stream .pulse { left: 14px; top: 150px; bottom: auto; transform: none; }
 #hud.stream .pulse .bar { width: 140px; }
+
+/* ------------------------------------------------------------------ touch & mobile
+   Touch controls (src/input/touch.ts), the portrait prompt, notch-safe insets, and layouts for
+   small landscape screens (phones are ~650-930 x 360-430 CSS px). */
+html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+#game { touch-action: none; }
+body.touch, body.touch * { -webkit-tap-highlight-color: transparent; }
+.tctl { position: fixed; inset: 0; z-index: 5; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; opacity: var(--to, 0.7); }
+.tctl .tzone { position: absolute; left: 0; top: 18%; bottom: 0; width: 48%; pointer-events: auto; touch-action: none; }
+.tctl .tstick { position: absolute; left: calc(env(safe-area-inset-left, 0px) + 96px * var(--ts, 1)); top: calc(100% - 96px * var(--ts, 1) - env(safe-area-inset-bottom, 0px)); width: calc(112px * var(--ts, 1)); height: calc(112px * var(--ts, 1)); margin: calc(-56px * var(--ts, 1)) 0 0 calc(-56px * var(--ts, 1));
+  border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(0,0,0,0.25); opacity: 0.55; transition: opacity 0.15s; }
+.tctl .tstick.on { opacity: 1; transition: none; }
+.tctl .tstick.sprint { border-color: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.tctl .tknob { position: absolute; left: 50%; top: 50%; width: 46%; height: 46%; margin: -23% 0 0 -23%; border-radius: 50%; background: rgba(255,255,255,0.8); box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.tctl .tcluster { position: absolute; right: calc(env(safe-area-inset-right, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); width: calc(250px * var(--ts, 1)); height: calc(210px * var(--ts, 1)); }
+.tctl .tbtn { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%; pointer-events: auto; touch-action: none;
+  font: 800 calc(12px * var(--ts, 1))/1 inherit; font-family: inherit; text-transform: uppercase; letter-spacing: 0.04em; color: #fff;
+  background: rgba(20,24,31,0.72); border: 2px solid rgba(255,255,255,0.55); box-shadow: 0 3px 8px rgba(0,0,0,0.45); width: calc(58px * var(--ts, 1)); height: calc(58px * var(--ts, 1)); }
+.tctl .tbtn.on { background: var(--accent); color: #111; border-color: #fff; transform: scale(0.94); }
+.tctl .b-shoot { right: 0; bottom: 0; width: calc(92px * var(--ts, 1)); height: calc(92px * var(--ts, 1)); font-size: calc(16px * var(--ts, 1)); border-color: var(--accent); }
+.tctl .b-pass { right: calc(104px * var(--ts, 1)); bottom: calc(2px * var(--ts, 1)); }
+.tctl .b-bounce { right: calc(96px * var(--ts, 1)); bottom: calc(72px * var(--ts, 1)); }
+.tctl .b-lob { right: calc(20px * var(--ts, 1)); bottom: calc(104px * var(--ts, 1)); }
+.tctl .b-move { right: calc(172px * var(--ts, 1)); bottom: calc(38px * var(--ts, 1)); width: calc(50px * var(--ts, 1)); height: calc(50px * var(--ts, 1)); }
+.tctl .b-pnr { right: calc(160px * var(--ts, 1)); bottom: calc(112px * var(--ts, 1)); width: calc(46px * var(--ts, 1)); height: calc(46px * var(--ts, 1)); font-size: calc(11px * var(--ts, 1)); }
+.tctl.def .b-shoot { border-color: #ff6a4d; }
+.tctl.def .b-move, .tctl.def .b-pnr { opacity: 0.6; }
+.tctl .tsys { position: absolute; right: calc(env(safe-area-inset-right, 0px) + 10px); top: calc(env(safe-area-inset-top, 0px) + 8px); display: flex; gap: 8px; }
+.tctl .tsbtn { pointer-events: auto; touch-action: none; min-width: 44px; height: 36px; padding: 0 8px; display: flex; align-items: center; justify-content: center; border-radius: 6px;
+  background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.35); font-weight: 800; font-size: 12px; letter-spacing: 0.05em; }
+.tctl.watch .tzone, .tctl.watch .tcluster { display: none; }
+.tctl.lefty .tzone { left: auto; right: 0; }
+.tctl.lefty .tstick { left: auto; right: calc(env(safe-area-inset-right, 0px) + 40px * var(--ts, 1)); margin: calc(-56px * var(--ts, 1)) 0 0 0; }
+.tctl.lefty .tcluster { right: auto; left: calc(env(safe-area-inset-left, 0px) + 14px); transform: scaleX(-1); }
+.tctl.lefty .tbtn { transform: scaleX(-1); }
+.tctl.lefty .tbtn.on { transform: scaleX(-1) scale(0.94); }
+
+/* Portrait prompt: only on touch screens, during a match, held upright. */
+.rotate { display: none; }
+@media (orientation: portrait) {
+  body.touch.in-match .rotate { display: flex; position: fixed; inset: 0; z-index: 20; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(6,8,11,0.96); text-align: center; padding: 24px; }
+  body.touch.in-match .rotate b { font-size: 22px; text-transform: uppercase; font-style: italic; }
+  body.touch.in-match .rotate span { color: var(--dim); font-size: 14px; }
+  body.touch.in-match .rotate .phone { width: 46px; height: 80px; border: 4px solid #fff; border-radius: 9px; animation: turn 1.8s ease-in-out infinite; }
+}
+@keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+.rm .rotate .phone { animation: none; transform: rotate(-90deg); }
+
+/* HUD on touch screens: the bottom corners belong to the thumbs, so the scorebug moves to the
+   top, the ticker and keyboard hint go, and text overlays sit higher. */
+body.touch #hud .scorebug { top: calc(env(safe-area-inset-top, 0px) + 6px); bottom: auto; transform: translateX(-50%) scale(0.82); transform-origin: top center; }
+body.touch #hud .pulse { top: calc(env(safe-area-inset-top, 0px) + 52px); bottom: auto; }
+body.touch #hud .ticker, body.touch #hud .hint { display: none; }
+body.touch #hud .caption { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 74px); font-size: 13px; }
+body.touch #hud .lower3 { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 90px); left: calc(env(safe-area-inset-left, 0px) + 12px); transform: scale(0.8); transform-origin: top left; }
+body.touch #hud .matchup { top: 64px; transform: translateX(-50%) scale(0.72); transform-origin: top center; }
+body.touch #hud.stream .scorebug { left: calc(env(safe-area-inset-left, 0px) + 8px); transform: scale(0.82); transform-origin: top left; }
+body.touch #hud.stream .pulse { left: calc(env(safe-area-inset-left, 0px) + 8px); top: 118px; }
+body.touch #hud.stream .live { top: 52px; }
+body.touch .replay-tag { top: 60px; }
+
+/* Small screens (phones in landscape, small tablets): tighter menus that still fit a thumb. */
+@media (max-height: 540px), (max-width: 760px) {
+  .side { width: min(380px, 100vw); padding: 14px max(16px, env(safe-area-inset-left, 0px)) 14px; gap: 6px; }
+  .logo { margin-bottom: 8px; } .logo .b { font-size: 34px; } .logo .a { font-size: 15px; } .logo .c { font-size: 10px; }
+  .btn { padding: 10px 12px; font-size: 14px; min-height: 44px; }
+  .btn.small { padding: 8px 10px; font-size: 12px; min-height: 36px; }
+  .page { padding: 10px max(12px, env(safe-area-inset-left, 0px)) 10px max(12px, env(safe-area-inset-right, 0px)); overflow-y: auto; }
+  .page h1 { font-size: 22px; } .page h2 { margin: 10px 0 6px; font-size: 13px; }
+  .cols { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+  .card { padding: 10px; }
+  table { font-size: 12px; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .page > .row[style*="flex:1"] { flex-wrap: wrap; overflow: visible !important; }
+  .card[style*="min-width:360px"] { min-width: 0 !important; max-width: none !important; flex: 1 1 100%; }
+  input[type=search], select { font-size: 16px; min-height: 36px; } /* 16px stops iOS zooming into fields */
+  .cols > * { min-width: 0; }
+  .field { flex-wrap: wrap; gap: 4px 8px; }
+  .field > span { min-width: 0; flex: 1 1 110px; }
+  .field select, .field input[type=range] { flex: 1 1 150px; min-width: 0; max-width: 100%; width: auto; }
+  .field input[type=range] { height: 28px; }
+  .field.check input { width: 22px; height: 22px; }
+  .scorebug .tm { min-width: 120px; font-size: 16px; } .scorebug .tm .pts { font-size: 24px; }
+}

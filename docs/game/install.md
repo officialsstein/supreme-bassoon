@@ -12,6 +12,21 @@ double-click it; no server is needed.
   lower Quality, Crowd density, Shadows or Render resolution. The **Performance overlay** shows
   FPS, frame time and draw calls.
 
+## Phones and tablets
+
+The game runs in mobile Safari (iOS/iPadOS 16+) and Chrome for Android with touch controls, in
+landscape. Phones can't easily open a local HTML file, so put the game on a web address:
+
+- upload `release/illinois-hardwood-27.html` (or the `dist/` folder from `npm run build`) to any
+  static host (GitHub Pages, itch.io as an HTML game, Netlify), then open that link on the phone;
+- or, on the same Wi-Fi, run `npx vite --host` from the source and open the address it prints.
+
+On iPhone, Share → **Add to Home Screen** opens it full-screen without browser bars. On Android,
+the game goes full-screen and locks landscape when a match starts. Phones start with lighter
+graphics (no shadows, a thinner crowd, 80% render resolution, pixel ratio capped at 1.6); raise
+them in Settings → Graphics if your phone keeps up. There is no offline/installable app (no
+service worker) and nothing is sent anywhere: saves stay in that browser.
+
 ## Option B: from source
 
 Requirements: Node.js 22.12 or newer.

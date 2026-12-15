@@ -166,11 +166,20 @@ export function settingsScreen(app: App): HTMLElement {
           app.input.save(); draw();
         };
       };
-      mount(body, h('div', { class: 'card' },
+      const touchFirst = document.body.classList.contains('touch');
+      mount(body, h('div', { class: 'card', style: touchFirst ? 'display:flex;flex-direction:column-reverse' : '' }, h('div', null,
         h('div', { class: 'note' }, `Controller: ${app.input.padName || 'none detected (press a button on a connected Xbox or PlayStation controller)'}`),
         h('table', null, h('tr', null, h('th', { class: 'l' }, 'Action'), h('th', { class: 'l' }, 'Keyboard'), h('th', { class: 'l' }, 'Controller')), rows),
         h('div', { class: 'row', style: 'margin-top:10px' }, btn('Reset to defaults', () => { app.input.reset(); draw(); }, 'small')),
-        h('div', { class: 'note' }, 'Left stick moves (relative to the camera). Mouse: menus only; on-court mouse control is not implemented.')));
+        h('div', { class: 'note' }, 'Left stick moves (relative to the camera). Mouse: menus only; on-court mouse control is not implemented.')), h('div', null,
+        h('h2', null, 'Touch screen'),
+        select('On-screen controls', app.settings.touchControls, [['auto', 'Automatic (touch screens)'], ['on', 'Always'], ['off', 'Never']], v => { app.settings.touchControls = v; app.applySettings(); }),
+        slider('Button size', app.settings.touch.size, 0.8, 1.4, 0.05, v => { app.settings.touch.size = v; app.applySettings(); }, v => `${Math.round(v * 100)}%`),
+        slider('Opacity', app.settings.touch.opacity, 0.3, 1, 0.05, v => { app.settings.touch.opacity = v; app.applySettings(); }, v => `${Math.round(v * 100)}%`),
+        toggle('Vibrate on press (Android)', app.settings.touch.haptics, v => { app.settings.touch.haptics = v; app.applySettings(); }),
+        toggle('Left-handed layout (stick on the right)', app.settings.touch.leftHanded, v => { app.settings.touch.leftHanded = v; app.applySettings(); }),
+        toggle('Fullscreen + landscape when a game starts', app.settings.autoFullscreen, v => { app.settings.autoFullscreen = v; app.applySettings(); }),
+        h('div', { class: 'note' }, 'Touch: drag anywhere on the left half to move (push to the rim to sprint). Hold Shoot and let go at the top of the meter. On defence the buttons become Block, Switch and Steal. Top right: pause, camera, replay, timeout. Changes apply from the next game.'))));
     }
     if (tab === 'Accessibility') mount(body, h('div', { class: 'card' },
       slider('Text size', s.textScale, 0.85, 1.5, 0.05, v => { s.textScale = v; apply(); }, v => `${Math.round(v * 100)}%`),

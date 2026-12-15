@@ -14,6 +14,9 @@ Found by running the unit and integration tests and by playing builds headless a
 | 7 | S3 | State bracket | Seeding is statewide by rating, with byes to a power of two. The real IHSA sends schools to geographic regional and sectional sites | Documented simplification |
 | 8 | S3 | Data | Classes are IHSA 2025-26 and may have changed for 2026-27. Colours not checked by hand are MaxPreps palette approximations. Gym names and capacities are estimates | Re-run `tools/research-schools.mjs --refresh` and `tools/build-schools.mjs` |
 | 14 | S3 | Logos | Some MaxPreps logos keep a thin light edge or frame after the white background is removed | Local logo pack only |
+| 16 | S2 | Mobile | Not run on physical phones: touch, layout and rotation were checked in Chromium phone emulation with a software GPU only. Frame rate on real phones is unmeasured; older phones may need Settings → Graphics → Quality Low | Lower Quality, Crowd density, Render resolution |
+| 17 | S3 | Mobile | iOS Safari has no fullscreen or orientation lock for web pages: the browser bars stay unless the game is added to the Home Screen | Share → Add to Home Screen |
+| 18 | S4 | Mobile | Rebinding in Settings → Controls covers keyboard and gamepad only; touch buttons have fixed positions (size, opacity and a mirrored layout are adjustable) | |
 | 15 | S4 | Pregame | The match clock starts while the pregame show is still speaking; the lineup call finishes during the first possessions | Turn off Settings → Audio → Pregame show |
 | 9 | S3 | Audio | Spoken PA and commentary depend on the operating system's voices; some browsers have none and quality varies (neural voices in Edge sound far better than older system voices). Routine lines are dropped when the queue backs up | Settings → Audio (pick voices, test them) |
 | 10 | S4 | Your player | When you control a team and do not move, your selected defender stands still. There is no auto-defense assist | Switch players (Q) |

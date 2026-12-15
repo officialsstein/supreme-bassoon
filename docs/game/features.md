@@ -48,6 +48,16 @@ with the reason, or it is absent.
 | PA announcer and commentary (lineups, scoring calls, fouls, subs, runs, crowd surges, finals) | Built | Best available system voices picked automatically (neural voices first), separate PA and caller voices, chosen voices in Settings, paced queue, crowd ducking. No voice is downloaded or recorded |
 | Pregame matchup card and **local-livestream graphics** option (compact bug with records, LIVE tag) | Built | Settings → Graphics |
 
+## Mobile
+| Feature | Status | Notes |
+|---|---|---|
+| Touch controls: floating joystick with sprint at the rim, context buttons (offence/defence), pause/camera/replay/timeout | Built | Size, opacity, vibration and left-handed layout in Settings |
+| Phone layouts: menus, Play Now, Team Database, settings and pause menu fit a landscape phone; 44 px tap targets; notch-safe insets | Built | Checked in phone emulation (844x390), not on physical phones |
+| HUD for touch: scorebug and pulse at the top, ticker and key hints hidden | Built | |
+| Portrait: rotate prompt, game pauses; Android: fullscreen + landscape lock at tip-off | Built | iOS Safari can't lock orientation; the prompt covers it |
+| Mobile graphics defaults and pixel-ratio cap | Built | |
+| Installable app / offline play | Not built | Add to Home Screen works; no service worker |
+
 ## Modes
 | Mode | Status | Notes |
 |---|---|---|

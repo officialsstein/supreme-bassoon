@@ -2,6 +2,7 @@
 // "standard" mapping in Chromium/Firefox), remappable, saved to localStorage. Stick input is
 // rotated by the camera's yaw so "up" on the stick is always "away from the camera".
 import { type UserInput, noInput } from '../match/types';
+import type { TouchControls } from './touch';
 
 /** Logical actions a binding can trigger. */
 export type Action = 'up' | 'down' | 'left' | 'right' | 'sprint' | 'shoot' | 'pass' | 'bounce' | 'lob' | 'move' | 'switch' | 'steal' | 'jump' | 'timeout' | 'screen' | 'post' | 'pause' | 'camera' | 'replay';
@@ -44,6 +45,8 @@ export class Input {
   private prevActions = new Set<Action>();
   private now = new Set<Action>();
   padName = '';
+  /** On-screen touch controls while a match is on a touch device (null otherwise). */
+  touch: TouchControls | null = null;
   stickDead = 0.18;
   /** Set when a remap is listening: next key or button press is captured. */
   capture: ((code: string | number) => void) | null = null;
@@ -98,6 +101,8 @@ export class Input {
       if (pad && this.bindings.pad[a].some(i => pad.buttons[i]?.pressed)) this.now.add(a);
     }
     this.pressed.clear();
+    const tc = this.touch;
+    if (tc) { for (const a of tc.held) this.now.add(a); for (const a of tc.taps()) this.now.add(a); }
     let sx = (this.now.has('right') ? 1 : 0) - (this.now.has('left') ? 1 : 0);
     let sy = (this.now.has('up') ? 1 : 0) - (this.now.has('down') ? 1 : 0);
     let rx = 0, ry = 0;
@@ -107,6 +112,7 @@ export class Input {
       const bx = pad.axes[2] ?? 0, by = pad.axes[3] ?? 0;
       if (Math.hypot(bx, by) > 0.4) { rx = bx; ry = -by; }
     }
+    if (tc && (tc.stick[0] || tc.stick[1])) { sx = tc.stick[0]; sy = tc.stick[1]; }
     const m = Math.hypot(sx, sy); if (m > 1) { sx /= m; sy /= m; }
     const prev = this.prevActions, now = this.now;
     return { held: now, edge: (a: Action) => now.has(a) && !prev.has(a), stick: [sx, sy], stick2: [rx, ry] };
