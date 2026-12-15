@@ -17,12 +17,18 @@ export interface CrowdType { gender: 'Male' | 'Female'; hair: string }
 export const CROWD_TYPES: CrowdType[] = [
   { gender: 'Male', hair: 'Hair_Buzzed' }, { gender: 'Male', hair: 'Hair_SimpleParted' },
   { gender: 'Female', hair: 'Hair_Long' }, { gender: 'Female', hair: 'Hair_Buns' },
+  { gender: 'Male', hair: 'Hair_Long' }, { gender: 'Female', hair: 'Hair_SimpleParted' },
 ];
 
 /** A crowd pose: the clip and time to sample, plus optional arm targets (metres, figure space). */
-interface PoseDef { clip: string; t: number; arms?: { l: [number, number, number]; r: [number, number, number] } }
-/** Pose ids, in the order the crowd uses them. */
-export const POSE = { sit: 0, sitNod: 1, sitTalk: 2, sitClapA: 3, sitClapB: 4, stand: 5, clapA: 6, clapB: 7, armsUp: 8, fist: 9, rail: 10, standTalk: 11 } as const;
+interface PoseDef { clip: string; t: number; arms?: { l?: [number, number, number]; r?: [number, number, number] } }
+/** Pose ids, in the order the crowd uses them. Poses up to sitTense... see `SITTING`. */
+export const POSE = {
+  sit: 0, sitNod: 1, sitTalk: 2, sitClapA: 3, sitClapB: 4, stand: 5, clapA: 6, clapB: 7, armsUp: 8, fist: 9, rail: 10, standTalk: 11,
+  point: 12, handsOnHead: 13, phone: 14, waveL: 15, waveR: 16, sitTense: 17,
+} as const;
+/** Poses in which the fan sits (their y offset differs). */
+export const SITTING = new Set<number>([POSE.sit, POSE.sitNod, POSE.sitTalk, POSE.sitClapA, POSE.sitClapB, POSE.sitTense]);
 const POSES: PoseDef[] = [
   { clip: 'Sitting_Idle_Loop', t: 0.3 },
   { clip: 'Sitting_Nodding_Loop', t: 1.1 },
@@ -36,6 +42,15 @@ const POSES: PoseDef[] = [
   { clip: 'Idle_Loop', t: 0.5, arms: { l: [0.25, 1.0, 0.1], r: [-0.18, 2.2, 0.2] } },
   { clip: 'Idle_Rail_Loop', t: 0.6 },
   { clip: 'Idle_Talking_Loop', t: 1.0 },
+  // Pointing at the court (a visiting miss), hands on head (a home miss late), phone up (filming a
+  // dunk), the student section's side-to-side wave at a visiting free-throw shooter, and leaning in
+  // with elbows on knees in a tense finish.
+  { clip: 'Idle_Loop', t: 0.5, arms: { r: [-0.18, 1.62, 0.75] } },
+  { clip: 'Idle_Loop', t: 0.5, arms: { l: [0.1, 1.78, 0.06], r: [-0.1, 1.78, 0.06] } },
+  { clip: 'Idle_Loop', t: 0.5, arms: { r: [-0.06, 1.58, 0.4], l: [0.12, 1.2, 0.25] } },
+  { clip: 'Idle_Loop', t: 0.5, arms: { l: [0.62, 2.0, 0.12], r: [0.08, 2.22, 0.12] } },
+  { clip: 'Idle_Loop', t: 0.5, arms: { l: [-0.08, 2.22, 0.12], r: [-0.62, 2.0, 0.12] } },
+  { clip: 'Sitting_Idle_Loop', t: 0.3, arms: { l: [0.1, 0.78, 0.46], r: [-0.1, 0.78, 0.46] } },
 ];
 export const POSE_COUNT = POSES.length;
 /** Height (feet) of the seat surface above the feet in the sitting clips. */
@@ -75,6 +90,7 @@ function bake(L: HumanLib, type: CrowdType, pose: PoseDef): THREE.BufferGeometry
   if (pose.arms) {
     const B = (n: string): THREE.Object3D => findIn(model, n)!;
     for (const [side, tgt] of [['l', pose.arms.l], ['r', pose.arms.r]] as const) {
+      if (!tgt) continue;
       const pole = new THREE.Vector3(side === 'l' ? 1 : -1, 0.8, -0.6);
       solveTwoBone(B('upperarm_' + side), B('lowerarm_' + side), B('hand_' + side), new THREE.Vector3(...tgt), pole, 1);
     }

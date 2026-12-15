@@ -31,6 +31,9 @@ if (start === 'match' || start === 'spectate') {
   const hud = params.get('hud'); if (hud === 'stream' || hud === 'tv') app.settings.hudStyle = hud;
   app.startMatch(cfg, { theme: 'white-out', label: params.get('site') === 'finals' ? 'Class 4A State Championship' : undefined });
   const cam = params.get('cam'); if (cam && app.view) app.view.cam.mode = cam as never;
+  // Debug: ?free=x,y,z,yaw,pitch places the free camera (used for gym screenshots).
+  const fr = params.get('free')?.split(',').map(Number);
+  if (fr?.length === 5 && app.view) { app.view.cam.mode = 'free'; Object.assign(app.view.cam.free, { x: fr[0], y: fr[1], z: fr[2], yaw: fr[3], pitch: fr[4] }); }
 } else app.go((start as never) ?? 'title');
 
 install({

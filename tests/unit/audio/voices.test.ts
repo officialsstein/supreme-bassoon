@@ -28,6 +28,18 @@ describe('speech voice selection', () => {
   });
 
   it('falls back to the browser default when there is no English voice', () => {
-    expect(chooseVoices([v('Google Deutsch', 'de-DE')])).toEqual({ pa: null, commentary: null });
+    expect(chooseVoices([v('Google Deutsch', 'de-DE')])).toEqual({ pa: null, commentary: null, analyst: null });
+  });
+});
+
+describe('analyst voice', () => {
+  it('gets a third voice when the system has one', () => {
+    const c = chooseVoices([v('Microsoft Guy Online (Natural) - English (United States)'), v('Microsoft Aria Online (Natural) - English (United States)'), v('Microsoft Davis Online (Natural) - English (United States)')]);
+    expect(new Set([c.pa, c.commentary, c.analyst]).size).toBe(3);
+  });
+
+  it('shares the caller voice when there are only two', () => {
+    const c = chooseVoices([v('Microsoft Guy Online (Natural) - English (United States)'), v('Microsoft Aria Online (Natural) - English (United States)')]);
+    expect(c.analyst).toBe(c.commentary);
   });
 });

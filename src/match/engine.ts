@@ -142,7 +142,7 @@ export class Match {
       heightFt, reachFt, jumpV: Math.sqrt(2 * this.k.physics.gravity * Math.max(1.1, vert)),
       maxRun: s(mv.max_run, r.speed) - sizePen * 0.3, maxSprint: s(mv.max_sprint, r.speed) - sizePen,
       accel: s(mv.accel, r.accel) - sizePen * 0.8,
-      user: false, assign: -1, role: 0, shotHot: 0, screenT: 0, jumpCd: 0, stealCd: 0, releaseWant: -1, lastSub: -999,
+      user: false, assign: -1, role: 0, shotHot: 0, screenT: 0, jumpCd: 0, stealCd: 0, releaseWant: -1, lastSub: -999, style: 'jumper',
     };
   }
 
@@ -200,7 +200,28 @@ export class Match {
     else sz = Math.sign(z || 1) * (COURT.halfWid + 1.4);
     if (!baseline && Math.abs(sx) > COURT.halfLen - 4) { sx = Math.sign(sx) * (COURT.halfLen + 1.4); sz = clamp(sz, -COURT.halfWid + 3, COURT.halfWid - 3); }
     this.pending = { kind: 'inbound', team, x: sx, z: sz, baseline, reason };
+    // Pick the inbounder now so he heads for the ball during the whistle pause.
+    this.inbounder = this.pickInbounder(team, sx, sz, reason);
   }
+
+  /** The player who takes the ball out: the closest one, bigs preferred after a make, the user's own player never. */
+  private pickInbounder(team: 0 | 1, x: number, z: number, reason: string): MP | null {
+    const t = this.teams[team], K = this.k.inbound;
+    let ib: MP | null = null, bd = 1e9;
+    for (const p of t.onc) {
+      if (!p.onCourt) continue;
+      const d = Math.hypot(p.x - x, p.z - z) - (reason === 'made basket' && (p.p.pos === 'C' || p.p.pos === 'PF') ? K.big_bias_ft : 0) + (p.p.pos === 'PG' ? 4 : 0);
+      if (d < bd) { bd = d; ib = p; }
+    }
+    if (t.setup.userPid && ib && ib.p.id === t.setup.userPid && t.onc.length > 1) {
+      let b2 = 1e9;
+      for (const p of t.onc) { if (p.p.id === t.setup.userPid) continue; const d = Math.hypot(p.x - x, p.z - z); if (d < b2) { b2 = d; ib = p; } }
+    }
+    return ib;
+  }
+
+  /** True once a player stands out of bounds (where a throw-in must come from). */
+  private outside(p: MP): boolean { return Math.abs(p.x) > COURT.halfLen - 0.1 || Math.abs(p.z) > COURT.halfWid - 0.1; }
 
   /** Whistle: the ball is dead and `next` happens after a short pause. */
   private deadBall(reason: string, next: Pending, stopClock = true): void {
@@ -335,7 +356,7 @@ export class Match {
         this.prevIn[t.idx] = { ...inp }; continue;
       }
       if (this.phase === 'inbound' && this.inbounder === c && holder) {
-        if (edge('pass') || edge('bounce') || edge('lob')) {
+        if (this.outside(c) && (edge('pass') || edge('bounce') || edge('lob'))) {
           const to = this.pickReceiver(c, inp.mx, inp.mz);
           if (to) this.startPass(c, to, edge('bounce') ? 'bounce' : edge('lob') ? 'lob' : 'chest');
         }
@@ -403,7 +424,8 @@ export class Match {
     if (inp.sprint) return 'spin';
     const fx = Math.cos(c.face), fz = Math.sin(c.face);
     const along = (inp.mx * fx + inp.mz * fz) / mag;
-    if (along < -0.5) return 'retreat';
+    if (along < -0.5) return c.p.r.handle > 55 && this.rng() < 0.5 ? 'stepback' : 'retreat';
+    if (along > 0.8) return 'inout';
     return c.p.r.handle > 70 && this.rng() < 0.4 ? (this.rng() < 0.5 ? 'behind' : 'between') : 'crossover';
   }
 
@@ -428,6 +450,10 @@ export class Match {
     mp.want = kind === 'layup' || kind === 'dunk' ? Math.max(0.6, mp.want) : 0;
     if (kind === 'layup' || kind === 'dunk') { const d = this.dir(mp.team); mp.tx = d * (COURT.rimX - 1.2); mp.tz = mp.z * 0.4; }
     else { mp.tx = mp.x; mp.tz = mp.z; }
+    mp.style = this.shotStyle(mp, kind);
+    const dirS = this.dir(mp.team);
+    if (mp.style === 'fade') { mp.tx = mp.x - Math.cos(mp.face) * 3; mp.tz = mp.z - Math.sin(mp.face) * 3; mp.want = 0.5; }
+    if (mp.style === 'euro') { const side = mp.z * dirS > 0 ? -1 : 1; mp.tz = mp.z + side * 3.2; }
     mp.faceTarget = Math.atan2(-mp.z, this.dir(mp.team) * COURT.rimX - mp.x);
     this.emit({ t: 'shot', pid: mp.p.id, kind, three: false });
     // Nearby defenders react: closest contests.
@@ -435,6 +461,21 @@ export class Match {
       const d = this.dist(o, mp);
       if (d < 6 && !o.user) { o.tx = mp.x; o.tz = mp.z; o.want = 1.3; o.thinkT = 0.45; }
     }
+  }
+
+  /**
+   * Picks how a shot looks: fadeaways when crowded on a mid-range jumper, euro steps and reverses
+   * on layups, one-hand / two-hand / tomahawk dunks by skill. Uses the match RNG (deterministic).
+   */
+  private shotStyle(mp: MP, kind: ShotInfo['kind']): MP['style'] {
+    if (kind === 'ft') return 'ft';
+    if (kind === 'hook' || kind === 'floater') return kind;
+    const { d } = this.nearestOpp(mp), dir = this.dir(mp.team), u = toAttack(mp.x, mp.z, dir).u;
+    if (kind === 'jumper') return d < 4 && distToHoop(mp.x, mp.z, dir) < 19 && this.rng() < 0.4 + (mp.p.r.mid - 60) / 200 ? 'fade' : 'jumper';
+    if (kind === 'layup') return u < 5.6 ? 'reverse' : d < 4 && this.rng() < 0.35 + mp.p.r.handle / 400 ? 'euro' : 'layup';
+    const dk = mp.p.r.dunk;
+    if (d > 5 && dk > 82 && this.rng() < 0.35) return 'tomahawk';
+    return mp.p.pos === 'C' || mp.p.pos === 'PF' || this.rng() < 0.25 ? 'dunk2' : 'dunk1';
   }
 
   /** Ideal release time of a jumper (top of the jump), seconds after the shot starts. */
@@ -458,14 +499,19 @@ export class Match {
   /** Performs a dribble move; it can freeze the on-ball defender. */
   dribbleMove(mp: MP, move: DribbleMove): void {
     if (!this.holderIs(mp) || !move || mp.moveT > 0) return;
-    mp.move = move; mp.moveT = move === 'spin' ? 0.55 : move === 'hesitation' ? 0.45 : 0.4;
+    mp.move = move; mp.moveT = move === 'spin' ? 0.55 : move === 'hesitation' ? 0.45 : move === 'stepback' ? 0.42 : move === 'inout' ? 0.36 : 0.4;
     if (move === 'crossover' || move === 'behind' || move === 'between') mp.hand = (mp.hand * -1) as 1 | -1;
+    if (move === 'stepback') {
+      // A hop back off the dribble: the space is the point.
+      const fx = Math.cos(mp.face), fz = Math.sin(mp.face);
+      mp.vx = -fx * 11; mp.vz = -fz * 11; mp.tx = mp.x - fx * 5; mp.tz = mp.z - fz * 5; mp.want = 0.9;
+    }
     this.emit({ t: 'move', pid: mp.p.id, move });
     const { p: def, d } = this.nearestOpp(mp);
     if (def && d < 5) {
       const skill = mp.p.r.handle / 99, dskill = def.p.r.perim_d / 99 * (0.7 + 0.3 * def.energy);
       const r = this.rng();
-      if (r < 0.32 + (skill - dskill) * 0.7) { def.beatenT = move === 'hesitation' ? 0.55 : 0.75; }
+      if (r < 0.32 + (skill - dskill) * 0.7) { def.beatenT = move === 'hesitation' || move === 'inout' ? 0.55 : move === 'stepback' ? 0.6 : 0.75; }
       else if (r > 0.995 - (1 - skill) * 0.015) { this.turnover(mp, 'lost handle'); this.looseFromHolder(mp, 9); }
     }
     if (move === 'retreat') { const d2 = this.dir(mp.team); mp.tx = mp.x - d2 * 5; mp.tz = mp.z; mp.want = 0.9; }
@@ -560,7 +606,7 @@ export class Match {
     if (kind !== 'ft') for (const o of this.teams[this.opp(t)].onc) {
       const dd = this.dist(o, p);
       if (dd < cd) { cd = dd; closest = o; }
-      const c = clamp((6.5 - dd) / 5, 0, 1) * (o.y > 0.2 ? 1.15 : 0.8) * (1 + (o.p.heightIn - p.p.heightIn) / 30) * (o.beatenT > 0 ? 0.4 : 1);
+      const c = clamp((6.5 - dd) / 5, 0, 1) * (o.y > 0.2 ? 1.15 : 0.8) * (1 + (o.p.heightIn - p.p.heightIn) / 30) * (o.beatenT > 0 ? 0.4 : 1) * (p.style === 'fade' ? 0.72 : 1);
       contest = Math.max(contest, c);
     }
     const timing = p.user && this.cfg.shotMeter && kind !== 'layup' && kind !== 'dunk' ? p.actT - ideal : NaN;
@@ -572,7 +618,7 @@ export class Match {
       hot: p.shotHot,
       pressure: (kind === 'ft' ? (late ? 1 : 0.3) * (homeTeam ? 0.6 : 1) * (0.5 + this.cfg.crowd * 0.5) + (homeTeam || this.cfg.neutral ? 0 : this.pulse.ftPressure()) : late ? 0.5 : 0),
       slider: this.cfg.sliders.shooting ?? 50,
-      exec: (this.isUser(t) ? 1 + this.diff.user_shot_bonus : this.diff.execution),
+      exec: (this.isUser(t) ? 1 + this.diff.user_shot_bonus : this.diff.execution) * (p.style === 'fade' ? 0.93 : 1),
     };
     const pMake = makeProbability(p.p, env, this.k.shooting);
     const good = this.rng() < pMake;
@@ -583,12 +629,31 @@ export class Match {
     b.x = p.x + fx * 0.6; b.z = p.z + fz * 0.6;
     b.y = kind === 'dunk' ? 10.6 : kind === 'layup' ? p.reachFt + p.y - 0.4 : p.heightFt * 1.05 + p.y + 0.5;
     const hx = dir * COURT.rimX, hz = 0;
+    if (kind === 'layup') {
+      // Laid up off the glass or over the front rim: the hand is never under the ring or behind the
+      // board, so a gather that ends too deep lays it up from a makeable spot on the court side.
+      const K = this.k.shooting;
+      let rx = b.x - hx, rz = b.z - hz;
+      if (rx * dir > -0.2) rx = -dir * Math.max(0.6, Math.abs(rx)); // past the rim: reverse it in from the front
+      const rd = Math.hypot(rx, rz) || 1;
+      const want = Math.max(rd, K.layup_min_release_ft);
+      b.x = hx + rx / rd * want; b.z = hz + rz / rd * want;
+      b.y = Math.max(b.y, this.k.physics.rim_height + K.layup_min_above_rim_ft);
+    }
     const ax = hx - b.x, az = hz - b.z, ah = Math.hypot(ax, az) || 1;
     const tx = hx + (ax / ah) * off.along - (az / ah) * off.side, tz = hz + (az / ah) * off.along + (ax / ah) * off.side;
     const target = { x: tx, y: this.k.physics.rim_height + 0.02, z: tz };
     const horiz = Math.hypot(target.x - b.x, target.z - b.z);
     const T = kind === 'dunk' ? 0.12 : flightTime(horiz, b.y - target.y > 0 ? 0 : target.y - b.y, entryAngle(kind, horiz, p.p.r.mid), this.k.physics.gravity);
-    const v = kind === 'dunk' ? { x: (target.x - b.x) / 0.12, y: -9, z: (target.z - b.z) / 0.12 } : ballistic(b, target, Math.max(0.35, T), this.k.physics.gravity);
+    let v = kind === 'dunk' ? { x: 0, y: 0, z: 0 } : ballistic(b, target, Math.max(0.35, T), this.k.physics.gravity);
+    if (kind === 'dunk') {
+      // The hand takes the ball over the ring: start just above the rim on the dunker's side and
+      // throw it down. A good dunk goes through the middle; a bad one is jammed off the front rim.
+      const ux = -ax / ah, uz = -az / ah; // from the rim toward the dunker
+      const startOff = good ? 0.35 : 0.95;
+      b.x = hx + ux * startOff; b.z = hz + uz * startOff; b.y = this.k.physics.rim_height + 0.85;
+      v = good ? { x: -ux * 2.5, y: -16, z: -uz * 2.5 } : { x: -ux * 4, y: -10, z: -uz * 4 };
+    }
     b.vx = v.x; b.vy = v.y; b.vz = v.z; b.spin = -6;
     b.mode = 'air'; b.holder = null; b.pass = null; b.airT = 0; b.lastTouch = t; b.lastToucher = p;
     const a = toAttack(p.x, p.z, dir);
@@ -686,7 +751,7 @@ export class Match {
       const dx = p.tx - p.x, dz = p.tz - p.z, d = Math.hypot(dx, dz);
       let top = p.want <= 1 ? p.want * p.maxRun : lerp(p.maxRun, p.maxSprint, (p.want - 1) / 0.35);
       top *= (0.78 + 0.22 * p.energy) * speedSl;
-      if (this.holderIs(p)) top *= mv.dribble_mul * (p.move === 'hesitation' ? 0.3 : p.move === 'spin' ? 0.8 : 1);
+      if (this.holderIs(p)) top *= mv.dribble_mul * (p.move === 'hesitation' ? 0.3 : p.move === 'spin' ? 0.8 : p.move === 'inout' ? 0.6 : 1);
       if (p.beatenT > 0) top *= 0.25;
       if (p.act === 'ft' || p.act === 'inbound' || (this.phase === 'ft' && p.act !== 'move' && this.ball.mode !== 'air' && this.ball.mode !== 'loose')) top = Math.min(top, p.maxRun * 0.5);
       // Defensive slide / backpedal: moving away from the facing direction is slower.
@@ -822,17 +887,27 @@ export class Match {
     const moving = Math.hypot(h.vx, h.vz) > 1.2;
     const dribbling = (moving || h.act === 'dribble' || (this.live && h.dribbledSinceCatch && !h.pickedUp)) && h.act !== 'shoot' && h.act !== 'pass' && h.act !== 'layup' && h.act !== 'dunk' && h.act !== 'inbound' && h.act !== 'ft' && !h.pickedUp && h.y < 0.05;
     if (dribbling && this.live) {
-      const freq = 1.7 + Math.min(1.1, Math.hypot(h.vx, h.vz) / 12);
+      // Dribble styles: a low, quick protect dribble with a defender up, a high push dribble in the
+      // open floor, a slow high hesitation; the ball path follows each move.
+      const spd = Math.hypot(h.vx, h.vz);
+      const near = this.nearestOpp(h).d;
+      const protect = near < 4 && spd < 10, push = spd > 13 && near > 6;
+      const freq = (1.7 + Math.min(1.1, spd / 12)) * (protect ? 1.35 : push ? 0.85 : 1) * (h.move === 'hesitation' ? 0.55 : 1);
       const prev = h.dribbleT % 1;
       h.dribbleT += dt * freq; h.dribbledSinceCatch = true;
       const ph = h.dribbleT % 1;
       if (prev < 0.5 && ph >= 0.5) this.emit({ t: 'bounce', x: b.x, z: b.z, v: 9 });
-      const handY = h.heightFt * 0.47;
-      const yBall = r + (handY - r) * Math.abs(Math.cos(Math.PI * ph));
-      // During a crossover the ball crosses in front of the body.
-      let side = h.hand * 0.85;
-      if (h.move === 'crossover' || h.move === 'between' || h.move === 'behind') side = h.hand * 0.85 * (1 - 2 * Math.max(0, h.moveT) / 0.4);
-      const fwd = h.move === 'behind' ? -0.4 : 0.55 + Math.min(0.6, Math.hypot(h.vx, h.vz) * 0.03);
+      const handY = h.heightFt * (protect ? 0.34 : push ? 0.52 : h.move === 'hesitation' ? 0.56 : 0.45);
+      let yBall = r + (handY - r) * Math.abs(Math.cos(Math.PI * ph));
+      let side = h.hand * (protect ? 1.05 : 0.85);
+      let fwd = protect ? 0.2 : 0.55 + Math.min(0.85, spd * 0.045);
+      const mt = h.move ? clamp(1 - Math.max(0, h.moveT) / 0.4, 0, 1) : 0; // move progress 0..1
+      if (h.move === 'crossover') side = h.hand * 0.85 * (2 * mt - 1);
+      else if (h.move === 'between') { side = h.hand * 0.85 * (2 * mt - 1); fwd = 0.15; yBall = Math.min(yBall, r + 0.9 * Math.abs(Math.cos(Math.PI * mt))); }
+      else if (h.move === 'behind') { side = h.hand * 0.85 * (2 * mt - 1); fwd = -0.45; }
+      else if (h.move === 'inout') { side = h.hand * (0.85 - Math.sin(Math.PI * mt) * 0.9); }
+      else if (h.move === 'spin') { const a = mt * Math.PI * 2 * -h.hand; const s0 = side, f0 = fwd; side = s0 * Math.cos(a) - f0 * Math.sin(a); fwd = s0 * Math.sin(a) + f0 * Math.cos(a); }
+      else if (h.move === 'stepback' || h.move === 'retreat') { fwd = 0.35; }
       const prevX = b.x, prevZ = b.z, prevY = b.y;
       b.x = h.x + fx * fwd + rx * side; b.z = h.z + fz * fwd + rz * side; b.y = yBall;
       b.vx = (b.x - prevX) / dt; b.vz = (b.z - prevZ) / dt; b.vy = (b.y - prevY) / dt;
@@ -849,8 +924,16 @@ export class Match {
     }
     // Held: triple threat at the hip, overhead for inbounds, set point for shots.
     let y = h.heightFt * 0.55 + h.y, f = 0.6, side = h.hand * 0.5;
-    if (h.act === 'shoot' || h.act === 'ft') { y = h.heightFt * (0.62 + Math.min(1, h.actT / 0.4) * 0.45) + h.y; f = 0.35; side = 0.15 * h.hand; }
+    if (h.act === 'shoot' || h.act === 'ft') {
+      // Set point: each player's own (high, over the head, or a quicker one at the forehead).
+      const sp = 0.4 + (h.p.number % 3) * 0.035;
+      y = h.heightFt * (0.62 + Math.min(1, h.actT / 0.4) * sp) + h.y; f = 0.35; side = 0.15 * h.hand;
+      if (h.style === 'hook') { side = h.hand * (0.9 + Math.min(1, h.actT / 0.4) * 0.6); f = 0.1; }
+      if (h.style === 'floater') { f = 0.55; }
+    }
     if (h.act === 'layup' || h.act === 'dunk') { y = h.heightFt * 0.7 + h.y + Math.min(1, h.actT / 0.4) * (h.reachFt - h.heightFt * 0.7); f = 0.5; side = 0.3 * h.hand; }
+    if (h.act === 'dunk' && h.style === 'tomahawk' && h.y > 0.4) { y = h.reachFt + h.y - 0.2; f = -0.45; side = 0.35 * h.hand; }
+    if (h.act === 'dunk' && h.style === 'dunk2') side = 0;
     if (h.act === 'inbound') { y = h.heightFt + 0.5; f = 0.3; side = 0; }
     if (h.act === 'pass') { y = h.heightFt * 0.62 + h.y; f = 0.7; side = 0; }
     b.x = h.x + fx * f + rx * side; b.z = h.z + fz * f + rz * side; b.y = y; b.vx = h.vx; b.vz = h.vz; b.vy = 0;
@@ -1196,7 +1279,9 @@ export class Match {
         if (this.buzzerPending && (!b.shot || b.shot.counted)) { this.endOfPeriodCheck(); break; }
         if (this.clock <= 0 && this.pending.kind !== 'ft' && (!b.shot || b.shot.counted)) { this.endOfPeriodCheck(); if (this.phase !== 'dead') break; }
         this.positionsForPending();
-        if (this.phaseT > 1.1 * this.pauseScale + 0.15) {
+        const K = this.k.inbound;
+        const made = this.pending.kind === 'inbound' && this.pending.reason === 'made basket';
+        if (this.phaseT > (made ? K.made_basket_pause : K.other_pause_scale * this.pauseScale + K.other_pause_base)) {
           const p = this.pending;
           if (p.kind === 'inbound') this.beginInbound();
           else if (p.kind === 'ft') this.beginFT();
@@ -1208,25 +1293,33 @@ export class Match {
         this.positionsForPending();
         const ib = this.inbounder;
         const pd = this.pending;
-        if (!ib || pd.kind !== 'inbound') { this.beginInbound(); break; }
-        if (b.mode === 'dead' || (b.holder !== ib && b.mode !== 'air')) {
-          ib.tx = pd.x; ib.tz = pd.z; ib.want = 1;
-          if (Math.hypot(ib.x - pd.x, ib.z - pd.z) < 1.2 || this.phaseT > 6) {
-            ib.x = lerp(ib.x, pd.x, 0.3); ib.z = lerp(ib.z, pd.z, 0.3);
-            b.mode = 'held'; b.holder = ib; ib.act = 'inbound'; ib.actT = 0; ib.dribbledSinceCatch = false; ib.pickedUp = false;
+        if (!ib || pd.kind !== 'inbound' || !ib.onCourt) { this.beginInbound(); break; }
+        const K = this.k.inbound;
+        if (b.holder !== ib && b.mode !== 'air') {
+          // Go get the ball. After a make it lies under the net, so he picks it up there and walks it out;
+          // otherwise it is waiting at the spot. Never mid-court: if he is blocked he is placed at the spot.
+          const loose = pd.reason === 'made basket' && Math.hypot(b.x - pd.x, b.z - pd.z) < 14 && b.y < 6;
+          const gx = loose ? b.x : pd.x, gz = loose ? b.z : pd.z;
+          ib.tx = gx; ib.tz = gz; ib.want = 1; ib.faceTarget = null;
+          if (Math.hypot(ib.x - gx, ib.z - gz) < K.pickup_ft || this.phaseT > K.fallback_s) {
+            if (this.phaseT > K.fallback_s) { ib.x = pd.x; ib.z = pd.z; ib.vx = 0; ib.vz = 0; }
+            b.mode = 'held'; b.holder = ib; b.vx = b.vy = b.vz = 0; ib.act = 'inbound'; ib.actT = 0; ib.dribbledSinceCatch = false; ib.pickedUp = false;
             this.inboundT = 0;
-            ib.faceTarget = Math.atan2(-ib.z, -ib.x);
           }
         } else if (b.holder === ib) {
+          // Walk it out; on a made basket he may run the baseline once outside.
+          const out = this.outside(ib);
+          if (!out || !(pd.baseline && pd.reason === 'made basket')) { ib.tx = pd.x; ib.tz = pd.z; ib.want = out ? 0.3 : 0.8; }
+          else { ib.tx = ib.x; ib.tz = ib.z; ib.want = 0; }
+          ib.faceTarget = Math.atan2(-ib.z, -ib.x);
+          if (!out) break;
           this.inboundT += dt;
-          ib.tx = pd.baseline ? clamp(ib.x, -COURT.halfLen - 2, COURT.halfLen + 2) : ib.x; ib.tz = ib.z; ib.want = 0;
-          if (!pd.baseline || pd.reason !== 'made basket') { ib.tx = pd.x; ib.tz = pd.z; }
           if (this.inboundT > 5) { this.violation(ib.team, '5-second inbound'); break; }
           if (!(ib.user && this.isUser(ib.team))) {
-            const wait = 0.9 + this.rng() * 0.02;
+            const wait = K.pass_wait_s + this.rng() * 0.02;
             if (this.inboundT > wait) {
               const to = this.bestInboundTarget(ib);
-              if (to && (this.openness(to) > 3.5 || this.inboundT > 3.2)) this.startPass(ib, to, this.openness(to) < 4 ? 'bounce' : 'chest');
+              if (to && (this.openness(to) > 3.5 || this.inboundT > 2.6)) this.startPass(ib, to, this.openness(to) < 4 ? 'bounce' : 'chest');
             }
           }
         }
@@ -1351,6 +1444,12 @@ export class Match {
     if (pd.kind === 'inbound') {
       const team = pd.team, dir = this.dir(team), opp = this.opp(team);
       const ib = this.inbounder;
+      if (ib && this.phase === 'dead') {
+        // During the pause he is already on his way to the ball (under the net after a make) or the spot.
+        const b = this.ball;
+        const loose = pd.reason === 'made basket' && Math.hypot(b.x - pd.x, b.z - pd.z) < 14;
+        ib.tx = loose ? b.x : pd.x; ib.tz = loose ? b.z : pd.z; ib.want = 0.9; ib.faceTarget = null;
+      }
       const offense = this.teams[team].onc.filter(p => p !== ib);
       const inBack = pd.x * dir < 0;
       offense.forEach((p, i) => {
@@ -1382,13 +1481,9 @@ export class Match {
     const pd = this.pending;
     if (pd.kind !== 'inbound') return;
     const t = this.teams[pd.team];
-    let ib: MP | null = null, bd = 1e9;
-    // After a made basket the closest big usually takes it out.
-    for (const p of t.onc) {
-      const d = Math.hypot(p.x - pd.x, p.z - pd.z) - (pd.reason === 'made basket' && (p.p.pos === 'C' || p.p.pos === 'PF') ? 6 : 0) + (p.p.pos === 'PG' ? 4 : 0);
-      if (d < bd) { bd = d; ib = p; }
-    }
-    if (t.setup.userPid && ib && ib.p.id === t.setup.userPid && t.onc.length > 1) ib = t.onc.find(p => p.p.id !== t.setup.userPid) ?? ib;
+    // Usually chosen when the ball went dead (setupInbound); re-pick if he left the floor or changed teams.
+    let ib = this.inbounder;
+    if (!ib || !ib.onCourt || ib.team !== pd.team || pd.reason !== 'made basket') ib = this.pickInbounder(pd.team, pd.x, pd.z, pd.reason);
     this.inbounder = ib; this.phase = 'inbound'; this.phaseT = 0; this.inboundT = 0;
     this.ball.mode = 'dead'; this.ball.holder = null; this.ball.shot = null; this.ball.pass = null;
     if (this.poss !== pd.team) {

@@ -9,7 +9,7 @@ import type { Player } from '../sim/players';
 export interface ShotTune {
   layup: number; dunk: number; close: number; mid: number; long2: number; three: number; ft: number;
   rating_weight: number; contest_max: number; moving_penalty: number; fatigue_penalty: number;
-  timing_window: number; meter_rise_time: number; make_offset: number[]; miss_offset: number[];
+  timing_window: number; meter_rise_time: number; layup_min_release_ft: number; layup_min_above_rim_ft: number; make_offset: number[]; miss_offset: number[];
 }
 
 /** Everything about the moment of release that affects the make chance. */

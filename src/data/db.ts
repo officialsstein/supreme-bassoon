@@ -3,6 +3,7 @@
 import schoolDb from '../../data/school_database.json';
 import rulesDb from '../../data/match_rules.json';
 import tuningDb from '../../data/match_tuning.json';
+import gymSigDb from '../../data/gym_signatures.json';
 
 /** The 0-99 program ratings every school carries (game-balance estimates). */
 export interface ProgramRatings {
@@ -60,8 +61,14 @@ export type DifficultyId = keyof typeof tuningDb.difficulty;
 /** Custom schools added by the user (roster editor) are merged in here at runtime. */
 const custom: School[] = [];
 
+/** Built-in schools with sourced signature-gym names (data/gym_signatures.json) applied once. */
+const builtIn: School[] = (schoolDb.schools as School[]).map(s => {
+  const sig = (gymSigDb.gyms as Record<string, { venue_name: string | null }>)[s.id];
+  return sig?.venue_name ? { ...s, venue: { ...s.venue, name: sig.venue_name }, verified: { ...s.verified, venue: true } } : s;
+});
+
 /** All schools, built-in and custom. */
-export function allSchools(): School[] { return [...(schoolDb.schools as School[]), ...custom]; }
+export function allSchools(): School[] { return [...builtIn, ...custom]; }
 /** One school by id; throws on an unknown id so data errors surface early. */
 export function school(id: string): School {
   const s = allSchools().find(x => x.id === id);

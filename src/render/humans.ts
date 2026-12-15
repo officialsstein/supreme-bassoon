@@ -27,7 +27,23 @@ const URLS = {
 };
 
 /** Rest-pose data for one body: where each vertex sits in metres, used to cut garments. */
-interface BodyRest { mesh: THREE.SkinnedMesh; pos: Float32Array; ratio: number; height: number }
+interface BodyRest { mesh: THREE.SkinnedMesh; geo: THREE.BufferGeometry; pos: Float32Array; ratio: number; height: number }
+
+/**
+ * Body types baked from the base mesh. The source character is a comic-book superhero; real
+ * high-school players are long and lean, so each type pulls every vertex toward its bone's axis
+ * (limbs) or the body's centre line (torso) by these factors, blended by the skin weights.
+ * 1 = unchanged. Hands, feet and heads are never changed.
+ */
+export const BODY_TYPES = {
+  /** Guards and wings: long, narrow, little upper-body bulk. */
+  lean: { shoulder: 0.82, upperarm: 0.7, lowerarm: 0.78, clavicle: 0.82, thigh: 0.8, calf: 0.84, neck: 0.8, torsoX: 0.82, torsoZ: 0.8, pelvis: 0.88 },
+  /** Forwards and centres: still a teenager's frame, a little more filled out. */
+  athletic: { shoulder: 0.88, upperarm: 0.8, lowerarm: 0.85, clavicle: 0.88, thigh: 0.86, calf: 0.9, neck: 0.86, torsoX: 0.88, torsoZ: 0.9, pelvis: 0.92 },
+  /** Adults in street clothes: officials, coaches, staff. */
+  average: { shoulder: 0.94, upperarm: 0.82, lowerarm: 0.88, clavicle: 0.9, thigh: 0.92, calf: 0.94, neck: 0.88, torsoX: 0.93, torsoZ: 1.0, pelvis: 0.98 },
+} as const;
+export type BodyType = keyof typeof BODY_TYPES;
 
 /** Everything loaded once and shared by every character. */
 export interface HumanLib {
@@ -37,6 +53,7 @@ export interface HumanLib {
   crowd: GLTF;
   clips: Map<string, THREE.AnimationClip>;
   garments: Map<string, THREE.BufferGeometry>;
+  variants: Map<string, BodyRest>;
 }
 
 let lib: HumanLib | null = null;
@@ -56,7 +73,7 @@ export function loadHumans(): Promise<HumanLib | null> {
       for (const c of [...a.animations, ...b.animations]) clips.set(c.name, c);
       const hairs = new Map<string, THREE.SkinnedMesh>();
       hair.scenes.forEach((sc) => sc.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) hairs.set(sc.name, o as THREE.SkinnedMesh); }));
-      lib = { body: { male, female }, rest: { male: restOf(male), female: restOf(female) }, hair: hairs, crowd, clips, garments: new Map() };
+      lib = { body: { male, female }, rest: { male: restOf(male), female: restOf(female) }, hair: hairs, crowd, clips, garments: new Map(), variants: new Map() };
       return lib;
     })
     .catch((e: unknown) => { console.warn('human models unavailable, using primitive figures', e); return null; });
@@ -89,7 +106,82 @@ function restOf(g: GLTF): BodyRest {
   const raw = mesh.geometry.attributes.position as THREE.BufferAttribute;
   const ra = new THREE.Vector3().fromBufferAttribute(raw, ti), rb = new THREE.Vector3().fromBufferAttribute(raw, bi);
   const ratio = (top - bot) / Math.max(1e-6, ra.distanceTo(rb));
-  return { mesh, pos, ratio, height: top - bot };
+  return { mesh, geo: mesh.geometry, pos, ratio, height: top - bot };
+}
+
+const LIMB_CHILD: Record<string, string> = {
+  thigh_l: 'calf_l', calf_l: 'foot_l', thigh_r: 'calf_r', calf_r: 'foot_r',
+  upperarm_l: 'lowerarm_l', lowerarm_l: 'hand_l', upperarm_r: 'lowerarm_r', lowerarm_r: 'hand_r',
+  clavicle_l: 'upperarm_l', clavicle_r: 'upperarm_r', neck_01: 'Head',
+};
+
+/**
+ * One body type's geometry and rest positions (cached on the library). Returns the original body
+ * unchanged if the mesh's raw-to-world mapping cannot be recovered exactly.
+ */
+export function bodyVariant(L: HumanLib, gender: Gender, type: BodyType): BodyRest {
+  const key = gender + ':' + type;
+  const hit = L.variants.get(key); if (hit) return hit;
+  const R = L.rest[gender], mesh = R.mesh, src = mesh.geometry, P = R.pos;
+  const raw = src.attributes.position as THREE.BufferAttribute, n = raw.count;
+  // Raw (quantised) -> world is one affine map in the rest pose: recover it from four spread vertices.
+  const pick = [0, 0, 0, 0];
+  for (let i = 0; i < n; i++) {
+    if (P[i * 3 + 1] > P[pick[0] * 3 + 1]) pick[0] = i;
+    if (P[i * 3 + 1] < P[pick[1] * 3 + 1]) pick[1] = i;
+    if (P[i * 3] > P[pick[2] * 3]) pick[2] = i;
+    if (P[i * 3 + 2] > P[pick[3] * 3 + 2]) pick[3] = i;
+  }
+  const mr = new THREE.Matrix4(), mw = new THREE.Matrix4(), v = new THREE.Vector3();
+  const cr: number[] = [], cw: number[] = [];
+  for (const i of pick) { v.fromBufferAttribute(raw, i); cr.push(v.x, v.y, v.z, 1); cw.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], 1); }
+  mr.fromArray(cr); mw.fromArray(cw);
+  if (Math.abs(mr.determinant()) < 1e-12) { L.variants.set(key, R); return R; }
+  const A = mw.clone().multiply(mr.clone().invert()), Ainv = A.clone().invert();
+  let err = 0;
+  for (let i = 0; i < n; i += 37) { v.fromBufferAttribute(raw, i).applyMatrix4(A); err = Math.max(err, Math.abs(v.x - P[i * 3]) + Math.abs(v.y - P[i * 3 + 1]) + Math.abs(v.z - P[i * 3 + 2])); }
+  if (err > 0.004) { console.warn('body variant: rest mapping not affine, keeping base body', err); L.variants.set(key, R); return R; }
+  // Bone axes in the rest pose (world metres).
+  const bones = mesh.skeleton.bones, F = BODY_TYPES[type] as Record<string, number>;
+  const bpos = bones.map((b) => b.getWorldPosition(new THREE.Vector3()));
+  const byName = new Map(bones.map((b, i) => [b.name, i]));
+  const factor = (name: string): number => {
+    const base = name.replace(/_[lr]$/, '').replace(/_\d+$/, '');
+    if (base === 'neck') return F.neck;
+    return F[base] ?? 1;
+  };
+  const si = src.attributes.skinIndex as THREE.BufferAttribute, sw = src.attributes.skinWeight as THREE.BufferAttribute;
+  const out = new Float32Array(n * 3), wpos = new Float32Array(n * 3);
+  const a = new THREE.Vector3(), d = new THREE.Vector3(), q = new THREE.Vector3(), disp = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+    disp.set(0, 0, 0);
+    for (let c = 0; c < 4; c++) {
+      const w = sw.getComponent(i, c); if (w <= 0) continue;
+      const bi = si.getComponent(i, c), name = bones[bi]?.name ?? '';
+      if (/^(pelvis|spine_0\d)$/.test(name)) {
+        const fx = name === 'pelvis' ? F.pelvis : F.torsoX, fz = name === 'pelvis' ? F.pelvis : F.torsoZ;
+        disp.x += w * x * (fx - 1); disp.z += w * (z - bpos[bi].z) * (fz - 1);
+        continue;
+      }
+      const ch = LIMB_CHILD[name]; if (!ch) continue;
+      const f = factor(name); if (f === 1) continue;
+      const ci = byName.get(ch); if (ci === undefined) continue;
+      a.copy(bpos[bi]); d.subVectors(bpos[ci], a); const len2 = d.lengthSq(); if (len2 < 1e-8) continue;
+      const t = THREE.MathUtils.clamp(((x - a.x) * d.x + (y - a.y) * d.y + (z - a.z) * d.z) / len2, -0.25, 1.25);
+      q.copy(a).addScaledVector(d, t);
+      disp.x += w * (x - q.x) * (f - 1); disp.y += w * (y - q.y) * (f - 1); disp.z += w * (z - q.z) * (f - 1);
+    }
+    const X = x + disp.x, Y = y + disp.y, Z = z + disp.z;
+    wpos[i * 3] = X; wpos[i * 3 + 1] = Y; wpos[i * 3 + 2] = Z;
+    v.set(X, Y, Z).applyMatrix4(Ainv); out[i * 3] = v.x; out[i * 3 + 1] = v.y; out[i * 3 + 2] = v.z;
+  }
+  const geo = src.clone();
+  geo.setAttribute('position', new THREE.BufferAttribute(out, 3));
+  geo.computeBoundingSphere();
+  const res: BodyRest = { mesh, geo, pos: wpos, ratio: R.ratio, height: R.height };
+  L.variants.set(key, res);
+  return res;
 }
 
 // ---------------------------------------------------------------------------------------- garments
@@ -97,69 +189,113 @@ function restOf(g: GLTF): BodyRest {
 /** A region of the body (metres, rest pose, y up, figure facing +z) and how far cloth stands off it. */
 export interface GarmentSpec {
   key: string;
-  /** Does the triangle with this centroid belong to the garment? `h` is the body height. */
-  keep(x: number, y: number, z: number, h: number): boolean;
+  /**
+   * Signed field, roughly metres: > 0 inside the garment. Triangles are clipped exactly along the
+   * zero line, so necklines, armholes and hems are clean curves rather than a torn triangle edge.
+   * `h` is the body height.
+   */
+  field(x: number, y: number, z: number, h: number): number;
   /** Stand-off from the skin in metres at this point. */
   inflate(x: number, y: number, z: number, h: number): number;
   /** Wrap UVs (u round the body from the right side seam, v up the garment between these heights). */
   vRange?: [number, number];
 }
 
-const ax = Math.abs;
+const ax = Math.abs, mn = Math.min, mx = Math.max;
+const band = (y: number, lo: number, hi: number): number => mn(y - lo, hi - y);
+/** Elliptical hole (neck opening): positive outside it. */
+const hole = (x: number, y: number, cy: number, rx: number, ry: number): number => (Math.hypot(x / rx, (y - cy) / ry) - 1) * mn(rx, ry);
 /** The garments the game dresses people in. Heights are fractions of body height. */
 export const GARMENTS = {
-  tank: { key: 'tank', keep: (x, y, z, h) => y > 0.555 * h && y < 0.835 * h && (y < 0.735 * h ? ax(x) < 0.26 : ax(x) < 0.125 + (0.835 * h - y) * 0.25) && !(y > 0.79 * h && z > 0.03 && ax(x) < 0.07), inflate: (_x, y, _z, h) => 0.014 + (y < 0.62 * h ? 0.012 : 0), vRange: [0.555, 0.835] },
-  tee: { key: 'tee', keep: (x, y, _z, h) => y > 0.545 * h && y < 0.845 * h && ax(x) < (y > 0.7 * h ? 0.36 : 0.26) && !(y > 0.815 * h && ax(x) < 0.075), inflate: () => 0.014, vRange: [0.545, 0.845] },
-  longsleeve: { key: 'longsleeve', keep: (x, y, _z, h) => y > 0.54 * h && y < 0.848 * h && ax(x) < (y > 0.68 * h ? 0.69 : 0.26) && !(y > 0.825 * h && ax(x) < 0.07), inflate: () => 0.016, vRange: [0.54, 0.848] },
-  shorts: { key: 'shorts', keep: (x, y, _z, h) => y > 0.262 * h && y < 0.6 * h && ax(x) < 0.3, inflate: (_x, y, _z, h) => 0.022 + Math.min(0.045, Math.max(0, 0.5 * h - y) * 0.22), vRange: [0.262, 0.6] },
-  pants: { key: 'pants', keep: (x, y, _z, h) => y > 0.045 * h && y < 0.6 * h && ax(x) < 0.3, inflate: () => 0.012, vRange: [0.045, 0.6] },
-  jeans: { key: 'jeans', keep: (x, y, _z, h) => y > 0.05 * h && y < 0.58 * h && ax(x) < 0.3, inflate: () => 0.008, vRange: [0.05, 0.58] },
-  socksLow: { key: 'socksLow', keep: (_x, y, _z, h) => y > 0.03 * h && y < 0.085 * h, inflate: () => 0.006 },
-  socksHigh: { key: 'socksHigh', keep: (_x, y, _z, h) => y > 0.03 * h && y < 0.2 * h, inflate: () => 0.006 },
-  shoes: { key: 'shoes', keep: (_x, y, _z, h) => y < 0.052 * h, inflate: (_x, y) => 0.012 + (y < 0.02 ? 0.006 : 0) },
-  sleeveL: { key: 'sleeveL', keep: (x, y, _z, h) => x > 0.24 && x < 0.71 && y > 0.7 * h, inflate: () => 0.005 },
-  sleeveR: { key: 'sleeveR', keep: (x, y, _z, h) => x < -0.24 && x > -0.71 && y > 0.7 * h, inflate: () => 0.005 },
-  legSleeve: { key: 'legSleeve', keep: (_x, y, _z, h) => y > 0.075 * h && y < 0.27 * h, inflate: () => 0.005 },
-  kneePad: { key: 'kneePad', keep: (_x, y, _z, h) => y > 0.255 * h && y < 0.31 * h, inflate: () => 0.01 },
-  headband: { key: 'headband', keep: (_x, y, _z, h) => y > 0.952 * h && y < 0.972 * h, inflate: () => 0.006 },
+  tank: {
+    key: 'tank',
+    field: (x, y, z, h) => mn(band(y, 0.555 * h, 0.835 * h), 0.26 - ax(x), 0.118 + (0.835 * h - y) * 0.6 - ax(x),
+      z > 0 ? hole(x, y, 0.84 * h, 0.085, 0.055 * h) : hole(x, y, 0.84 * h, 0.08, 0.03 * h)),
+    inflate: (_x, y, z, h) => 0.013 + (y < 0.65 * h ? 0.01 : 0) + mx(0, z) * 0.05, vRange: [0.555, 0.835],
+  },
+  tee: { key: 'tee', field: (x, y, _z, h) => mn(band(y, 0.545 * h, 0.845 * h), mx(0.26 - ax(x), mn(0.36 - ax(x), y - 0.7 * h)), hole(x, y, 0.85 * h, 0.08, 0.03 * h)), inflate: () => 0.014, vRange: [0.545, 0.845] },
+  longsleeve: { key: 'longsleeve', field: (x, y, _z, h) => mn(band(y, 0.54 * h, 0.848 * h), mx(0.26 - ax(x), mn(0.69 - ax(x), y - 0.68 * h)), hole(x, y, 0.852 * h, 0.075, 0.025 * h)), inflate: () => 0.016, vRange: [0.54, 0.848] },
+  shorts: { key: 'shorts', field: (x, y, _z, h) => mn(band(y, 0.262 * h, 0.6 * h), 0.3 - ax(x)), inflate: (_x, y, _z, h) => 0.016 + mn(0.026, mx(0, 0.5 * h - y) * 0.16), vRange: [0.262, 0.6] },
+  pants: { key: 'pants', field: (x, y, _z, h) => mn(band(y, 0.045 * h, 0.6 * h), 0.3 - ax(x)), inflate: () => 0.012, vRange: [0.045, 0.6] },
+  jeans: { key: 'jeans', field: (x, y, _z, h) => mn(band(y, 0.05 * h, 0.58 * h), 0.3 - ax(x)), inflate: () => 0.008, vRange: [0.05, 0.58] },
+  socksLow: { key: 'socksLow', field: (_x, y, _z, h) => band(y, 0.03 * h, 0.085 * h), inflate: () => 0.006 },
+  socksHigh: { key: 'socksHigh', field: (_x, y, _z, h) => band(y, 0.03 * h, 0.2 * h), inflate: () => 0.006 },
+  shoes: { key: 'shoes', field: (_x, y, _z, h) => 0.052 * h - y, inflate: (_x, y) => 0.012 + (y < 0.02 ? 0.006 : 0) },
+  sleeveL: { key: 'sleeveL', field: (x, y, _z, h) => mn(x - 0.24, 0.71 - x, y - 0.7 * h), inflate: () => 0.005 },
+  sleeveR: { key: 'sleeveR', field: (x, y, _z, h) => mn(-x - 0.24, 0.71 + x, y - 0.7 * h), inflate: () => 0.005 },
+  legSleeve: { key: 'legSleeve', field: (_x, y, _z, h) => band(y, 0.075 * h, 0.27 * h), inflate: () => 0.005 },
+  kneePad: { key: 'kneePad', field: (_x, y, _z, h) => band(y, 0.255 * h, 0.31 * h), inflate: () => 0.01 },
+  headband: { key: 'headband', field: (_x, y, _z, h) => band(y, 0.952 * h, 0.972 * h), inflate: () => 0.006 },
 } satisfies Record<string, GarmentSpec>;
 export type GarmentKey = keyof typeof GARMENTS;
 
-/** Cuts (and caches) one garment's geometry from a body. */
-export function garmentGeometry(L: HumanLib, gender: Gender, spec: GarmentSpec): THREE.BufferGeometry {
-  const key = gender + ':' + spec.key;
+/** One vertex while clipping: raw position, normal, rest position (metres), skin influences. */
+interface CV { p: [number, number, number]; n: [number, number, number]; r: [number, number, number]; si: number[]; sw: number[] }
+
+function lerpCV(a: CV, b: CV, t: number): CV {
+  const L = (u: number, v: number): number => u + (v - u) * t;
+  const w = new Map<number, number>();
+  a.si.forEach((s, k) => w.set(s, (w.get(s) ?? 0) + a.sw[k] * (1 - t)));
+  b.si.forEach((s, k) => w.set(s, (w.get(s) ?? 0) + b.sw[k] * t));
+  const top = [...w.entries()].sort((p, q) => q[1] - p[1]).slice(0, 4);
+  const sum = top.reduce((s, e) => s + e[1], 0) || 1;
+  while (top.length < 4) top.push([0, 0]);
+  return {
+    p: [L(a.p[0], b.p[0]), L(a.p[1], b.p[1]), L(a.p[2], b.p[2])],
+    n: [L(a.n[0], b.n[0]), L(a.n[1], b.n[1]), L(a.n[2], b.n[2])],
+    r: [L(a.r[0], b.r[0]), L(a.r[1], b.r[1]), L(a.r[2], b.r[2])],
+    si: top.map((e) => e[0]), sw: top.map((e) => e[1] / sum),
+  };
+}
+
+/** Cuts (and caches) one garment's geometry from a body: triangles clipped to the garment's field. */
+export function garmentGeometry(L: HumanLib, gender: Gender, spec: GarmentSpec, type: BodyType = 'average'): THREE.BufferGeometry {
+  const key = gender + ':' + type + ':' + spec.key;
   const hit = L.garments.get(key); if (hit) return hit;
-  const R = L.rest[gender], src = R.mesh.geometry;
-  const geo = src.index ? src.toNonIndexed() : src.clone();
-  const n = geo.attributes.position.count;
-  const map = src.index ? src.index.array : null;
+  const R = bodyVariant(L, gender, type), src = R.geo;
+  const idx = src.index ? src.index.array : null;
+  const nTri = (idx ? idx.length : src.attributes.position.count) / 3;
   const P = R.pos, h = R.height;
-  const restAt = (i: number): number => (map ? map[i] : i);
-  const pos = geo.attributes.position as THREE.BufferAttribute, nor = geo.attributes.normal as THREE.BufferAttribute;
-  const keepTri: number[] = [];
-  for (let t = 0; t < n; t += 3) {
-    let cx = 0, cy = 0, cz = 0;
-    for (let k = 0; k < 3; k++) { const r = restAt(t + k) * 3; cx += P[r]; cy += P[r + 1]; cz += P[r + 2]; }
-    if (spec.keep(cx / 3, cy / 3, cz / 3, h)) keepTri.push(t);
-  }
-  const outPos = new Float32Array(keepTri.length * 9), outNor = new Float32Array(keepTri.length * 9), outUv = new Float32Array(keepTri.length * 6);
-  const skI = geo.attributes.skinIndex as THREE.BufferAttribute, skW = geo.attributes.skinWeight as THREE.BufferAttribute;
-  const outSi = new Uint16Array(keepTri.length * 12), outSw = new Float32Array(keepTri.length * 12);
-  const nv = new THREE.Vector3(), pv = new THREE.Vector3();
-  const [v0, v1] = spec.vRange ?? [0, 1];
-  keepTri.forEach((t, ti) => {
-    const us: number[] = [];
+  const pos = src.attributes.position as THREE.BufferAttribute, nor = src.attributes.normal as THREE.BufferAttribute;
+  const skI = src.attributes.skinIndex as THREE.BufferAttribute, skW = src.attributes.skinWeight as THREE.BufferAttribute;
+  const fieldOf = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) fieldOf[i] = spec.field(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], h);
+  const mk = (i: number): CV => ({
+    p: [pos.getX(i), pos.getY(i), pos.getZ(i)], n: [nor.getX(i), nor.getY(i), nor.getZ(i)], r: [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]],
+    si: [0, 1, 2, 3].map((c) => skI.getComponent(i, c)), sw: [0, 1, 2, 3].map((c) => skW.getComponent(i, c)),
+  });
+  const tris: CV[][] = [];
+  for (let t = 0; t < nTri; t++) {
+    const vi = [0, 1, 2].map((k) => (idx ? idx[t * 3 + k] : t * 3 + k));
+    const f = vi.map((i) => fieldOf[i]);
+    if (f[0] <= 0 && f[1] <= 0 && f[2] <= 0) continue;
+    const v = vi.map(mk);
+    if (f[0] > 0 && f[1] > 0 && f[2] > 0) { tris.push(v); continue; }
+    // Sutherland-Hodgman against field >= 0.
+    const poly: CV[] = [];
     for (let k = 0; k < 3; k++) {
-      const i = t + k, o = ti * 3 + k, r = restAt(i) * 3;
-      const x = P[r], y = P[r + 1], z = P[r + 2];
-      nv.fromBufferAttribute(nor, i).normalize(); pv.fromBufferAttribute(pos, i);
-      pv.addScaledVector(nv, spec.inflate(x, y, z, h) / R.ratio);
-      outPos.set([pv.x, pv.y, pv.z], o * 3); outNor.set([nv.x, nv.y, nv.z], o * 3);
+      const a = v[k], b = v[(k + 1) % 3], fa = f[k], fb = f[(k + 1) % 3];
+      if (fa > 0) poly.push(a);
+      if ((fa > 0) !== (fb > 0)) poly.push(lerpCV(a, b, fa / (fa - fb)));
+    }
+    for (let k = 1; k + 1 < poly.length; k++) tris.push([poly[0], poly[k], poly[k + 1]]);
+  }
+  const outPos = new Float32Array(tris.length * 9), outNor = new Float32Array(tris.length * 9), outUv = new Float32Array(tris.length * 6);
+  const outSi = new Uint16Array(tris.length * 12), outSw = new Float32Array(tris.length * 12);
+  const nv = new THREE.Vector3();
+  const [v0, v1] = spec.vRange ?? [0, 1];
+  tris.forEach((tri, ti) => {
+    const us: number[] = [];
+    tri.forEach((c, k) => {
+      const o = ti * 3 + k, [x, y, z] = c.r;
+      nv.set(c.n[0], c.n[1], c.n[2]).normalize();
+      const off = spec.inflate(x, y, z, h) / R.ratio;
+      outPos.set([c.p[0] + nv.x * off, c.p[1] + nv.y * off, c.p[2] + nv.z * off], o * 3); outNor.set([nv.x, nv.y, nv.z], o * 3);
       const a = Math.atan2(x, z) / (Math.PI * 2) + 0.25;
       us.push(a - Math.floor(a));
       outUv[o * 2 + 1] = (y / h - v0) / Math.max(1e-3, v1 - v0);
-      for (let c = 0; c < 4; c++) { outSi[o * 4 + c] = skI.getComponent(i, c); outSw[o * 4 + c] = skW.getComponent(i, c); }
-    }
+      for (let q = 0; q < 4; q++) { outSi[o * 4 + q] = c.si[q]; outSw[o * 4 + q] = c.sw[q]; }
+    });
     // Triangles straddling the seam: lift the small u values over 1 (the texture repeats).
     const wrap = Math.max(...us) - Math.min(...us) > 0.5;
     for (let k = 0; k < 3; k++) outUv[(ti * 3 + k) * 2] = wrap && us[k] < 0.5 ? us[k] + 1 : us[k];
@@ -170,7 +306,6 @@ export function garmentGeometry(L: HumanLib, gender: Gender, spec: GarmentSpec):
   out.setAttribute('uv', new THREE.BufferAttribute(outUv, 2));
   out.setAttribute('skinIndex', new THREE.BufferAttribute(outSi, 4));
   out.setAttribute('skinWeight', new THREE.BufferAttribute(outSw, 4));
-  geo.dispose();
   L.garments.set(key, out);
   return out;
 }
@@ -206,10 +341,11 @@ export function tintedMaterial(map: THREE.Texture | null, tint: string, rough = 
 }
 
 /** Cloth: a colour or a wrap texture. */
-export function clothMaterial(c: string | THREE.Texture, rough = 0.85): THREE.Material {
-  const key = typeof c === 'string' ? 'c' + c + rough : 't' + c.uuid;
+export function clothMaterial(c: string | THREE.Texture, rough = 0.85, normal?: THREE.Texture): THREE.Material {
+  const key = (typeof c === 'string' ? 'c' + c + rough : 't' + c.uuid) + (normal ? 'n' + normal.uuid : '');
   const hit = matCache.get(key); if (hit) return hit;
   const m = typeof c === 'string' ? new THREE.MeshStandardMaterial({ color: c, roughness: rough }) : new THREE.MeshStandardMaterial({ map: c, roughness: rough });
+  if (normal) { m.normalMap = normal; m.normalScale.set(0.35, 0.35); m.roughness = Math.min(rough, 0.72); }
   matCache.set(key, m);
   return m;
 }
@@ -220,8 +356,10 @@ export function clothMaterial(c: string | THREE.Texture, rough = 0.85): THREE.Ma
 export interface HumanSpec {
   gender: Gender;
   heightFt: number;
-  /** Frame width, 0.85 (slight) .. 1.2 (heavy). */
+  /** Frame width, 0.85 (slight) .. 1.2 (heavy). Players stay near 1: their frame comes from `body`. */
   build: number;
+  /** Body type (default 'average'). */
+  body?: BodyType;
   skin: number; hair: number; hairColor: number;
   /** Adults only: a beard. */
   beard?: boolean;
@@ -235,11 +373,13 @@ const HAIR_STYLES: Record<Gender, string[]> = {
 };
 
 /** Mixer-driven humans keep these bones by name. */
-const BONES = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r'] as const;
+const BONES = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r',
+  'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'] as const;
 type BoneName = typeof BONES[number];
 
 const V = (): THREE.Vector3 => new THREE.Vector3();
 const _A = V(), _B = V(), _C = V(), _E = V(), _T = V(), _d = V(), _p = V(), _v1 = V(), _v2 = V();
+const _P = V(), _F = V(), _qf = new THREE.Quaternion();
 const _q = new THREE.Quaternion(), _qp = new THREE.Quaternion(), _qw = new THREE.Quaternion(), _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion();
 
 /** Rotates `bone` (in world space) so the point `from` moves toward `to`. */
@@ -311,15 +451,20 @@ export class Human {
   private look = V(); private lookW = 0;
   private spinYaw = 0;
   readonly heightFt: number;
+  private shoulder = 1;
 
   constructor(private L: HumanLib, spec: HumanSpec) {
     this.heightFt = spec.heightFt;
+    this.shoulder = BODY_TYPES[spec.body ?? 'average'].shoulder;
     const src = L.body[spec.gender];
     this.model = SkeletonUtils.clone(src.scene);
     const body = mainMesh(this.model);
-    const rest = L.rest[spec.gender];
+    const type = spec.body ?? 'average';
+    const rest = bodyVariant(L, spec.gender, type);
+    body.geometry = rest.geo;
     const s = (spec.heightFt / M2FT) / rest.height * M2FT;
-    const w = THREE.MathUtils.clamp(spec.build, 0.82, 1.25);
+    // Width varies a little; a big non-uniform scale shears bent limbs (bowed knees, long sideways arms).
+    const w = THREE.MathUtils.clamp(spec.build, 0.88, 1.15);
     this.model.scale.set(s * w, s, s * (0.5 + w * 0.5));
     const skinTone = SKIN_TONES[THREE.MathUtils.clamp(Math.round(spec.skin), 0, SKIN_TONES.length - 1)];
     const hairTone = HAIR_TONES[spec.hairColor % HAIR_TONES.length];
@@ -339,7 +484,7 @@ export class Human {
     }
     // Clothes.
     for (const it of spec.wear) {
-      const g = garmentGeometry(L, spec.gender, GARMENTS[it.g]);
+      const g = garmentGeometry(L, spec.gender, GARMENTS[it.g], type);
       this.attach(g, it.m, body);
     }
     this.root.add(this.model);
@@ -392,19 +537,20 @@ export class Human {
       case 'dejected': clip = vars(['Idle_Tired_Loop', 'Idle_No_Loop', 'Idle_Tired_Loop']); break;
       case 'huddle': clip = vars(['Idle_Talking_Loop', 'Idle_Loop', 'Idle_FoldArms_Loop']); break;
       case 'stumble': clip = vars(['Hit_Knockback', 'Hit_Chest', 'Hit_Stomach']); once = true; break;
+      // Jumps: the library's jump is a tuck jump, so legs are posed procedurally (see legIK).
       case 'shoot': case 'layup': case 'dunk': case 'jump': case 'block':
-        clip = airborne ? 'Jump_Loop' : p.actT < 0.25 ? 'Jump_Start' : (act === 'shoot' && p.y <= 0.05 ? 'Idle_Loop' : 'Jump_Start'); ts = 1.6; break;
+        clip = airborne ? 'Jump_Loop' : 'Idle_Loop'; break;
       case 'ft': clip = 'Idle_Loop'; break;
-      case 'boxout': clip = 'Crouch_Idle_Loop'; break;
+      case 'boxout': clip = 'Idle_Loop'; break;
       case 'steal': clip = p.hand > 0 ? 'Dodge_Right' : 'Dodge_Left'; once = true; ts = 1.4; break;
       default: break;
     }
     if (!clip) {
       const tired = p.energy < 0.3 && sp < 0.6 && !c.hasBall && !c.defending;
-      if (sp < 0.7) clip = c.defending ? 'Crouch_Idle_Loop' : tired ? 'Idle_Tired_Loop' : 'Idle_Loop';
+      if (sp < 0.7) clip = tired ? 'Idle_Tired_Loop' : 'Idle_Loop';
       else {
         const oct = ((Math.round(Math.atan2(side, fwd) / (Math.PI / 4)) % 8) + 8) % 8;
-        if (c.defending && sp < 10) { clip = CROUCH8[oct]; ts = THREE.MathUtils.clamp(sp / 4.5, 0.7, 2.2); }
+        if (c.defending && sp < 10) { clip = (sp < 5 ? WALK8 : JOG8)[oct]; ts = THREE.MathUtils.clamp(sp / (sp < 5 ? 4.2 : 10), 0.7, 1.8); }
         else if (sp < 5) { clip = WALK8[oct]; ts = THREE.MathUtils.clamp(sp / 4.6, 0.6, 1.5); }
         else if (sp > 16 && oct === 0 && !c.hasBall) { clip = 'Sprint_Loop'; ts = THREE.MathUtils.clamp(sp / 21, 0.8, 1.4); }
         else { clip = JOG8[oct]; ts = THREE.MathUtils.clamp(sp / 12, 0.7, 1.6); }
@@ -412,8 +558,11 @@ export class Human {
     }
     if (this.oneShot && this.cur && this.cur.isRunning() && clip !== this.oneShot && (act === 'stumble' || act === 'steal')) { /* let the one-shot finish */ }
     else this.play(clip, 0.18, ts, once);
+    this.resetProcedural();
     this.mixer.update(dt);
+    this.narrowShoulders();
     this.root.updateMatrixWorld(true);
+    this.legIK(fx, fz, rx, rz, 1, this.stanceFor(p, c, sp, airborne), airborne ? (act === 'layup' ? 2 : act === 'dunk' ? 3 : act === 'shoot' && p.style === 'fade' ? 4 : 1) : 0, p.hand);
     this.armGoals(p, c, fx, fz, rx, rz);
     this.applyIK(dt);
   }
@@ -434,7 +583,10 @@ export class Human {
     this.lookW = 0;
     const act = p.act;
     if (c.hasBall) {
-      if (act === 'shoot' || act === 'ft' || act === 'inbound' || act === 'pass' || act === 'layup' || act === 'dunk' || b.y > H * 0.5) {
+      if (act === 'dunk' && p.style === 'tomahawk' && p.y > 0.4) {
+        // Tomahawk: the ball cocked back behind the head with one hand.
+        atPt(dom, b.x - fx * 0.25, b.y - 0.25, b.z - fz * 0.25, 1); at(off, 0.8, -domS * 0.8, H * 0.95, 0.7);
+      } else if (act === 'shoot' || act === 'ft' || act === 'inbound' || act === 'pass' || act === 'layup' || act === 'dunk' || b.y > H * 0.5) {
         // Both hands on the ball: shooting hand behind and under it, guide hand on the side.
         atPt(dom, b.x - fx * 0.32 + rx * domS * 0.1, b.y - 0.28, b.z - fz * 0.32 + rz * domS * 0.1, 1);
         atPt(off, b.x - rx * domS * 0.42, b.y, b.z - rz * domS * 0.42, 0.9);
@@ -450,11 +602,19 @@ export class Human {
       const released = b.mode === 'air' && toBall < 12;
       switch (act) {
         case 'shoot': case 'ft':
+          if (!released) break;
+          if (p.style === 'hook') { at(dom, 0.3, domS * 0.45, H * 1.26, 1); at(off, 0.6, -domS * 1.2, H * 0.7, 0.8); }
+          else if (p.style === 'floater') { at(dom, 1.1, domS * 0.2, H * 1.18, 1); at(off, 0.3, -domS * 1.1, H * 0.85, 0.7); }
           // Follow-through: shooting arm up and out toward the rim, wrist snapped; guide hand up.
-          if (released) { at(dom, 1.3, domS * 0.25, H * 1.12, 1); at(off, 0.7, -domS * 0.55, H * 1.0, 0.8); this.look.set(c.rim.x, c.rim.y, c.rim.z); this.lookW = 0.6; }
+          else { at(dom, p.style === 'fade' ? 1.0 : 1.3, domS * 0.25, H * 1.12, 1); at(off, 0.7, -domS * 0.55, H * 1.0, 0.8); }
+          this.look.set(c.rim.x, c.rim.y, c.rim.z); this.lookW = 0.6;
           break;
         case 'layup': case 'dunk':
-          atPt(dom, c.rim.x, Math.max(c.rim.y - 0.6, y0 + H * 1.1), c.rim.z, 0.9); at(off, 0.6, -domS * 0.6, H * 0.75, 0.5); break;
+          if (p.style === 'dunk2') { atPt(gl, c.rim.x - rx * 0.4, c.rim.y + 0.3, c.rim.z - rz * 0.4, 1); atPt(gr, c.rim.x + rx * 0.4, c.rim.y + 0.3, c.rim.z + rz * 0.4, 1); }
+          else if (p.style === 'reverse') { atPt(dom, c.rim.x, Math.max(c.rim.y - 0.3, y0 + H * 1.15), c.rim.z, 0.95); at(off, -0.2, -domS * 0.9, H * 0.9, 0.6); }
+          else { atPt(dom, c.rim.x, Math.max(c.rim.y - (p.style === 'tomahawk' || p.style === 'dunk1' ? -0.2 : 0.6), y0 + H * 1.1), c.rim.z, 0.95); at(off, 0.6, -domS * 0.6, H * (p.style === 'euro' ? 0.6 : 0.75), 0.5); }
+          this.look.set(c.rim.x, c.rim.y, c.rim.z); this.lookW = 0.5;
+          break;
         case 'block': case 'jump': {
           const reachBall = b.mode === 'air' && toBall < 6;
           if (reachBall) { atPt(dom, b.x, Math.max(b.y, y0 + H), b.z, 1); at(off, 0.4, -domS * 0.5, H * 1.15, 0.9); }
@@ -511,6 +671,91 @@ export class Human {
   }
   private lastTarget: [THREE.Vector3 | null, THREE.Vector3 | null] = [null, null];
 
+  /**
+   * How low the hips sit, 0 (upright) .. 1 (deep). Defenders sit in a stance, ball handlers stay
+   * low, rebounders load up; a jump shooter dips before take-off.
+   */
+  private stanceFor(p: MP, c: PlayerCtx, sp: number, airborne: boolean): number {
+    if (airborne || p.act === 'sit' || p.act === 'celebrate' || p.act === 'stumble') return 0;
+    const a = p.act;
+    if (a === 'shoot' || a === 'layup' || a === 'dunk' || a === 'jump' || a === 'block') {
+      // Load: dip to ~0.12 s, rise through take-off.
+      const t = p.actT;
+      return t < 0.14 ? 0.15 + t / 0.14 * 0.55 : Math.max(0, 0.7 - (t - 0.14) * 7);
+    }
+    if (a === 'boxout') return 0.75;
+    if (a === 'ft' || a === 'inbound' || a === 'huddle' || a === 'dejected') return 0.05;
+    if (c.defending) return sp > 12 ? 0.25 : 0.6;
+    if (c.hasBall) return sp > 14 ? 0.2 : 0.38;
+    return sp > 12 ? 0.08 : 0.18;
+  }
+
+  /**
+   * Legs. Keeps each ankle where the clip put it (on the ground) while the hips drop into a
+   * stance, and swings the knee into the plane of the body's forward direction, turned out a
+   * little like real feet: knees bend forward over the toes and never cave in, splay sideways or
+   * bend backwards. In the air (`air` 1 jumper, 2 layup, 3 dunk) the legs are posed instead of the
+   * library's tuck jump: nearly straight for a jumper, the lead knee driven up on a layup, kicked
+   * back on a dunk. Foot orientation from the clip is preserved.
+   */
+  private legIK(fx: number, fz: number, rx: number, rz: number, w: number, stance: number, air: number, hand: number): void {
+    const B = this.bones, H = this.heightFt;
+    if (!B.thigh_l || !B.thigh_r || !B.calf_l || !B.calf_r || !B.foot_l || !B.foot_r) return;
+    this.stanceS += (stance - this.stanceS) * 0.25;
+    const legs = [[B.thigh_l, B.calf_l, B.foot_l, -1], [B.thigh_r, B.calf_r, B.foot_r, 1]] as const;
+    // Ankles before the hips move (the clip's footwork), and leg length.
+    legs.forEach(([, , foot], i) => foot.getWorldPosition(this.ank[i]));
+    B.thigh_l.getWorldPosition(_A); B.calf_l.getWorldPosition(_B);
+    const legLen = _A.distanceTo(_B) + _B.distanceTo(this.ank[0]);
+    const drop = air ? 0 : this.stanceS * H * 0.11;
+    if (drop > 0.001) {
+      this.model.position.y = -drop;
+      // Lean the trunk forward a little in a stance so the head stays over the feet.
+      if (B.spine_01) { _q.setFromAxisAngle(_v1.set(fz, 0, -fx), this.stanceS * 0.28); B.spine_01.getWorldQuaternion(_qw); B.spine_01.parent!.getWorldQuaternion(_qp); B.spine_01.quaternion.copy(_qp.invert().multiply(_q.multiply(_qw))); }
+      this.root.updateMatrixWorld(true);
+    } else if (this.model.position.y !== 0) { this.model.position.y = 0; this.root.updateMatrixWorld(true); }
+    if (air === 4 && B.spine_01) {
+      // Fadeaway: the trunk leans back away from the defender.
+      _q.setFromAxisAngle(_v1.set(fz, 0, -fx), -0.3); B.spine_01.getWorldQuaternion(_qw); B.spine_01.parent!.getWorldQuaternion(_qp);
+      B.spine_01.quaternion.copy(_qp.invert().multiply(_q.multiply(_qw))); this.root.updateMatrixWorld(true);
+    }
+    legs.forEach(([thigh, calf, foot, side], i) => {
+      thigh.getWorldPosition(_A);
+      foot.getWorldQuaternion(_qf);
+      if (air) {
+        // Air poses relative to the hip.
+        const lead = air === 2 && side === -hand; // layup: knee of the non-shooting side drives up
+        const down = air === 1 ? 0.95 : air === 3 ? 0.82 : air === 4 ? 0.9 : lead ? 0.5 : 0.9;
+        const fwd = air === 1 ? 0.1 : air === 3 ? -0.3 : air === 4 ? 0.32 : lead ? 0.38 : -0.12;
+        _F.set(_A.x + fx * fwd * legLen + rx * side * 0.06 * legLen, _A.y - down * legLen, _A.z + fz * fwd * legLen + rz * side * 0.06 * legLen);
+      } else _F.copy(this.ank[i]);
+      _P.addVectors(_A, _F).multiplyScalar(0.5);
+      _P.x += (fx + rx * side * 0.21) * H * 0.5; _P.z += (fz + rz * side * 0.21) * H * 0.5;
+      solveTwoBone(thigh, calf, foot, _F, _P, w);
+      foot.parent!.getWorldQuaternion(_qp);
+      foot.quaternion.copy(_qp.invert().multiply(_qf));
+      foot.updateMatrixWorld(true);
+    });
+  }
+  private stanceS = 0;
+  private spineBase: THREE.Quaternion | null = null;
+  private armBase: THREE.Vector3[] = [];
+  /**
+   * Bones the clips may not key are reset to their bind pose before the mixer runs, so procedural
+   * layers never accumulate. The shoulder joints are then pulled in along the collarbone
+   * (narrower shoulders than the superhero base skeleton): `narrowShoulders` runs after the mixer.
+   */
+  private resetProcedural(): void {
+    const B = this.bones, sp = B.spine_01;
+    if (sp) { if (!this.spineBase) this.spineBase = sp.quaternion.clone(); else sp.quaternion.copy(this.spineBase); }
+    [B.upperarm_l, B.upperarm_r].forEach((u, i) => { if (!u) return; if (!this.armBase[i]) this.armBase[i] = u.position.clone(); else u.position.copy(this.armBase[i]); });
+  }
+  private narrowShoulders(): void {
+    if (this.shoulder === 1) return;
+    for (const u of [this.bones.upperarm_l, this.bones.upperarm_r]) if (u) u.position.multiplyScalar(this.shoulder);
+  }
+  private ank = [V(), V()];
+
   /** Turns neck and head toward a world point, at most ~70 degrees from the body's facing. */
   private lookAt(pt: THREE.Vector3, w: number): void {
     const head = this.bones.Head, neck = this.bones.neck_01;
@@ -542,8 +787,11 @@ export class Human {
     else if (mode === 6) clip = 'Idle_FoldArms_Loop';
     else if (mode === 7) clip = 'Idle_Talking_Loop';
     this.play(clip, 0.25, ts);
+    this.resetProcedural();
     this.mixer.update(dt);
+    this.narrowShoulders();
     this.root.updateMatrixWorld(true);
+    this.legIK(Math.cos(face), Math.sin(face), -Math.sin(face), Math.cos(face), 1, 0, 0, 1);
     const [gl, gr] = this.goals; gl.target = gr.target = null;
     const fx = Math.cos(face), fz = Math.sin(face), rx = -fz, rz = fx, H = this.heightFt;
     const at = (g: ArmGoal, f: number, s: number, y: number, w: number): void => { g.target = (g.target ?? V()).set(x + fx * f + rx * s, y, z + fz * f + rz * s); g.w = w; };

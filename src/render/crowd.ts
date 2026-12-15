@@ -10,7 +10,7 @@ import type { School } from '../data/db';
 import { makeRng, type Rng } from '../core/rng';
 import type { Seat } from './gym';
 import type { HumanLib } from './humans';
-import { CROWD_TYPES, POSE, POSE_COUNT, SIT_HEIGHT_FT, crowdGeometries, crowdMaterial } from './crowd_humans';
+import { CROWD_TYPES, POSE, POSE_COUNT, SITTING, SIT_HEIGHT_FT, crowdGeometries, crowdMaterial } from './crowd_humans';
 
 /** Student-section themes (the shirt colours the section wears). */
 export type CrowdTheme = 'school-colors' | 'white-out' | 'black-out' | 'pink-out' | 'hawaiian' | 'neon' | 'jersey' | 'pajama';
@@ -45,7 +45,7 @@ export class Crowd {
   // people
   private type!: Uint8Array; private colors!: Float32Array; private scale!: Float32Array;
   private poseMeshes: THREE.InstancedMesh[][] = [];
-  private signs: { mesh: THREE.Mesh; seat: number }[] = [];
+  private signs: { mesh: THREE.Object3D; seat: number }[] = [];
 
   /**
    * @param fill attendance 0..1 (empty seats are skipped)
@@ -114,7 +114,9 @@ export class Crowd {
     const c = new THREE.Color();
     for (let i = 0; i < n; i++) {
       const female = rng() < 0.5;
-      const t = (female ? 2 : 0) + (rng() < 0.5 ? 1 : 0);
+      // Six body types: two of each gender's short styles plus a long-haired male and a parted-hair female.
+      const r3 = rng();
+      const t = female ? (r3 < 0.36 ? 2 : r3 < 0.7 ? 3 : 5) : (r3 < 0.4 ? 0 : r3 < 0.8 ? 1 : 4);
       this.type[i] = t; perType[t]++;
       const o = i * 13;
       c.set(shirts[i]).offsetHSL(0, 0, (rng() - 0.5) * 0.06); c.toArray(this.colors, o);
@@ -146,10 +148,43 @@ export class Crowd {
     let k = 0;
     for (let i = 0; i < n && this.signs.length < 18; i++) {
       if (this.kind[i] !== 0 || rng() > 0.07) continue;
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshLambertMaterial({ map: signTexture(words[k++ % words.length], home, rng), side: THREE.DoubleSide }));
+      const mesh = board(new THREE.PlaneGeometry(4.2, 2.1), signTexture(words[k++ % words.length], home, rng));
       this.group.add(mesh); this.signs.push({ mesh, seat: i });
     }
+    // Front row of the student section: one big letter board per fan, spelling the mascot.
+    const word = (home.mascot.replace(/[^A-Za-z]/g, '').length <= 10 ? home.mascot : home.name.split(/\s+/)[0]).replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 10);
+    const front: number[] = [];
+    for (let i = 0; i < n; i++) if (this.kind[i] === 0 && this.seats[i].row === 0) front.push(i);
+    if (front.length >= word.length && word.length >= 3) {
+      // Order along the viewer's right as seen from the floor (the board faces the court).
+      const f0 = this.seats[front[0]].face, rx = Math.cos(f0), rz = -Math.sin(f0);
+      front.sort((a, b) => (this.seats[a].x * rx + this.seats[a].z * rz) - (this.seats[b].x * rx + this.seats[b].z * rz));
+      const start = Math.floor((front.length - word.length) / 2);
+      const bg = home.colors.primary.toLowerCase() === '#ffffff' ? home.colors.secondary : home.colors.primary;
+      const order = [...word];
+      order.forEach((ch, k) => {
+        const mesh = board(new THREE.PlaneGeometry(1.6, 2.0), letterTexture(ch, bg));
+        this.group.add(mesh); this.letters.push({ mesh, seat: front[start + k] });
+      });
+    }
   }
+  private letters: { mesh: THREE.Object3D; seat: number }[] = [];
+
+  /** Home fans' dismay (hands on heads) 0..1, decays. */
+  shock = 0;
+  /** Student section taunting a visiting miss (pointing) 0..1, decays. */
+  taunt = 0;
+  /** Phones up (a dunk, a big moment) 0..1, decays. */
+  phones = 0;
+  private tension = 0;
+
+  /** A missed shot: a home miss late in a close game stuns the home side; a visiting miss gets pointed at. */
+  onMiss(team: 0 | 1, tension: number): void {
+    if (team === 0 && tension > 0.35) this.shock = Math.min(1, this.shock + 0.8);
+    if (team === 1) this.taunt = Math.min(1, this.taunt + 0.7);
+  }
+  /** A dunk or a huge play: phones come out. */
+  onHighlight(): void { this.phones = 1; }
 
   /** Feeds a scoring reaction: team 0 home, 1 away; size 0..1. */
   react(team: 0 | 1, size: number): void {
@@ -162,6 +197,8 @@ export class Crowd {
     this.t += dt;
     const decay = Math.exp(-dt * 0.45);
     this.homeExcite *= decay; this.awayExcite *= decay;
+    const fast = Math.exp(-dt * 0.9);
+    this.shock *= fast; this.taunt *= fast; this.phones *= Math.exp(-dt * 0.35); this.tension = tension;
     this.excite = Math.max(0.15 + tension * 0.5, this.excite * decay);
     if (this.look === 'people') this.updatePeople(); else this.updateFigures();
   }
@@ -197,6 +234,7 @@ export class Crowd {
     bodies.instanceMatrix.needsUpdate = true; heads.instanceMatrix.needsUpdate = true;
   }
 
+  private warm = 0;
   /** Picks each fan's pose for this frame and packs the instance buffers. */
   private updatePeople(): void {
     const n = this.count, t = this.t;
@@ -208,18 +246,25 @@ export class Crowd {
       const ex = this.exOf(i), ph = this.phase[i];
       const standing = kd === 0 ? this.standBias[i] > 0.3 : this.standBias[i] * 0.4 + ex > 0.75;
       let pose: number; let hop = 0;
+      const r1 = (ph * 5.3) % 1; // per-fan fixed random 0..1
       if (standing) {
-        if (kd === 0 && this.distract) pose = Math.sin(t * 5 + ph) > 0 ? POSE.armsUp : POSE.fist;
+        // The student section's wave at a visiting free-throw shooter travels along the rows.
+        if (kd === 0 && this.distract) pose = r1 < 0.15 ? POSE.armsUp : Math.sin(t * 2.4 + s.x * 0.06) > 0 ? POSE.waveL : POSE.waveR;
+        else if (this.shock > 0.3 && kd !== 2 && r1 < 0.45 * this.shock) pose = POSE.handsOnHead;
+        else if (this.taunt > 0.3 && kd === 0 && r1 < 0.5 * this.taunt) pose = POSE.point;
+        else if (this.phones > 0.2 && r1 > 1 - 0.12 * this.phones) pose = POSE.phone;
         else if (ex > 0.7) { pose = Math.sin(t * 6 + ph) > -0.2 ? POSE.armsUp : POSE.fist; hop = Math.max(0, Math.sin(t * 8.5 + ph)) * 0.9 * ex; }
         else if (kd === 0 && beat >= 0) pose = beat ? POSE.clapA : POSE.clapB;
         else if (ex > 0.5) pose = Math.floor(t * 4.6 + ph) % 2 ? POSE.clapA : POSE.clapB;
         else if (kd === 0 && s.row === 0) pose = POSE.rail;
         else pose = (ph * 10) % 3 < 1 ? POSE.standTalk : POSE.stand;
       } else {
-        if (ex > 0.45 && (ph * 7) % 2 < 1.3) pose = Math.floor(t * 4.2 + ph) % 2 ? POSE.sitClapA : POSE.sitClapB;
+        if (this.shock > 0.3 && kd !== 2 && r1 < 0.35 * this.shock) pose = POSE.handsOnHead;
+        else if (ex > 0.45 && (ph * 7) % 2 < 1.3) pose = Math.floor(t * 4.2 + ph) % 2 ? POSE.sitClapA : POSE.sitClapB;
+        else if (this.tension > 0.5 && r1 < 0.55) pose = POSE.sitTense;
         else { const r = (ph * 13 + Math.floor(t / 7 + ph)) % 5; pose = r < 2.6 ? POSE.sit : r < 3.8 ? POSE.sitNod : POSE.sitTalk; }
       }
-      const sitting = pose <= POSE.sitClapB;
+      const sitting = SITTING.has(pose);
       const sway = Math.sin(t * 1.3 + ph) * 0.04 * (0.4 + ex);
       const y = (sitting ? s.y - SIT_HEIGHT_FT : s.y - 0.9) + hop;
       const sc = this.scale[i];
@@ -235,6 +280,13 @@ export class Crowd {
       (g.attributes.iHair.array as Float32Array).set(this.colors.subarray(o + 9, o + 12), k * 3);
       (g.attributes.iLong.array as Float32Array)[k] = this.colors[o + 12];
     }
+    // Warm-up: for the first frames draw every pose mesh at least once (one zero-size instance), so
+    // its geometry and shader are on the GPU before the first big cheer instead of hitching then.
+    if (this.warm < 3) {
+      this.warm++;
+      this.m.makeScale(0, 0, 0);
+      for (const ms of this.poseMeshes) for (const im of ms) if (!im.count) { im.count = 1; im.setMatrixAt(0, this.m); }
+    }
     for (const ms of this.poseMeshes) for (const im of ms) {
       if (!im.count) continue;
       im.instanceMatrix.needsUpdate = true;
@@ -249,7 +301,36 @@ export class Crowd {
       sg.mesh.position.set(s.x + Math.sin(s.face) * 0.6, s.y - 0.9 + up, s.z + Math.cos(s.face) * 0.6);
       sg.mesh.rotation.set(0, s.face, sh);
     }
+    // Letter boards: chest high normally, straight up over their heads when the place is loud.
+    for (const lb of this.letters) {
+      const s = this.seats[lb.seat], ex = this.exOf(lb.seat);
+      lb.mesh.visible = !this.hidden(s);
+      const loud = ex > 0.55 || this.distract || this.taunt > 0.4;
+      const up = loud ? 6.6 + Math.max(0, Math.sin(t * 7 + this.phase[lb.seat])) * 0.5 : 3.9;
+      lb.mesh.position.set(s.x + Math.sin(s.face) * 0.9, s.y - 0.9 + up, s.z + Math.cos(s.face) * 0.9);
+      lb.mesh.rotation.set(0, s.face, 0);
+    }
   }
+}
+
+const boardBack = new THREE.MeshLambertMaterial({ color: '#e9e4d8' });
+/** A hand-held board: printed on the front, plain card on the back (never a mirrored word). */
+function board(geo: THREE.PlaneGeometry, front: THREE.Texture): THREE.Object3D {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: front })));
+  const back = new THREE.Mesh(geo, boardBack); back.rotation.y = Math.PI; g.add(back);
+  return g;
+}
+
+/** One big letter on a board (original lettering in a system font). */
+function letterTexture(ch: string, bg: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 160; const g = c.getContext('2d')!;
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 160);
+  g.fillStyle = bg; g.fillRect(6, 6, 116, 148);
+  g.fillStyle = '#ffffff'; g.font = '900 120px "Arial Black", Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(ch, 64, 86);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }
 
 /** Original sign slogans; the school's own name and mascot fill some of them in. */
@@ -266,8 +347,12 @@ function signTexture(word: string, home: School, rng: Rng): THREE.CanvasTexture 
   g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(3, 3, 250, 122);
   const ink = new THREE.Color(bg).getHSL({ h: 0, s: 0, l: 0 }).l > 0.55 ? (bg === home.colors.primary ? '#111' : home.colors.primary === '#ffffff' ? '#111' : home.colors.primary) : '#ffffff';
   g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `900 ${Math.min(54, 420 / Math.max(5, word.length))}px "Arial Black", Impact, sans-serif`;
-  g.fillText(word, 128, 66);
+  // Long phrases wrap to two lines; every line is measured and squeezed to fit inside the border.
+  const sp = word.indexOf(' ', Math.floor(word.length / 2) - 3);
+  const lines = word.length > 10 && sp > 0 ? [word.slice(0, sp), word.slice(sp + 1)] : [word];
+  const size = lines.length > 1 ? 44 : 54;
+  g.font = `900 ${size}px "Arial Black", Impact, sans-serif`;
+  lines.forEach((ln, i) => g.fillText(ln, 128, lines.length > 1 ? 40 + i * 48 : 66, 228));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }

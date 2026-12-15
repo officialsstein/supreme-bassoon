@@ -28,6 +28,17 @@ Gyms are generated from `venue.archetype` and `venue.capacity`. To change one:
 - **Archetypes now:** historic, fieldhouse, modern, city, catholic, rural, pit, barn, plus `arena`
   (the neutral state-finals site, `buildGym(..., 'state-finals')`). Flags `roof` (flat or arch),
   `fourSided`, `upperDeck` and `dark` drive the bowl, concourse, upper deck and arena lighting.
+- **Signature gyms:** `data/gym_signatures.json` overrides the archetype gym for one school.
+  `venue_name` replaces the generic gym name and marks the venue verified, so set it only when a
+  source names the gym. List those sources in `sourced`, and list every guess in
+  `approximated`; the team screen shows both. `spec` overrides gym fields in snake_case
+  (`archetype`, `roof`, `four_sided`, `end_bleachers`,
+  `wall_kind`, `border_paint`, `balcony`, `balcony_side`: both, far or near, `stage`,
+  `windows`, `wall`, `seat`, `lights`, `scoreboard`, `ceiling`). `extras` switches the set
+  dressing: `mural` (wall word), `pennants`, `track` (suspended running track), `glazed`
+  (glossy block walls), `flag`, `banner` (one extra banner, sourced only) and `drumline`.
+  `tests/unit/render/signature_gyms.test.ts` checks that every entry belongs to a real school and
+  says what is approximated.
 - **Real banners:** `documentedBanners()` in `gym.ts` turns the IHSA state titles stored on each
   school into banners. Dynasty titles are added automatically.
 - **Research data:** `node tools/research-schools.mjs` fetches IHSA classes and histories and

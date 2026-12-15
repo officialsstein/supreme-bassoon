@@ -77,6 +77,14 @@ export class Hud {
   toggleHint(): void { this.hint.classList.toggle('hidden'); }
 
   /** Per-frame refresh. */
+  private clkKey = ''; private clkEl: HTMLElement | null = null; private scEl: HTMLElement | null = null;
+  private logos: (HTMLImageElement | null | undefined)[] = [undefined, undefined];
+  /** One decoded logo image per side, reused across scorebug rebuilds (no re-decode on every basket). */
+  private logoImg(t: 0 | 1, id: string): HTMLImageElement | null {
+    if (this.logos[t] === undefined) { const u = logoUrl(id); this.logos[t] = u ? h('img', { class: 'lg', src: u, alt: '' }) as HTMLImageElement : null; }
+    return this.logos[t]!;
+  }
+
   update(dt: number, cam: THREE.Camera, ctrlId: string | null, w: number, hgt: number): void {
     const m = this.m;
     // Scorebug (rebuild only when something visible changes).
@@ -85,19 +93,26 @@ export class Hud {
     const clk = m.phase === 'final' ? 'FINAL' : m.clock >= 60 ? `${Math.floor(m.clock / 60)}:${String(Math.floor(m.clock % 60)).padStart(2, '0')}` : m.clock.toFixed(1);
     const sc = m.rules.shot_clock > 0 && m.phase !== 'final' ? String(Math.ceil(m.shotClock)) : '';
     const bonus = (t: 0 | 1): string => { const f = m.teams[1 - t].fouls; return f >= m.rules.double_bonus_at ? (m.rules.bonus_mode === 'oneAndOne' ? 'DBL BONUS' : 'BONUS') : f >= m.rules.bonus_at ? 'BONUS' : ''; };
-    const key = `${hs}|${as}|${per}|${clk}|${sc}|${m.teams[0].timeouts}|${m.teams[1].timeouts}|${bonus(0)}|${bonus(1)}|${m.poss}|${m.teams[0].fouls}|${m.teams[1].fouls}`;
+    // The clock ticks in place; the rest is rebuilt only when it changes (logo images are reused).
+    const clkKey = `${clk}|${sc}`;
+    if (clkKey !== this.clkKey && this.clkEl) {
+      this.clkKey = clkKey; this.clkEl.textContent = clk;
+      if (this.scEl) this.scEl.textContent = sc;
+    }
+    const key = `${hs}|${as}|${per}|${clk === 'FINAL' ? 'F' : ''}|${sc ? 1 : 0}|${m.teams[0].timeouts}|${m.teams[1].timeouts}|${bonus(0)}|${bonus(1)}|${m.poss}|${m.teams[0].fouls}|${m.teams[1].fouls}`;
     if (key !== this.bugKey) {
       this.bugKey = key;
       const team = (t: 0 | 1, pts: number): HTMLElement => {
         const s = m.teams[t].setup.school;
         const col = s.colors.primary, fg = onColor(col, s.colors.secondary);
         return h('div', { class: 'tm', style: `background:${col};color:${fg}` },
-          logoUrl(s.id) ? h('img', { class: 'lg', src: logoUrl(s.id)!, alt: '' }) : null,
+          this.logoImg(t, s.id),
           h('div', null, h('span', { class: 'ab' }, `${m.poss === t ? '◂ ' : ''}${abbrev(s)}`), this.recordOf(s) ? h('small', { class: 'rec' }, this.recordOf(s)) : null),
           h('div', { class: 'meta' }, h('span', { class: 'to' }, '●'.repeat(Math.max(0, m.teams[t].timeouts))), h('span', null, `FOULS ${m.teams[t].fouls}`), h('span', { class: 'bonus' }, bonus(t))),
           h('span', { class: 'pts' }, pts));
       };
-      mount(this.bug, team(1, as), team(0, hs), h('div', { class: 'clk' }, h('b', null, clk), h('small', null, m.phase === 'final' ? '' : per)), sc ? h('div', { class: 'sc' }, sc) : null);
+      this.clkEl = h('b', null, clk); this.scEl = sc ? h('div', { class: 'sc' }, sc) : null; this.clkKey = clkKey;
+      mount(this.bug, team(1, as), team(0, hs), h('div', { class: 'clk' }, this.clkEl, h('small', null, m.phase === 'final' ? '' : per)), this.scEl);
     }
     // Ticker: last 4 PBP lines.
     if (m.pbp.length !== this.lastPbp) {

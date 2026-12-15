@@ -105,7 +105,7 @@ function holderThink(m: Match, p: MP): void {
 
   const dist = distToHoop(p.x, p.z, dir);
   // At the rim: finish.
-  if (dist < 4.6 && (defD > 2 || p.p.r.close > 50)) { m.startShot(p, m.canDunk(p) && m.rng() < 0.75 ? 'dunk' : 'layup'); return; }
+  if (dist < 4.6 && (defD > 2 || p.p.r.close > 50)) { m.startShot(p, wantsDunk(m, p, defD) ? 'dunk' : 'layup'); return; }
   // Never shoot from behind the backboard: step out first.
   const at = toAttack(p.x, p.z, dir);
   if (at.u < 5.5 && Math.abs(at.v) < 9 && dist >= 4.6) { const o2 = fromAttack(10, at.v >= 0 ? 10 : -10, dir); p.tx = o2.x; p.tz = o2.z; p.want = 0.9; return; }
@@ -131,6 +131,8 @@ function holderThink(m: Match, p: MP): void {
   let threshold = 1.02 - (sc < 6 ? 0.55 : sc < 10 ? 0.2 : 0) - (trailingLate ? 0.12 : 0) + (timeInPoss < patience && t.transition <= 0 ? OT.early_look_penalty : 0);
   // Transition: run to the rim or take a wide-open look; otherwise flow into the half-court set.
   if (t.transition > 0 && dist > 6 && defD < OT.transition_open_ft) threshold += OT.early_look_penalty;
+  // A hand in the face: high-school coaches want that ball moved, not forced (late clock excepted).
+  if (defD < OT.tight_ft && sc > 6 && !(endOfPeriod && m.clock < 3.5)) threshold += OT.tight_penalty * (shot.three ? 1.3 : 1);
   if (endOfPeriod && m.clock < 3.5) threshold = 0;
   if (protect && sc > 9) threshold = 1.6; // run clock, only great looks
   // Lane violation guard.
@@ -139,7 +141,7 @@ function holderThink(m: Match, p: MP): void {
     if (pass && pass.lane > 1.2) { m.startPass(p, pass.to, 'bounce'); return; }
     // No pass: create space away from the defender to break the count.
     const away = fromAttack(clamp(toAttack(p.x, p.z, dir).u + 6, 14, 30), toAttack(p.x, p.z, dir).v * 0.6, dir); p.tx = away.x; p.tz = away.z; p.want = 1.1;
-    if (p.closelyT > 4.2 && shot.pts > 0.4) { m.startShot(p, 'jumper'); }
+    if (p.closelyT > 4.2 && shot.pts > 0.55) { m.startShot(p, 'jumper'); }
     return;
   }
 
@@ -148,6 +150,10 @@ function holderThink(m: Match, p: MP): void {
     return;
   }
   const early = timeInPoss < patience && t.transition <= 0 && sc > 12;
+  // Drive and kick: once the help commits on a drive, find the open man.
+  if (dist < 13 && defD < 3.2 && pass && pass.lane > 2 && m.openness(pass.to) > OT.kick_open_ft && p.catchT > 0.3) {
+    m.startPass(p, pass.to, pass.lane < 3.5 ? 'bounce' : 'chest'); return;
+  }
   if (driveV >= Math.max(threshold * 0.85, passV) && !protect && (!early || blockers === 0 && m.rng() < 0.3)) {
     p.tx = hx - dir * 1.5; p.tz = p.z * 0.3; p.want = 1.25;
     if (def && defD < 4 && m.rng() < 0.3 + p.p.r.handle / 300) m.dribbleMove(p, pickMove(m, p));
@@ -180,8 +186,20 @@ function holderThink(m: Match, p: MP): void {
   p.tx = spot.x; p.tz = spot.z; p.want = protect ? 0.5 : 0.75;
 }
 
-function pickMove(m: Match, p: MP): 'crossover' | 'behind' | 'between' | 'spin' | 'hesitation' | 'retreat' {
+/** Dunks are rare in high school: only real dunkers, mostly when nobody is near. */
+function wantsDunk(m: Match, p: MP, defD: number): boolean {
+  if (!m.canDunk(p)) return false;
+  const OT = tuning.offense;
+  const skill = clamp((p.p.r.dunk - 55) / 40, 0, 1);
+  return m.rng() < skill * (defD > 4 ? OT.dunk_rate_open : OT.dunk_rate_traffic);
+}
+
+function pickMove(m: Match, p: MP): 'crossover' | 'behind' | 'between' | 'spin' | 'hesitation' | 'retreat' | 'stepback' | 'inout' {
   const r = m.rng(), h = p.p.r.handle;
+  // Shooters near the arc create space with a step-back.
+  const d = distToHoop(p.x, p.z, m.dir(p.team));
+  if (d > 18 && d < 24 && p.p.r.three > 60 && h > 55 && r < 0.22) return 'stepback';
+  if (r > 0.94) return 'inout';
   if (r < 0.32) return 'crossover';
   if (r < 0.5) return 'hesitation';
   if (r < 0.64 && h > 60) return 'between';
@@ -326,6 +344,13 @@ function defend(m: Match, p: MP): void {
     gap = clamp(gap, 2.2, 6);
     target = { x: h.x + th.x * gap, z: h.z + th.z * gap };
     p.want = 1.15;
+    // Closeout: recovering to a shooter who just caught it. Sprint, but stop short so a pump fake
+    // or a straight-line drive does not blow by.
+    const DT = tuning.defense;
+    if (m.dist(p, h) > gap + DT.closeout_extra_ft && distToHoop(h.x, h.z, odir) < 26) {
+      p.want = DT.closeout_want;
+      target = { x: h.x + th.x * (gap + DT.closeout_short_ft), z: h.z + th.z * (gap + DT.closeout_short_ft) };
+    }
     // Steal attempt (not too often; disciplined defenders reach less).
     if (m.dist(p, h) < 3.3 && m.rng() < 0.07 * (p.p.r.steal / 65) * (1.4 - m.discipline(p)) * (scheme === 'press' ? 1.6 : 1) && !m.isUser(p.team)) m.stealAttempt(p);
   } else {
@@ -342,6 +367,16 @@ function defend(m: Match, p: MP): void {
       let helper: MP | null = null, bd = 1e9;
       for (const q of t.onc) { if (o.onc[q.assign] === h) continue; const d = Math.hypot(q.x - (h.x + hx) / 2, q.z - h.z / 2); if (d < bd) { bd = d; helper = q; } }
       if (helper === p) { target = { x: (h.x + hx * 2) / 3, z: h.z / 3 }; p.want = 1.3; }
+    }
+    // Tag the roller: in a pick-and-roll the nearest weak-side defender (not on the ball or the
+    // screener) drops into the lane between the rolling big and the rim.
+    if (o.pnr && o.pnr.t > 1 && man !== o.pnr.screener && man !== h) {
+      const r = o.pnr.screener;
+      if (distToHoop(r.x, r.z, odir) < tuning.defense.tag_roll_ft) {
+        let tagger: MP | null = null, bd = 1e9;
+        for (const q of t.onc) { const qm = o.onc[q.assign]; if (qm === h || qm === r) continue; const d = Math.hypot(q.x - r.x, q.z - r.z); if (d < bd) { bd = d; tagger = q; } }
+        if (tagger === p) { target = { x: (r.x + hx) / 2, z: r.z / 2 }; p.want = 1.25; }
+      }
     }
     // Screens: switch or fight through.
     if (o.pnr && o.pnr.screener === man && o.pnr.t > 1) {

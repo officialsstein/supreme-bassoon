@@ -46,7 +46,7 @@ export class App {
   private acc = 0; private lastT = 0; private fpsT = 0; private frames = 0; fps = 0; frameMs = 0;
   private lastShot: unknown = null;
   /** PA + commentary speech queue (best system voices, pacing, crowd ducking). */
-  readonly announcer = new Announcer(() => { const a = this.settings.audio; return { enabled: a.speech, master: a.master, pa: a.pa, commentary: a.commentary, paVoice: a.paVoice || undefined, commentaryVoice: a.commentaryVoice || undefined }; }, on => this.audio.duck(on));
+  readonly announcer = new Announcer(() => { const a = this.settings.audio; return { enabled: a.speech, master: a.master, pa: a.pa, commentary: a.commentary, paVoice: a.paVoice || undefined, commentaryVoice: a.commentaryVoice || undefined, analystVoice: a.analystVoice || undefined }; }, on => this.audio.duck(on));
   speed = 1;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -239,8 +239,9 @@ export class App {
     for (const e of evs) this.audio.event(e);
     if (this.com && this.hud) {
       for (const l of this.com.lines(evs)) {
-        if (l.voice === 'commentary') this.hud.say(l.text);
-        if (l.priority >= 2 || l.voice === 'pa') this.announcer.push([{ text: l.text, voice: l.voice, droppable: l.priority < 3, gap: 200 }]);
+        if (l.voice !== 'pa') this.hud.say(l.text);
+        // The analyst waits a beat after the call, the way a booth trades off.
+        if (l.priority >= 2 || l.voice === 'pa') this.announcer.push([{ text: l.text, voice: l.voice, droppable: l.priority < 3, gap: l.voice === 'commentary' ? 350 : 200 }]);
       }
       if (evs.some(e => e.t === 'timeout' || e.t === 'run')) this.audio.bandStab();
     }

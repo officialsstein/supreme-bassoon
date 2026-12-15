@@ -9,6 +9,7 @@ import { quickConfig } from '../match/setup';
 import type { MP, Scheme } from '../match/types';
 import { CAM_MODES, type CamMode } from '../render/camera';
 import { THEMES, type CrowdTheme } from '../render/crowd';
+import { signatureGym } from '../render/gym';
 import { hasLogoPack, logoUrl } from '../render/logos';
 import { abbrev } from '../render/textures';
 import { deleteSave, download, exportSave, listSlots, readSave, validate } from '../save/saves';
@@ -198,10 +199,11 @@ function voicePickers(app: App, apply: () => void): HTMLElement {
   const opts: [string, string][] = [['', 'Best available (automatic)'], ...list.map(n => [n, n] as [string, string])];
   return h('div', null,
     select(`PA voice (now: ${now.pa})`, s.paVoice, opts, v => { s.paVoice = v; apply(); app.announcer.pickVoices(); }),
-    select(`Commentary voice (now: ${now.commentary})`, s.commentaryVoice, opts, v => { s.commentaryVoice = v; apply(); app.announcer.pickVoices(); }),
+    select(`Play-by-play voice (now: ${now.commentary})`, s.commentaryVoice, opts, v => { s.commentaryVoice = v; apply(); app.announcer.pickVoices(); }),
+    select(`Analyst voice (now: ${now.analyst})`, s.analystVoice ?? '', opts, v => { s.analystVoice = v; apply(); app.announcer.pickVoices(); }),
     h('div', { class: 'row' },
       btn('Test PA', () => { app.announcer.cancel(); app.announcer.push([{ text: 'And now... the starting lineup for YOUR home team!', voice: 'pa' }]); }, 'small'),
-      btn('Test commentary', () => { app.announcer.cancel(); app.announcer.push([{ text: 'He rises from the wing... got it! The gym is shaking.', voice: 'commentary' }]); }, 'small')),
+      btn('Test booth', () => { app.announcer.cancel(); app.announcer.push([{ text: 'He rises from the wing... got it! The gym is shaking.', voice: 'commentary', gap: 300 }, { text: 'You give a shooter that much room, he is going to make you pay.', voice: 'analyst' }]); }, 'small')),
     list.length ? null : h('div', { class: 'note warn' }, 'No English speech voices reported by this browser yet (some load a moment after start; reopen this tab).'));
 }
 const padName = (i: number): string => ['A / Cross', 'B / Circle', 'X / Square', 'Y / Triangle', 'LB / L1', 'RB / R1', 'LT / L2', 'RT / R2', 'View / Share', 'Menu / Options', 'L3', 'R3', 'D-up', 'D-down', 'D-left', 'D-right'][i] ?? `Button ${i}`;
@@ -240,6 +242,7 @@ export function teamsScreen(app: App): HTMLElement {
     h('div', { class: 'note' }, 'Verified: ', ...(['colors', 'conference', 'classification', 'venue'] as const).map(k => h('span', { class: `tag ${s.verified[k] ? 'ok' : 'est'}` }, `${k}${s.verified[k] ? '' : '?'}`))),
     h('div', { style: 'margin:6px 0' }, 'Colors ', h('span', { class: 'swatch', style: `background:${s.colors.primary}` }), h('span', { class: 'swatch', style: `background:${s.colors.secondary}` })),
     h('div', { class: 'note' }, `Venue: ${s.venue.name} — ${s.venue.archetype}, capacity ~${s.venue.capacity}${s.venue.capacity_verified ? '' : ' (estimate)'}`),
+    signatureNote(s.id),
     h('div', { class: 'note' }, `Coach philosophy: pace ${s.coach.pace}, 3PT rate ${s.coach.three_point_rate}, pressure ${s.coach.pressure}, zone ${s.coach.zone_rate}, patience ${s.coach.patience}`),
     s.rivals.length ? h('div', { class: 'note' }, `Rivals: ${s.rivals.map(r => allSchools().find(x => x.id === r)?.name ?? r).join(', ')}`) : null,
     factsBlock(s),
@@ -427,4 +430,13 @@ export function postgameScreen(app: App, arg?: unknown): HTMLElement {
     h('div', { class: 'sub' }, `${w.name} wins${m.period > m.rules.periods ? ' in overtime' : ''}. Player of the game: ${best.p.first} ${best.p.last} (${bl.pts} pts, ${bl.oreb + bl.dreb} reb, ${bl.ast} ast).`),
     h('div', { class: 'scroll' }, boxScore(m)),
     h('div', { class: 'row', style: 'margin-top:10px' }, h('div', { style: 'width:240px' }, btn('Main menu', () => app.go('title'), 'primary')), h('div', { style: 'width:240px' }, btn('Play again', () => app.go('playnow'))))));
+}
+
+/** Signature-gym provenance: what a source supports and what is a game-design approximation. */
+function signatureNote(id: string): HTMLElement | null {
+  const sig = signatureGym(id);
+  if (!sig) return null;
+  return h('div', { class: 'note' }, h('b', null, 'Signature gym. '),
+    sig.sourced.length ? `Sourced: ${sig.sourced.join('; ')}. ` : 'No sourced details. ',
+    h('span', { class: 'tag est' }, 'approximated'), ` ${sig.approximated.join('; ')}`);
 }

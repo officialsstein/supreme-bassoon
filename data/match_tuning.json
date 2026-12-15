@@ -38,7 +38,7 @@
  },
  "shooting": {
   "_doc": "Base make probability by distance band before ratings, contest, timing, fatigue.",
-  "layup": 0.62,
+  "layup": 0.53,
   "dunk": 0.92,
   "close": 0.5,
   "mid": 0.4,
@@ -51,6 +51,8 @@
   "fatigue_penalty": 0.12,
   "timing_window": 0.085,
   "meter_rise_time": 0.52,
+  "layup_min_release_ft": 2.1,
+  "layup_min_above_rim_ft": 0.25,
   "make_offset": [
    0,
    0.26
@@ -129,7 +131,22 @@
   "patience_per": 8,
   "pace_per": 12,
   "early_look_penalty": 0.45,
-  "transition_open_ft": 7
+  "transition_open_ft": 7,
+  "tight_ft": 3.4,
+  "tight_penalty": 0.22,
+  "kick_open_ft": 6.5,
+  "dunk_rate_open": 0.55,
+  "dunk_rate_traffic": 0.15
+ },
+ "inbound": {
+  "_doc": "Dead-ball flow (src/match/engine.ts). After a made basket the closest defender-turned-inbounder grabs the ball under the net and steps out behind the baseline; the clock keeps running (NFHS). made_basket_pause: seconds before he moves; other_pause_base/other_pause_scale: whistle pause = base + scale * pauseScale; pickup_ft: how close he must be to grab it; fallback_s: if blocked this long he is placed at the spot (never mid-court); pass_wait_s: CPU looks before throwing it in; big_bias_ft: bigs preferred by this many feet.",
+  "made_basket_pause": 0.25,
+  "other_pause_base": 0.15,
+  "other_pause_scale": 1.1,
+  "pickup_ft": 2.2,
+  "fallback_s": 4.5,
+  "pass_wait_s": 0.55,
+  "big_bias_ft": 3
  },
  "pulse": {
   "_doc": "Stadium pulse (src/match/pulse.ts): home crowd energy 0..1. Gameplay effect is deliberately small: at full pulse a visiting free-throw shooter gets ft_pressure_max extra pressure (makeProbability: pressure * 6% * (1 - consistency/110)), i.e. about 1-2 percentage points.",
@@ -151,5 +168,16 @@
   "ft_pressure_max": 0.5,
   "chant_at": 0.45,
   "roar_at": 0.78
+ },
+ "booth": {
+  "_doc": "Broadcast booth pacing (src/audio/commentary.ts). analyst_gap_s: minimum game seconds between the colour analyst's routine reactions; big moments (hot streaks, clutch shots, timeouts, halftime, final) ignore it.",
+  "analyst_gap_s": 30
+ },
+ "defense": {
+  "_doc": "Team defense (src/match/ai.ts defend). closeout_extra_ft: a defender this much farther than his normal on-ball gap is recovering and sprints (closeout_want speed multiplier), stopping closeout_short_ft short so he is not blown by. tag_roll_ft: a rolling screener within this distance of the rim is tagged by the nearest weak-side defender.",
+  "closeout_extra_ft": 3,
+  "closeout_want": 1.38,
+  "closeout_short_ft": 0.8,
+  "tag_roll_ft": 13
  }
 }

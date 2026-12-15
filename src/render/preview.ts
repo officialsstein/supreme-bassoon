@@ -4,13 +4,14 @@ import * as THREE from 'three';
 import { school } from '../data/db';
 import type { MP } from '../match/types';
 import { Human, type HumanLib, type HumanSpec, clothMaterial } from './humans';
-import { jerseyWrap, refWrap, shortsWrap } from './uniforms';
+import { fabricNormal, jerseyWrap, refWrap, shortsWrap } from './uniforms';
 
 /** Builds the preview and returns a per-frame function. `clip` (from ?clip=) overrides the poses. */
 export function humanPreview(renderer: THREE.WebGLRenderer, L: HumanLib, clip: string | null): (dt: number) => void {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a2d33');
   const cam = new THREE.PerspectiveCamera(30, renderer.domElement.width / renderer.domElement.height, 0.5, 400);
-  cam.position.set(0, 7, 36); cam.lookAt(0, 3.6, 0);
+  const close = new URLSearchParams(location.search).get('close') === '1';
+  if (close) { cam.position.set(-7.4, 5.2, 14); cam.lookAt(-7.4, 4.4, 0); } else { cam.position.set(0, 7, 36); cam.lookAt(0, 3.6, 0); }
   scene.add(new THREE.HemisphereLight('#ffffff', '#554433', 1.4));
   const sun = new THREE.DirectionalLight('#ffffff', 2.2); sun.position.set(6, 20, 14); sun.castShadow = true; scene.add(sun);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({ color: '#c89a5e', roughness: 0.6 }));
@@ -20,15 +21,15 @@ export function humanPreview(renderer: THREE.WebGLRenderer, L: HumanLib, clip: s
   const kit = (s: typeof gw, home: boolean, num: number, last: string): HumanSpec['wear'] => {
     const u = home ? s.uniforms.home : s.uniforms.away;
     return [
-      { g: 'tank', m: clothMaterial(jerseyWrap(s, u, num, last)) }, { g: 'shorts', m: clothMaterial(shortsWrap(s, u, num)) },
+      { g: 'tank', m: clothMaterial(jerseyWrap(s, u, num, last), 0.75, fabricNormal()) }, { g: 'shorts', m: clothMaterial(shortsWrap(s, u, num), 0.75, fabricNormal()) },
       { g: 'socksHigh', m: clothMaterial('#f2f2f2', 0.95) }, { g: 'shoes', m: clothMaterial(num % 2 ? '#111111' : '#f4f4f4', 0.5) },
     ];
   };
   const specs: (HumanSpec & { label: string })[] = [
-    { label: 'guard', gender: 'male', heightFt: 5.9, build: 0.9, skin: 1, hair: 1, hairColor: 1, wear: kit(gw, true, 3, 'Novak') },
-    { label: 'wing', gender: 'male', heightFt: 6.4, build: 1.0, skin: 5, hair: 2, hairColor: 0, wear: [...kit(gw, true, 24, 'Okafor'), { g: 'sleeveL', m: clothMaterial('#151515', 0.6) }] },
-    { label: 'big', gender: 'male', heightFt: 6.9, build: 1.18, skin: 3, hair: 0, hairColor: 0, wear: [...kit(lt, false, 44, 'Brandt'), { g: 'kneePad', m: clothMaterial('#202020', 0.6) }] },
-    { label: 'forward', gender: 'male', heightFt: 6.6, build: 1.05, skin: 7, hair: 4, hairColor: 0, wear: [...kit(lt, false, 12, 'Ramirez'), { g: 'headband', m: clothMaterial('#ffffff', 0.9) }] },
+    { label: 'guard', gender: 'male', heightFt: 5.9, build: 0.97, body: 'lean', skin: 1, hair: 1, hairColor: 1, wear: kit(gw, true, 3, 'Novak') },
+    { label: 'wing', gender: 'male', heightFt: 6.4, build: 1.0, body: 'lean', skin: 5, hair: 2, hairColor: 0, wear: [...kit(gw, true, 24, 'Okafor'), { g: 'sleeveL', m: clothMaterial('#151515', 0.6) }] },
+    { label: 'big', gender: 'male', heightFt: 6.9, build: 1.04, body: 'athletic', skin: 3, hair: 0, hairColor: 0, wear: [...kit(lt, false, 44, 'Brandt'), { g: 'kneePad', m: clothMaterial('#202020', 0.6) }] },
+    { label: 'forward', gender: 'male', heightFt: 6.6, build: 1.0, body: 'athletic', skin: 7, hair: 4, hairColor: 0, wear: [...kit(lt, false, 12, 'Ramirez'), { g: 'headband', m: clothMaterial('#ffffff', 0.9) }] },
     { label: 'official', gender: 'male', heightFt: 6.0, build: 1.1, skin: 2, hair: 2, hairColor: 5, beard: true, wear: [{ g: 'tee', m: clothMaterial(refWrap()) }, { g: 'pants', m: clothMaterial('#141414', 0.8) }, { g: 'shoes', m: clothMaterial('#0d0d0d', 0.4) }] },
     { label: 'coach', gender: 'female', heightFt: 5.6, build: 0.95, skin: 4, hair: 5, hairColor: 2, wear: [{ g: 'longsleeve', m: clothMaterial(gw.colors.primary, 0.85) }, { g: 'pants', m: clothMaterial('#2a2a2e', 0.8) }, { g: 'shoes', m: clothMaterial('#1a1a1a', 0.5) }] },
     { label: 'fan', gender: 'female', heightFt: 5.4, build: 0.9, skin: 0, hair: 4, hairColor: 4, wear: [{ g: 'tee', m: clothMaterial('#ffffff', 0.9) }, { g: 'jeans', m: clothMaterial('#3b4f78', 0.9) }, { g: 'shoes', m: clothMaterial('#eeeeee', 0.5) }] },

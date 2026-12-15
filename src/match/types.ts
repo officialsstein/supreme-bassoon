@@ -8,7 +8,10 @@ export type Act =
   | 'steal' | 'stumble' | 'ft' | 'inbound' | 'celebrate' | 'screen' | 'boxout' | 'sit' | 'huddle' | 'dejected';
 
 /** Dribble move currently being performed. */
-export type DribbleMove = 'crossover' | 'behind' | 'between' | 'spin' | 'hesitation' | 'retreat' | null;
+export type DribbleMove = 'crossover' | 'behind' | 'between' | 'spin' | 'hesitation' | 'retreat' | 'stepback' | 'inout' | null;
+
+/** How a shot is taken, for the renderer (the engine's shot kind decides scoring). */
+export type ShotStyle = 'jumper' | 'fade' | 'hook' | 'floater' | 'layup' | 'reverse' | 'euro' | 'dunk1' | 'dunk2' | 'tomahawk' | 'ft';
 
 /** A player on a match roster at runtime. */
 export interface MP {
@@ -29,6 +32,8 @@ export interface MP {
   screenT: number; jumpCd: number; stealCd: number;
   releaseWant: number; // user shot release request (meter), -1 none
   lastSub: number; // game seconds at the last substitution in/out
+  /** Style of the current or last shot (renderer). */
+  style: ShotStyle;
 }
 
 /** A shot in flight. */

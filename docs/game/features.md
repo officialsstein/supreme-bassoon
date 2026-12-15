@@ -58,6 +58,21 @@ with the reason, or it is absent.
 | Mobile graphics defaults and pixel-ratio cap | Built | |
 | Installable app / offline play | Not built | Add to Home Screen works; no service worker |
 
+## Round 4 additions
+| Feature | Status | Notes |
+|---|---|---|
+| Made-basket flow: the inbounder walks to the ball under the net and throws in from behind the baseline; no mid-court hand-offs | Built | `tests/unit/match/inbound.test.ts` |
+| Leaner, athletic player bodies (lean and athletic builds), knees that bend forward with two-bone leg IK, defensive stance, jump and landing poses | Built | Bodies are reshaped CC0 Quaternius meshes, not new scans |
+| Shot styles: jumper, fadeaway, hook, floater, layup, reverse, euro step, one- and two-hand dunks, tomahawk | Built | `tests/unit/match/shot_finish.test.ts` |
+| Dribble moves: crossover, between the legs, behind the back, spin, hesitation, in-and-out, step-back, protect and push dribbles | Built | |
+| Jerseys: scoop neck and armhole trim, fabric mesh normal map, wordmark, number, back name, side panels, waistband | Built | Original designs in school colours; no manufacturer marks |
+| CPU AI: dunk choice by skill and traffic, contested-shot penalty, drive-and-kick passing, closeouts, weak-side tag on the roller | Built | `tests/unit/match/team_defense.test.ts` |
+| Crowd: six body types, more poses (pointing, hands on head, phones up, waving, tense), student letter boards that spell the mascot, double-sided signs, main stand facing the cameras | Built | |
+| Signature gyms for 13 schools (Glenbard West, York, OPRF, New Trier, St. Ignatius, Lyons Township, Benet, St. Laurence, Mount Carmel, Evanston, Simeon, Whitney Young, Bolingbrook) | Built | Sourced facts and approximations are listed per gym in `data/gym_signatures.json` |
+| Gym dressing for every gym: suspended running track, rafter pennants, US flag, exit doors and signs, two-tone wall stripe, glazed block walls | Built | |
+| Broadcast booth: play-by-play caller plus a separate colour analyst, paced and context-aware; PA that sells home buckets, calls the bonus and signs off | Built | `tests/unit/audio/booth.test.ts` |
+| School logos on the court and the scorebug | Built (personal build only) | Needs the local logo pack; the public release is built with `LOGO_PACK=off` and shows original text marks |
+
 ## Modes
 | Mode | Status | Notes |
 |---|---|---|

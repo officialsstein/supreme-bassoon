@@ -12,7 +12,8 @@ import { buildGym, type GymBuild } from './gym';
 import { type AnimState, type Rig, buildRig, coachOutfit, managerOutfit, newAnim, officialOutfit, playerOutfit, poseRig, poseSimple } from './people';
 import { abbrev, shade } from './textures';
 import { Human, type HumanSpec, clothMaterial, humans } from './humans';
-import { designFor, hash, jerseyWrap, refWrap, shortsWrap, teeWrap } from './uniforms';
+import { designFor, fabricNormal, hash, jerseyWrap, refWrap, shortsWrap, teeWrap } from './uniforms';
+import { mobileDevice } from '../save/saves';
 
 /** Graphics settings the view honours. */
 export interface GfxSettings { quality: 0 | 1 | 2; shadows: boolean; crowdDensity: 0 | 1 | 2; pixelRatio: number; showNames: boolean }
@@ -61,6 +62,9 @@ export class MatchView {
     this.cam.room = { halfL: bd.maxX, halfW: bd.maxZ, H: bd.maxY + 2, standTop: this.gym.stands.top, standBack: this.gym.stands.back };
     // Players.
     const L = gfx.quality > 0 ? humans() : null;
+    // Jersey detail: 2x textures and the mesh-fabric normal map on Medium/High, except on phones.
+    const sharp = gfx.quality >= 2 || (gfx.quality === 1 && !mobileDevice());
+    const texK = sharp ? 2 : 1;
     for (const p of m.players) {
       const setup = p.team === 0 ? m.cfg.home : m.cfg.away;
       const u = setup.school.uniforms[setup.uniform];
@@ -70,8 +74,8 @@ export class MatchView {
         const lk = p.p.look, sch = setup.school, des = designFor(sch);
         const sockColor = hash(sch.id) % 3 === 0 ? u.body : '#f2f2f2';
         const wear: HumanSpec['wear'] = [
-          { g: 'tank', m: clothMaterial(jerseyWrap(sch, u, p.p.number, p.p.last, des)) },
-          { g: 'shorts', m: clothMaterial(shortsWrap(sch, u, p.p.number, des)) },
+          { g: 'tank', m: clothMaterial(jerseyWrap(sch, u, p.p.number, p.p.last, des, texK), 0.75, sharp ? fabricNormal() : undefined) },
+          { g: 'shorts', m: clothMaterial(shortsWrap(sch, u, p.p.number, des, texK), 0.75, sharp ? fabricNormal() : undefined) },
           { g: lk.sockHeight ? 'socksHigh' : 'socksLow', m: clothMaterial(sockColor, 0.95) },
           { g: 'shoes', m: clothMaterial(SHOES[lk.shoe % SHOES.length], 0.45) },
         ];
@@ -80,7 +84,8 @@ export class MatchView {
         if (lk.legSleeve) wear.push({ g: 'legSleeve', m: clothMaterial('#151515', 0.6) });
         if (lk.kneeSleeve) wear.push({ g: 'kneePad', m: clothMaterial('#1d1d1d', 0.6) });
         if (lk.headband) wear.push({ g: 'headband', m: clothMaterial(u.trim, 0.9) });
-        const hum = new Human(L, { gender: 'male', heightFt: p.heightFt, build, skin: skinIndex(lk.skin), hair: lk.hair, hairColor: lk.hairColor, wear });
+        const lean = p.p.pos === 'PG' || p.p.pos === 'SG' || (p.p.pos === 'SF' && p.p.weightLb < 205);
+        const hum = new Human(L, { gender: 'male', heightFt: p.heightFt, build: 0.97 + (build - 1) * 0.35, body: lean ? 'lean' : 'athletic', skin: skinIndex(lk.skin), hair: lk.hair, hairColor: lk.hairColor, wear });
         this.hums.push(hum); this.rigs.push(null); root = hum.root;
       } else {
         const rig = buildRig(p.heightFt, build, p.p.look, playerOutfit(setup.school, u, p.p.number, p.p.last, p.p.look.shoe));
@@ -136,9 +141,11 @@ export class MatchView {
         this.netWobble[dir > 0 ? 1 : 0] = 1;
         this.crowd.react(e.team, e.pts >= 3 || e.dunk ? 0.9 : e.and1 ? 0.8 : 0.5);
         if (e.dunk && !document.body.classList.contains("rm")) this.cam.kick(0.6);
+        if (e.dunk || e.and1 || e.clutch) this.crowd.onHighlight();
       }
       if (e.t === 'swish' || e.t === 'net') { const b = this.m.ball; this.netWobble[b.x > 0 ? 1 : 0] = 1; }
       if (e.t === 'block' || e.t === 'steal') this.crowd.react(e.team, 0.6);
+      if (e.t === 'miss') this.crowd.onMiss(e.team, this.m.lateClose());
       if (e.t === 'final') this.crowd.react(0, 1);
     }
   }

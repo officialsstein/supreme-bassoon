@@ -1,0 +1,92 @@
+{
+  "_doc": "Signature home gyms. Each entry overrides the archetype gym for one school. 'venue_name' is only set where a source names the gym; 'sourced' lists the facts a source supports; everything in 'approximated' is a game-design guess about layout or look and is not a claim about the real building. Spec keys (snake_case) map onto src/render/gym.ts GymSpec fields; extras: mural (wall text), pennants (rafter pennants), track (suspended running track), glazed (glossy block walls), flag (US flag), banner (one extra banner, sourced), drumline (band section holds a drumline).",
+  "gyms": {
+    "glenbard-west": {
+      "venue_name": "Biester Gym",
+      "sourced": ["Gym named Biester Gym, dedicated 1958 for principal Fred L. Biester (gwhsnews.org, Glenbard West history)", "A balcony level overlooks the floor (ISBE Glenbard District 87 facilities document)"],
+      "approximated": ["Brick walls, tall windows, wood bleachers, balcony on both sides, exact proportions"],
+      "spec": { "archetype": "historic", "balcony": true, "windows": true, "wall_kind": "brick", "wall": "#8b4a33", "seat": "wood", "roof": "flat", "lights": "highbay" },
+      "extras": { "mural": "HILLTOPPERS", "pennants": true, "track": false, "glazed": false, "flag": true }
+    },
+    "york": {
+      "venue_name": null,
+      "sourced": ["York hosts the Jack Tosh Holiday Classic; the tournament trophy case sits near the gym (Daily Herald, 2023-12-25)"],
+      "approximated": ["Fieldhouse layout, end bleachers, block walls, centre-hung scoreboard"],
+      "spec": { "archetype": "fieldhouse", "end_bleachers": true, "scoreboard": "center", "wall_kind": "block", "wall": "#d4d1c6" },
+      "extras": { "mural": "DUKES", "pennants": true, "track": false, "glazed": false, "flag": true, "banner": ["JACK TOSH", "HOLIDAY", "CLASSIC", "HOST"] }
+    },
+    "oak-park-river-forest": {
+      "venue_name": null,
+      "sourced": [],
+      "approximated": ["Large fieldhouse with a suspended running track ring, brick walls and high windows. The gym name and layout are not sourced."],
+      "spec": { "archetype": "fieldhouse", "end_bleachers": true, "wall_kind": "brick", "wall": "#9a5a40", "windows": true, "ceiling": 46 },
+      "extras": { "mural": "HUSKIES", "pennants": true, "track": true, "glazed": false, "flag": true }
+    },
+    "new-trier": {
+      "venue_name": "Gates Gymnasium",
+      "sourced": ["New competition gym opened for 2023-24 and keeps the Gates Gymnasium name (therecordnorthshore.org, 2023-08-10)", "Retractable bleachers on all four sides, LED scoreboard, an east-side balcony, and a barrel roof in honour of the 1928 Gates Gym (same source)"],
+      "approximated": ["Wall finish, colours, balcony depth and seat counts"],
+      "spec": { "archetype": "modern", "four_sided": true, "end_bleachers": true, "roof": "arch", "balcony": true, "balcony_side": "far", "wall_kind": "panel", "wall": "#dedbd2", "seat": "plastic", "lights": "led", "scoreboard": "wall", "border_paint": true },
+      "extras": { "mural": "TREVIANS", "pennants": false, "track": false, "glazed": false, "flag": true }
+    },
+    "st-ignatius": {
+      "venue_name": "Gentile Gym",
+      "sourced": ["Basketball listed at Gentile Gym & Walsh Activity Center, on campus at 1076 W Roosevelt Rd (ignatius.org athletics)"],
+      "approximated": ["Brick walls, tall arched windows and a stage end. Layout is not sourced."],
+      "spec": { "archetype": "historic", "balcony": false, "stage": true, "windows": true, "wall_kind": "brick", "wall": "#7c4030", "seat": "wood" },
+      "extras": { "mural": "WOLFPACK", "pennants": true, "track": false, "glazed": false, "flag": true }
+    },
+    "lyons-township": {
+      "venue_name": null,
+      "sourced": ["South Campus gyms have glazed-block interior walls (Patch, Western Springs)"],
+      "approximated": ["Which campus hosts varsity games, fieldhouse layout and capacity"],
+      "spec": { "archetype": "fieldhouse", "wall_kind": "block", "wall": "#e6dfcf", "end_bleachers": true },
+      "extras": { "mural": "LIONS", "pennants": true, "track": false, "glazed": true, "flag": true }
+    },
+    "benet": {
+      "venue_name": "St. Ronald Gymnasium",
+      "sourced": ["Varsity games are played in St. Ronald Gymnasium; the older Alumni Gym hosted a 102-game home win streak from 1975 to 1987 (Benet Herald; Patch)"],
+      "approximated": ["Modern panel walls, plastic seats and layout"],
+      "spec": { "archetype": "modern", "wall_kind": "panel", "wall": "#e2dfdc", "seat": "plastic", "stage": false },
+      "extras": { "mural": "REDWINGS", "pennants": true, "track": false, "glazed": false, "flag": true, "banner": ["ALUMNI GYM", "102 STRAIGHT", "HOME WINS", "1975-1987"] }
+    },
+    "st-laurence": {
+      "venue_name": null,
+      "sourced": ["The gym is home to basketball and volleyball and is used for school assemblies; the original floor was replaced in 2020 with a newer design (stlaurence.com athletic facilities)"],
+      "approximated": ["The floor design itself (painted border used here), walls and capacity"],
+      "spec": { "archetype": "catholic", "border_paint": true, "stage": true, "wall_kind": "block", "wall": "#cfc8b8" },
+      "extras": { "mural": "VIKINGS", "pennants": true, "track": false, "glazed": false, "flag": true }
+    },
+    "mount-carmel": {
+      "venue_name": null,
+      "sourced": ["Basketball is played in the main gym, where the drumline performs; an older 'Old Gym' is kept for wrestling and boxing (mccaravan.org 2025-10-16; Wikipedia)"],
+      "approximated": ["Brick walls, cage lights and layout"],
+      "spec": { "archetype": "catholic", "wall_kind": "brick", "wall": "#8a6a4a", "lights": "cage", "stage": false },
+      "extras": { "mural": "CARAVAN", "pennants": true, "track": false, "glazed": false, "flag": true, "drumline": true }
+    },
+    "evanston": {
+      "venue_name": null, "sourced": [],
+      "approximated": ["Big fieldhouse with a track ring. Not sourced."],
+      "spec": { "archetype": "fieldhouse", "end_bleachers": true, "ceiling": 46, "wall_kind": "brick", "wall": "#a6654a" },
+      "extras": { "mural": "WILDKITS", "pennants": true, "track": true, "glazed": false, "flag": true }
+    },
+    "simeon": {
+      "venue_name": null, "sourced": [],
+      "approximated": ["Tight city gym, cage lights, walls close to the lines. Not sourced."],
+      "spec": { "archetype": "city", "lights": "cage", "wall_kind": "block", "wall": "#c9c4b2" },
+      "extras": { "mural": "WOLVERINES", "pennants": true, "track": false, "glazed": true, "flag": true }
+    },
+    "whitney-young": {
+      "venue_name": null, "sourced": [],
+      "approximated": ["City gym with panel walls. Not sourced."],
+      "spec": { "archetype": "city", "wall_kind": "panel", "wall": "#d6d2c8" },
+      "extras": { "mural": "DOLPHINS", "pennants": true, "track": false, "glazed": false, "flag": true }
+    },
+    "bolingbrook": {
+      "venue_name": null, "sourced": [],
+      "approximated": ["Sunken pit with seats on four sides. Not sourced."],
+      "spec": { "archetype": "pit" },
+      "extras": { "mural": "RAIDERS", "pennants": false, "track": false, "glazed": false, "flag": true }
+    }
+  }
+}

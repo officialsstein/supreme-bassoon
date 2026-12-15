@@ -10,11 +10,11 @@ export interface AudioSettings {
   /** Spoken pregame show (overview + starting lineups). */
   pregame: boolean;
   /** Chosen system voice names ('' = pick the best automatically). */
-  paVoice: string; commentaryVoice: string;
+  paVoice: string; commentaryVoice: string; analystVoice?: string;
   /** How far the crowd bed drops while the announcer talks, 0..1. */
   duck: number;
 }
-export const defaultAudio = (): AudioSettings => ({ master: 0.8, sfx: 0.9, crowd: 0.7, band: 0.5, pa: 0.8, commentary: 0.7, speech: true, pregame: true, paVoice: '', commentaryVoice: '', duck: 0.55 });
+export const defaultAudio = (): AudioSettings => ({ master: 0.8, sfx: 0.9, crowd: 0.7, band: 0.5, pa: 0.8, commentary: 0.7, speech: true, pregame: true, paVoice: '', commentaryVoice: '', analystVoice: '', duck: 0.55 });
 
 /** Synthesised game audio. */
 export class GameAudio {
